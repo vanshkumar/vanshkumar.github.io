@@ -1,6 +1,5 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import SubscribeEmbed from '../components/SubscribeEmbed.astro';
 import { formatCopy, getSiteCopy } from '../lib/site-copy';
 
 const {
@@ -13,7 +12,7 @@ const {
   lastUpdated,
   showDateRange = false,
   showHeaderDivider = true,
-  showSubscribe = false,
+  showReply = false,
   proseClass
 } = Astro.props;
 const formatHeaderDate = (value) =>
@@ -38,6 +37,7 @@ const formattedLastUpdated = lastUpdated
     }).format(lastUpdated)
   : null;
 const siteCopy = await getSiteCopy();
+const { replyEmail, replyLabel } = siteCopy.content;
 ---
 
 <BaseLayout
@@ -75,6 +75,10 @@ const siteCopy = await getSiteCopy();
         {formatCopy(siteCopy.content.lastUpdatedTemplate, { date: formattedLastUpdated })}
       </div>
     ) : null}
-    {showSubscribe ? <SubscribeEmbed /> : null}
+    {showReply ? (
+      <p class="content-reply">
+        <a href={`mailto:${replyEmail}?subject=${encodeURIComponent(`Re: ${title}`)}`}>{replyLabel}</a>
+      </p>
+    ) : null}
   </article>
 </BaseLayout>

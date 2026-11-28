@@ -32,6 +32,8 @@ site:
   content:
     backlinksTitle: Backlinks
     lastUpdatedTemplate: Last updated {date}
+    replyEmail: vanshkumar95@gmail.com
+    replyLabel: Reply to this here
   writing:
     postLabel: Blog
     noteLabel: Notes

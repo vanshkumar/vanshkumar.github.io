@@ -26,7 +26,9 @@ const siteCopy = z.object({
   }),
   content: z.object({
     backlinksTitle: z.string(),
-    lastUpdatedTemplate: z.string()
+    lastUpdatedTemplate: z.string(),
+    replyEmail: z.string().email(),
+    replyLabel: z.string()
   }),
   writing: z.object({
     postLabel: z.string(),

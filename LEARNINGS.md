@@ -2,6 +2,11 @@
 
 ## What Has Worked
 
+**[2026-11-28] — Local Astro build with native dependencies**
+- Observation: ChatGPT's bundled Node 24.22.3 rejected the installed macOS arm64 Rollup and Sharp binaries because their signing Team IDs differ. The mise-installed Node 24.16.0 loaded both and passed the full site build and test suite.
+- Action: For this checkout, use the mise Node 24 runtime when the app's Node fails with a Team ID mismatch; the Rollup error's missing-package headline does not require reinstalling dependencies.
+- Confidence: high
+
 **[2026-11-26] — Conditional publication of a reading-log and Shelf update**
 - Observation: Momo’s capture added `vault/reading-log/momo.md` and removed the notes-free `vault/shelf/Momo.md`. The GitHub connector accepted the Shelf deletion with `sha: null`, and its resulting tree SHA matched the staged local tree exactly.
 - Action: For an explicitly requested notes-free Shelf removal paired with a capture, pass the deletion and the new reading-log blob in the same connector tree request. Compare the returned SHA with `git write-tree` before updating `main` with the expected head.
@@ -599,6 +604,11 @@
 - Confidence: high
 
 ## Patterns and Preferences
+
+**[2026-11-28] — Email replies on Posts, Notes, and Poems**
+- Observation: The user asked to keep the Substack signup on the homepage only and clarified that the email reply link belongs on Notes and Poems as well as Blog posts.
+- Action: Keep the signup beneath the homepage Word Garden. Use the reply label and email in `vault/pages/site.md` at the bottom of each Post, Note, and Poem, with the entry title as the draft subject. This supersedes the September 27 signup placement on posts.
+- Confidence: high
 
 **[2026-11-21] — Backhand guide visual preference**
 - Observation: The user rejected the first backhand reader as too text-heavy and asked for a visual version with minimal text.

@@ -215,17 +215,21 @@ assert.equal(items.length, expectedFeedLinks.length, 'RSS should contain every w
 assert.deepEqual(writingLinks.sort(), expectedFeedLinks.sort(), 'RSS should use the canonical link for every writing entry');
 assert.equal(new Set(writingLinks).size, expectedFeedLinks.length, 'RSS canonical links should be unique');
 
-expectedWritingLinks.forEach((link) => {
+expectedFeedLinks.forEach((link) => {
   const route = new URL(link).pathname;
   canonical(route, route);
   has(route, /<meta property="og:type" content="article">/, 'writing must use article OG type');
-  if (route.startsWith('/posts/')) {
-    const html = htmlFor(route);
-    assertSubscription(html, route);
-    assert.match(html, /<iframe class="subscribe-embed"[\s\S]*?<\/iframe>\s*<\/article>/, `${route}: subscription should be at the bottom of the article`);
-  } else {
-    assert.equal(subscriptionEmbeds(htmlFor(route)).length, 0, `${route}: notes should not gain a Post subscription embed`);
-  }
+  const html = htmlFor(route);
+  const replyHref = html.match(/<p class="content-reply">\s*<a href="([^"]+)">[^<]+<\/a>\s*<\/p>\s*<\/article>/)?.[1];
+  assert.ok(replyHref, `${route}: a reply link should appear at the bottom of the article`);
+  const replyUrl = new URL(replyHref);
+  assert.equal(replyUrl.protocol, 'mailto:', `${route}: reply should open an email draft`);
+  assert.equal(replyUrl.pathname, siteData.site.content.replyEmail, `${route}: reply should use the configured email address`);
+  assert.match(replyUrl.searchParams.get('subject') ?? '', /^Re: .+/, `${route}: reply should include a subject`);
+});
+
+expectedWritingLinks.forEach((link) => {
+  const route = new URL(link).pathname;
   const slug = path.posix.basename(route);
   ['posts', 'notes', 'terrain', 'projects', 'questions', 'hunches', 'guesses', 'traces'].forEach((prefix) => {
     const alias = `/${prefix}/${slug}`;
@@ -242,12 +246,6 @@ fs.readdirSync(writingRoot).filter((name) => name.endsWith('.md')).forEach((name
     if (normalizedTag) redirect(`/terrain/${normalizedTag}/${slug}`, target);
   }
   assert.ok(htmlFor('/terrain').includes(`href="${target}"`), `${slug}: missing from legacy archive`);
-});
-
-expectedPoemLinks.forEach((link) => {
-  const route = new URL(link).pathname;
-  canonical(route, route);
-  has(route, /<meta property="og:type" content="article">/, 'poems must use article OG type');
 });
 
 const walk = (directory) => fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -293,6 +291,9 @@ assert.equal(
 builtHtmlFiles
   .forEach((file) => {
     const html = fs.readFileSync(file, 'utf8');
+    if (file !== fileForRoute('/')) {
+      assert.equal(subscriptionEmbeds(html).length, 0, `${file}: subscription signup belongs on the homepage only`);
+    }
     if (!/<article class="article">/.test(html)) return;
     assert.doesNotMatch(html, /class="katex-error"/, `${file}: math must render without errors`);
     assert.doesNotMatch(html, /id="MathJax-script"/, `${file}: prose must not be reparsed as client-side math`);

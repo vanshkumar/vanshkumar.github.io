@@ -2,6 +2,21 @@
 
 ## What Has Worked
 
+**[2026-11-28] — Sidenotes in the in-app preview**
+- Observation: The in-app preview measured 749 CSS pixels with every note at the bottom. A temporary desktop viewport gave it 1309 CSS pixels and placed Arabian Nights notes 1, 2, and 4 in the margin; the first aligned with its reference.
+- Action: Check the actual CSS viewport when a preview shows only endnotes. Use a full-width browser or a desktop capture to demonstrate sidenotes, and restore any temporary in-app viewport override after verification.
+- Confidence: high
+
+**[2026-11-28] — Local footnote preview recovery**
+- Observation: The first Astro preview on port 4387 stopped listening after the implementation turn. The existing build still contained the sidenote script, and a detached preview loaded the same footnote URL in the in-app browser.
+- Action: For a local preview shared for review after a turn, run the mise Node Astro preview in a detached session bound to `127.0.0.1` and verify that the article loads in the in-app browser.
+- Confidence: high
+
+**[2026-11-28] — Responsive footnote placement**
+- Observation: Positioning Astro's original footnote list items in the right margin preserved note numbers, fragment URLs, and both return links for Blindsight's repeated citation. In the Arabian Nights preview, three notes fit at 1440px and only one fit at 1280px, where the margin was narrower.
+- Action: Measure footnotes at their actual margin width. Keep the original list items and use endnotes when a note exceeds eight rendered lines, would sit more than three lines below its reference, or the screen is narrower than 80em.
+- Confidence: high
+
 **[2026-11-28] — Local Astro build with native dependencies**
 - Observation: ChatGPT's bundled Node 24.22.3 rejected the installed macOS arm64 Rollup and Sharp binaries because their signing Team IDs differ. The mise-installed Node 24.16.0 loaded both and passed the full site build and test suite.
 - Action: For this checkout, use the mise Node 24 runtime when the app's Node fails with a Team ID mismatch; the Rollup error's missing-package headline does not require reinstalling dependencies.
@@ -604,6 +619,11 @@
 - Confidence: high
 
 ## Patterns and Preferences
+
+**[2026-11-28] — Footnotes in the article margin**
+- Observation: The user likes right-margin footnotes and asked how long notes would fit. Built pages already pair standard Markdown references with numbered endnotes and return links. Arabian Nights includes multi-paragraph notes and a block quotation, while Blindsight uses one citation more than once.
+- Action: If the user requests a margin layout, keep the existing vault syntax and numbering. Use these pages to check long notes, repeated references, and the endnote fallback when space is limited.
+- Confidence: high
 
 **[2026-11-28] — Reply placement around backlinks**
 - Observation: The body-sized reply link looked like part of Backlinks when placed beneath the list. The user approved moving it directly after the writing with its existing styling.

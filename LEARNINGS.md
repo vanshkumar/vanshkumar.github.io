@@ -605,6 +605,11 @@
 
 ## Patterns and Preferences
 
+**[2026-11-28] — Poem dates and reply link sizing**
+- Observation: The Poem route passed its modification date to `ContentLayout`, which displayed it below the poem. Posts and Notes use the header date-range option instead. The user wants Poem pages to omit the separate update line and the reply link to be H2-sized across all three formats.
+- Action: Pass only the publication date to the Poem layout and keep modification dates in the vault. Share the prose H2 font size and line height with `.content-reply` while keeping the reply as an email link in a paragraph.
+- Confidence: high
+
 **[2026-11-28] — Email replies on Posts, Notes, and Poems**
 - Observation: The user asked to keep the Substack signup on the homepage only and clarified that the email reply link belongs on Notes and Poems as well as Blog posts.
 - Action: Keep the signup beneath the homepage Word Garden. Use the reply label and email in `vault/pages/site.md` at the bottom of each Post, Note, and Poem, with the entry title as the draft subject. This supersedes the September 27 signup placement on posts.

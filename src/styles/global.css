@@ -1701,6 +1701,10 @@ h3,
 
 .prose h2 {
   margin-top: 3.2rem;
+}
+
+.prose h2,
+.content-reply {
   font-size: 1.6rem;
   line-height: 1.2;
 }
@@ -1779,7 +1783,6 @@ h3,
 
 .content-reply {
   margin: 2.5rem 0 0;
-  font-size: 0.9rem;
 }
 
 .list {

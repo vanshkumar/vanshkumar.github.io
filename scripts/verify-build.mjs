@@ -220,6 +220,7 @@ expectedFeedLinks.forEach((link) => {
   canonical(route, route);
   has(route, /<meta property="og:type" content="article">/, 'writing must use article OG type');
   const html = htmlFor(route);
+  assert.doesNotMatch(html, /class="content-updated"/, `${route}: writing should omit the separate last-updated line`);
   const replyHref = html.match(/<p class="content-reply">\s*<a href="([^"]+)">[^<]+<\/a>\s*<\/p>\s*<\/article>/)?.[1];
   assert.ok(replyHref, `${route}: a reply link should appear at the bottom of the article`);
   const replyUrl = new URL(replyHref);

@@ -605,6 +605,11 @@
 
 ## Patterns and Preferences
 
+**[2026-11-28] — Reply link as a sign-off**
+- Observation: The H2-sized reply link formed a prominent standalone line below Arachnid. After reviewing options, the user picked the body-sized “Reply by email” sign-off for Posts, Notes, and Poems.
+- Action: Keep the link left-aligned with the writing at 1rem, with 1.25rem above it and the standard green underline. This supersedes the H2-sized reply treatment.
+- Confidence: high
+
 **[2026-11-28] — Poem dates and reply link sizing**
 - Observation: The Poem route passed its modification date to `ContentLayout`, which displayed it below the poem. Posts and Notes use the header date-range option instead. The user wants Poem pages to omit the separate update line and the reply link to be H2-sized across all three formats.
 - Action: Pass only the publication date to the Poem layout and keep modification dates in the vault. Share the prose H2 font size and line height with `.content-reply` while keeping the reply as an email link in a paragraph.

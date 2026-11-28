@@ -605,6 +605,11 @@
 
 ## Patterns and Preferences
 
+**[2026-11-28] — Reply placement around backlinks**
+- Observation: The body-sized reply link looked like part of Backlinks when placed beneath the list. The user approved moving it directly after the writing with its existing styling.
+- Action: Render the sign-off immediately after the prose, before project logs or Backlinks. Keep the current spacing, font size, and underline.
+- Confidence: high
+
 **[2026-11-28] — Reply link as a sign-off**
 - Observation: The H2-sized reply link formed a prominent standalone line below Arachnid. After reviewing options, the user picked the body-sized “Reply by email” sign-off for Posts, Notes, and Poems.
 - Action: Keep the link left-aligned with the writing at 1rem, with 1.25rem above it and the standard green underline. This supersedes the H2-sized reply treatment.

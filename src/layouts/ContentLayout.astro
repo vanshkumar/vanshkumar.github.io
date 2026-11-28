@@ -55,6 +55,11 @@ const { replyEmail, replyLabel } = siteCopy.content;
     <div class:list={['prose', proseClass]}>
       <slot />
     </div>
+    {showReply ? (
+      <p class="content-reply">
+        <a href={`mailto:${replyEmail}?subject=${encodeURIComponent(`Re: ${title}`)}`}>{replyLabel}</a>
+      </p>
+    ) : null}
     <slot name="after-content" />
 
     {backlinks.length ? (
@@ -74,11 +79,6 @@ const { replyEmail, replyLabel } = siteCopy.content;
       <div class="content-updated">
         {formatCopy(siteCopy.content.lastUpdatedTemplate, { date: formattedLastUpdated })}
       </div>
-    ) : null}
-    {showReply ? (
-      <p class="content-reply">
-        <a href={`mailto:${replyEmail}?subject=${encodeURIComponent(`Re: ${title}`)}`}>{replyLabel}</a>
-      </p>
     ) : null}
   </article>
 </BaseLayout>

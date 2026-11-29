@@ -2,7 +2,7 @@
 slug: intelligence-is-often-not-the-bottleneck
 title: Intelligence is often not the bottleneck
 date: 2026-11-21
-lastmod: 2026-11-21
+lastmod: 2026-11-28
 type: note
 ---
 The bottleneck is often more in the emotional space – being OK with failing, being judged, being scared.

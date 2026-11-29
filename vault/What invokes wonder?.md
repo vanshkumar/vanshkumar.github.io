@@ -2,7 +2,7 @@
 slug: what-invokes-wonder
 title: What invokes wonder?
 date: 2026-11-08
-lastmod: 2026-11-08
+lastmod: 2026-11-28
 type: note
 ---
 
@@ -22,3 +22,4 @@ type: note
 - Books
 - The power of attention
 - Things changing imperceptibly over a long period of time
+- What am I?

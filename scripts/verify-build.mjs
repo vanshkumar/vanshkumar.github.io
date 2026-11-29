@@ -221,8 +221,8 @@ expectedFeedLinks.forEach((link) => {
   has(route, /<meta property="og:type" content="article">/, 'writing must use article OG type');
   const html = htmlFor(route);
   assert.doesNotMatch(html, /class="content-updated"/, `${route}: writing should omit the separate last-updated line`);
-  const reply = html.match(/<\/div>\s*<p class="content-reply">\s*<a href="([^"]+)">[^<]+<\/a>\s*<\/p>/);
-  assert.ok(reply, `${route}: a reply link should appear directly after the writing`);
+  const reply = html.match(/<\/div>\s*<p class="content-reply">\s*<strong>[^<]+<\/strong>\s+<a href="([^"]+)">([^<]+)<\/a>\s*<\/p>/);
+  assert.ok(reply, `${route}: a bold reply label and email link should appear directly after the writing`);
   const backlinksStart = html.indexOf('<section class="section backlinks">');
   if (backlinksStart !== -1) {
     assert.ok(reply.index < backlinksStart, `${route}: the reply link should appear above Backlinks`);
@@ -230,6 +230,7 @@ expectedFeedLinks.forEach((link) => {
   const replyUrl = new URL(reply[1]);
   assert.equal(replyUrl.protocol, 'mailto:', `${route}: reply should open an email draft`);
   assert.equal(replyUrl.pathname, siteData.site.content.replyEmail, `${route}: reply should use the configured email address`);
+  assert.equal(reply[2], siteData.site.content.replyEmail, `${route}: reply link should display the configured email address`);
   assert.match(replyUrl.searchParams.get('subject') ?? '', /^Re: .+/, `${route}: reply should include a subject`);
 });
 

@@ -620,6 +620,11 @@
 
 ## Patterns and Preferences
 
+**[2026-11-28] — Visible address in the reply sign-off**
+- Observation: The user wants “reply by email: vanshkumar95@gmail.com” with a bold label and a linked email address, as in the supplied reference.
+- Action: Keep the lowercase label and colon in `site.content.replyLabel`. Render it in bold, then show `replyEmail` as the linked text with the entry title still prefilled as the subject.
+- Confidence: high
+
 **[2026-11-28] — Footnotes in the article margin**
 - Observation: The user likes right-margin footnotes and asked how long notes would fit. Built pages already pair standard Markdown references with numbered endnotes and return links. Arabian Nights includes multi-paragraph notes and a block quotation, while Blindsight uses one citation more than once.
 - Action: If the user requests a margin layout, keep the existing vault syntax and numbering. Use these pages to check long notes, repeated references, and the endnote fallback when space is limited.

@@ -33,7 +33,7 @@ site:
     backlinksTitle: Backlinks
     lastUpdatedTemplate: Last updated {date}
     replyEmail: vanshkumar95@gmail.com
-    replyLabel: Reply by email
+    replyLabel: "reply by email:"
   writing:
     postLabel: Blog
     noteLabel: Notes

@@ -82,8 +82,8 @@ Source of truth is the Obsidian vault in `vault/`. Build sync copies public cont
     name, description, footer, content and writing labels, comic-reader controls,
     redirect messages, RSS metadata, `pdfReader` open/download labels, and the
     `subscription` embed URL/title for the homepage signup below the Word Garden.
-    `content.replyEmail` and `content.replyLabel` configure the email link below
-    each Post, Note, and Poem.
+    `content.replyEmail` supplies the visible email link and `content.replyLabel`
+    supplies the bold label below each Post, Note, and Poem.
   - Structured page-copy fields are validated in `src/content.config.ts`; text
     templates use named placeholders such as `{title}`, `{author}`, or `{date}`.
 

@@ -33,12 +33,13 @@ for (const prose of document.querySelectorAll<HTMLElement>('.article > .prose'))
     // Measure in the margin before deciding which notes can fit there.
     const proseTop = prose.getBoundingClientRect().top;
     const measured = candidates.map(({ note, references }) => {
-      const reference = references.find((link) => link.getClientRects().length > 0);
+      const reference = references.find((link) => link.getClientRects().length > 0)?.getBoundingClientRect();
       const bounds = note.getBoundingClientRect();
       const lineHeight = parseFloat(getComputedStyle(note).lineHeight);
       return {
         note,
-        idealTop: reference ? reference.getBoundingClientRect().top - proseTop : Infinity,
+        idealTop: reference ? reference.top - proseTop : Infinity,
+        referenceBottom: reference ? reference.bottom - proseTop : -Infinity,
         height: bounds.height,
         lineHeight,
         fits: bounds.height <= maxNoteLines * lineHeight + 1 && note.scrollWidth <= note.clientWidth + 1,
@@ -47,15 +48,19 @@ for (const prose of document.querySelectorAll<HTMLElement>('.article > .prose'))
     measured.sort((a, b) => a.idealTop - b.idealTop);
 
     let lastBottom = -Infinity;
-    for (const { note, idealTop, height, lineHeight, fits } of measured) {
+    let lastReferenceBottom = -Infinity;
+    for (const { note, idealTop, referenceBottom, height, lineHeight, fits } of measured) {
       const top = Math.max(idealTop, lastBottom + lineHeight * 0.7);
-      if (!fits || !Number.isFinite(idealTop) || top - idealTop > maxOffsetLines * lineHeight) {
+      const sharesReferenceLine = idealTop < lastReferenceBottom;
+      const tooFarBelowReference = top - idealTop > maxOffsetLines * lineHeight;
+      if (!fits || !Number.isFinite(idealTop) || (tooFarBelowReference && !sharesReferenceLine)) {
         note.removeAttribute('data-sidenote');
         continue;
       }
 
       note.style.setProperty('--sidenote-top', `${top}px`);
       lastBottom = top + height;
+      lastReferenceBottom = Math.max(lastReferenceBottom, referenceBottom);
     }
 
     // Leave room for a sidenote next to the last few lines of the article.

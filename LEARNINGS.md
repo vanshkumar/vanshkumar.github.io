@@ -2,9 +2,14 @@
 
 ## What Has Worked
 
+**[2026-11-29] — Letting margin footnotes stack farther**
+- Observation: Among the 13 articles with footnotes, unrestricted stacking affected placement only on Blindsight. At 1280px it displaced a citation by 1,355px and added 1,193px below the text. Allowing displacement up to the height of a full 16-line note plus its gap kept 14 of its 18 notes in the margin at 1280px and 15 at 1440px, with no extra space below the text. Self-reliance still showed both notes in the margin at 1440px.
+- Action: Use one full margin note plus the inter-note gap as the displacement limit for all references. Test Blindsight for runaway stacking and Self-reliance for two notes on the same line when changing the rule.
+- Confidence: high
+
 **[2026-11-28] — Stacking footnotes from the same line**
 - Observation: On Self-reliance at 1440px, both references lie on one line. The three-line displacement limit sent the second note to the endnotes after the first took 16 margin lines. The user was comfortable with note 2 appearing directly below note 1.
-- Action: Allow eligible notes with overlapping reference bounds to stack in the margin. Keep the displacement limit for references on separate lines. Check Self-reliance at 1440px for both notes and at 1280px for the first note’s length fallback.
+- Action: Check Self-reliance at 1440px for both notes and at 1280px for the first note’s length fallback. The later shared stacking limit supersedes the same-line exception.
 - Confidence: high
 
 **[2026-11-28] — Previewing a taller sidenote**
@@ -24,7 +29,7 @@
 
 **[2026-11-28] — Responsive footnote placement**
 - Observation: Positioning Astro's original footnote list items in the right margin preserved note numbers, fragment URLs, and both return links for Blindsight's repeated citation. In the Arabian Nights preview, three notes fit at 1440px and only one fit at 1280px, where the margin was narrower.
-- Action: Measure footnotes at their actual margin width. Keep the original list items and use endnotes when a note exceeds the approved 16 rendered lines or the screen is narrower than 80em. Apply the three-line displacement limit between reference lines.
+- Action: Measure footnotes at their actual margin width. Keep the original list items and use endnotes when a note exceeds the approved 16 rendered lines or the screen is narrower than 80em.
 - Confidence: high
 
 **[2026-11-28] — Local Astro build with native dependencies**

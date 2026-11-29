@@ -1,6 +1,5 @@
 const wideScreen = window.matchMedia('screen and (min-width: 80em)');
 const maxNoteLines = 16;
-const maxOffsetLines = 3;
 
 for (const prose of document.querySelectorAll<HTMLElement>('.article > .prose')) {
   const footnotes = prose.querySelector(':scope > [data-footnotes]');
@@ -36,31 +35,29 @@ for (const prose of document.querySelectorAll<HTMLElement>('.article > .prose'))
       const reference = references.find((link) => link.getClientRects().length > 0)?.getBoundingClientRect();
       const bounds = note.getBoundingClientRect();
       const lineHeight = parseFloat(getComputedStyle(note).lineHeight);
+      const gap = lineHeight * 0.7;
+      const maxHeight = maxNoteLines * lineHeight + 1;
       return {
         note,
         idealTop: reference ? reference.top - proseTop : Infinity,
-        referenceBottom: reference ? reference.bottom - proseTop : -Infinity,
         height: bounds.height,
-        lineHeight,
-        fits: bounds.height <= maxNoteLines * lineHeight + 1 && note.scrollWidth <= note.clientWidth + 1,
+        gap,
+        maxOffset: maxHeight + gap,
+        fits: bounds.height <= maxHeight && note.scrollWidth <= note.clientWidth + 1,
       };
     });
     measured.sort((a, b) => a.idealTop - b.idealTop);
 
     let lastBottom = -Infinity;
-    let lastReferenceBottom = -Infinity;
-    for (const { note, idealTop, referenceBottom, height, lineHeight, fits } of measured) {
-      const top = Math.max(idealTop, lastBottom + lineHeight * 0.7);
-      const sharesReferenceLine = idealTop < lastReferenceBottom;
-      const tooFarBelowReference = top - idealTop > maxOffsetLines * lineHeight;
-      if (!fits || !Number.isFinite(idealTop) || (tooFarBelowReference && !sharesReferenceLine)) {
+    for (const { note, idealTop, height, gap, maxOffset, fits } of measured) {
+      const top = Math.max(idealTop, lastBottom + gap);
+      if (!fits || !Number.isFinite(idealTop) || top - idealTop > maxOffset) {
         note.removeAttribute('data-sidenote');
         continue;
       }
 
       note.style.setProperty('--sidenote-top', `${top}px`);
       lastBottom = top + height;
-      lastReferenceBottom = Math.max(lastReferenceBottom, referenceBottom);
     }
 
     // Leave room for a sidenote next to the last few lines of the article.

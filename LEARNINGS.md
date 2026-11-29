@@ -3,13 +3,13 @@
 ## What Has Worked
 
 **[2026-11-29] — Letting margin footnotes stack farther**
-- Observation: Among the 13 articles with footnotes, unrestricted stacking affected placement only on Blindsight. At 1280px it displaced a citation by 1,355px and added 1,193px below the text. Allowing displacement up to the height of a full 16-line note plus its gap kept 14 of its 18 notes in the margin at 1280px and 15 at 1440px, with no extra space below the text. Self-reliance still showed both notes in the margin at 1440px.
-- Action: Use one full margin note plus the inter-note gap as the displacement limit for all references. Test Blindsight for runaway stacking and Self-reliance for two notes on the same line when changing the rule.
+- Observation: Among the 13 articles with footnotes, Blindsight was the only placement outlier when removing the distance limit. At 1280px unrestricted stacking placed all 18 citations in the margin, displaced one by 1,355px, and added 1,193px below the text. The user preferred keeping the stack in the margin even in this case.
+- Action: Stack eligible footnotes without a distance limit. Reserve room below the text for a stack that extends beyond it, and retain endnotes for notes that do not fit the margin and for narrow screens. Test Blindsight for the full stack and Self-reliance for two notes from the same line.
 - Confidence: high
 
 **[2026-11-28] — Stacking footnotes from the same line**
 - Observation: On Self-reliance at 1440px, both references lie on one line. The three-line displacement limit sent the second note to the endnotes after the first took 16 margin lines. The user was comfortable with note 2 appearing directly below note 1.
-- Action: Check Self-reliance at 1440px for both notes and at 1280px for the first note’s length fallback. The later shared stacking limit supersedes the same-line exception.
+- Action: Check Self-reliance at 1440px for both notes and at 1280px for the first note’s length fallback. Unrestricted stacking supersedes the same-line exception.
 - Confidence: high
 
 **[2026-11-28] — Previewing a taller sidenote**

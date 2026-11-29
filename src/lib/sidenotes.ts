@@ -42,25 +42,24 @@ for (const prose of document.querySelectorAll<HTMLElement>('.article > .prose'))
         idealTop: reference ? reference.top - proseTop : Infinity,
         height: bounds.height,
         gap,
-        maxOffset: maxHeight + gap,
         fits: bounds.height <= maxHeight && note.scrollWidth <= note.clientWidth + 1,
       };
     });
     measured.sort((a, b) => a.idealTop - b.idealTop);
 
     let lastBottom = -Infinity;
-    for (const { note, idealTop, height, gap, maxOffset, fits } of measured) {
-      const top = Math.max(idealTop, lastBottom + gap);
-      if (!fits || !Number.isFinite(idealTop) || top - idealTop > maxOffset) {
+    for (const { note, idealTop, height, gap, fits } of measured) {
+      if (!fits || !Number.isFinite(idealTop)) {
         note.removeAttribute('data-sidenote');
         continue;
       }
 
+      const top = Math.max(idealTop, lastBottom + gap);
       note.style.setProperty('--sidenote-top', `${top}px`);
       lastBottom = top + height;
     }
 
-    // Leave room for a sidenote next to the last few lines of the article.
+    // Reserve room for margin notes that stack past the article text.
     const extraSpace = Math.ceil(lastBottom - prose.getBoundingClientRect().height);
     if (extraSpace > 0) prose.style.setProperty('--sidenote-space', `${extraSpace}px`);
   }

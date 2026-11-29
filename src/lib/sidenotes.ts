@@ -1,5 +1,5 @@
 const wideScreen = window.matchMedia('screen and (min-width: 80em)');
-const maxNoteLines = 8;
+const maxNoteLines = 16;
 const maxOffsetLines = 3;
 
 for (const prose of document.querySelectorAll<HTMLElement>('.article > .prose')) {

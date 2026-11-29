@@ -19,7 +19,7 @@
 
 **[2026-11-28] — Responsive footnote placement**
 - Observation: Positioning Astro's original footnote list items in the right margin preserved note numbers, fragment URLs, and both return links for Blindsight's repeated citation. In the Arabian Nights preview, three notes fit at 1440px and only one fit at 1280px, where the margin was narrower.
-- Action: Measure footnotes at their actual margin width. Keep the original list items and use endnotes when a note exceeds eight rendered lines, would sit more than three lines below its reference, or the screen is narrower than 80em.
+- Action: Measure footnotes at their actual margin width. Keep the original list items and use endnotes when a note exceeds the approved 16 rendered lines, would sit more than three lines below its reference, or the screen is narrower than 80em.
 - Confidence: high
 
 **[2026-11-28] — Local Astro build with native dependencies**

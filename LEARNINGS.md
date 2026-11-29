@@ -2,6 +2,11 @@
 
 ## What Has Worked
 
+**[2026-11-28] — Previewing a taller sidenote**
+- Observation: A temporary 16-line cutoff put Self-reliance’s first footnote beside its reference at 1440px. Its second reference is on the same line, so footnote 2 fell back to the endnotes under the existing spacing rule. At 1280px, footnote 1 still wrapped to 20 lines and footnote 2 took the margin slot.
+- Action: When previewing a cutoff change, render this note at both widths and check which reference gets the shared margin space before choosing a limit.
+- Confidence: high
+
 **[2026-11-28] — Sidenotes in the in-app preview**
 - Observation: The in-app preview measured 749 CSS pixels with every note at the bottom. A temporary desktop viewport gave it 1309 CSS pixels and placed Arabian Nights notes 1, 2, and 4 in the margin; the first aligned with its reference.
 - Action: Check the actual CSS viewport when a preview shows only endnotes. Use a full-width browser or a desktop capture to demonstrate sidenotes, and restore any temporary in-app viewport override after verification.

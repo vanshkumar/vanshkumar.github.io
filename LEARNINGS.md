@@ -621,8 +621,8 @@
 ## Patterns and Preferences
 
 **[2026-11-28] — Visible address in the reply sign-off**
-- Observation: The user wants “reply by email: vanshkumar95@gmail.com” with a bold label and a linked email address, as in the supplied reference.
-- Action: Keep the lowercase label and colon in `site.content.replyLabel`. Render it in bold, then show `replyEmail` as the linked text with the entry title still prefilled as the subject.
+- Observation: The user wants “Reply by email: vanshkumar95@gmail.com” with a bold label, an uppercase R, and a linked email address.
+- Action: Keep the label and colon in `site.content.replyLabel`. Render it in bold, then show `replyEmail` as the linked text with the entry title still prefilled as the subject.
 - Confidence: high
 
 **[2026-11-28] — Footnotes in the article margin**

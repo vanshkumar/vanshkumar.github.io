@@ -9,8 +9,6 @@ description: local learning rules
 
 Notes on [this preprint](https://www.biorxiv.org/content/10.64898/2026.11.18.767638v1). I chatted/worked some with the first author early in 2026 on the code underlying the simulations in this paper.
 
-In progress.
-
 Stream of consciousness notes from my first pass:
 - "In these networks, actions that produce input become self-sustaining states (attractors) of network dynamics. Attractors reside in an activity-weight space and mediate behaviors, and adapt to their environments rather than being fixed properties of the networks."
 	- Online, closed-loop with environment nature of this approach appeals to me

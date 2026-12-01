@@ -60,8 +60,14 @@ Stream of consciousness notes from my first pass:
 - "We take a different approach, asking which behaviors can emerge from which mechanisms and a handful of parameters, and instead of competing with evolutionary accounts, these mechanisms may be the way in which these evolutionary pressures act."
 - "This framework also leads to a different notion of reward than Markov decision processes (MDPs), a standard treatment of agent-environment interactions. In an MDP, reward is a scalar defined separately from the stimulus. Here, reward is the set of inputs an agent learns to seek out and is an emergent property of the agent–environment interaction"
 	- Connects to the notion that "in biology, all rewards are intrinsic"
+- "noise does not just make behaviors noisier—increasing neuronal noise can even make behaviors more consistent"
+	- Mechanistically, at least in the PC case with a 2 arm bandit, this happens because noise destabilizes the s=0 attractor but not the s=r attractor
 - "It would be useful to probe which attractors in the brain are relatively static and which may emerge from environmental interactions. In either case, our model offers an explanation of how such attractors may be learned in the first place."
 	- Going back to how did reward seeking evolve in the first place.. it has to be first through within-lifetime learning that's later codified into DNA I think. So I agree with the conclusion that this kind of local learning rule might be how such environmental closed-loop attractors that define useful behavior might have come about
+- Proposed tests of this framework
+	- Experimental: attractors are in activity-weight-diff space which is hard to observe directly, so look for signatures in activity when making a decision
+	- Behavioral: vary inter-trial intervals within a task to see if they match what PC networks would predict, look for point/line attractors in foraging behavior
+
 
 
 

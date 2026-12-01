@@ -2,7 +2,7 @@
 slug: notes-on-adaptive-behaviors-emerge-from-hebbian-like-plasticity-through-flexible-attractors
 title: Notes on Adaptive behaviors emerge from Hebbian-like plasticity through flexible attractors
 date: 2026-11-26
-lastmod: 2026-11-29
+lastmod: 2026-12-01
 type: post
 description: local learning rules
 ---
@@ -28,15 +28,45 @@ Stream of consciousness notes from my first pass:
 		- World was primarily bacteria made up of DNA + proteins, which was enough for rudimentary forms of intelligence – moving away from environments that lower the probability of successful replication, etc
 		- At some point (~800mya) the neuron showed up, but it's debated what the first animal was like
 		- One interpretation is that first animal was a coral, which is a colony of independent coral polyps (essentially a stomach with neurons & muscles). They have little tentacles which use neurons to detect food & rapidly pull prey into the stomach. Good ex of the reward signal being a sensory event itself, and how many local independent neuronal circuits (polyps) can make up an animal (coral)
-	- So I suppose if the paper is making the claim that "global signals are not needed for reward seeking," I think I already agree with that – local neuronal circuits were already enough to produce functional animals before any centralized brains came about. Reward-seeking/pain-avoiding was also done by bacteria well before the neuron existed, with chemical & protein signaling cascades.
+	- So I suppose if the paper is making the claim that "global signals are not needed for reward seeking," I think I already agree with that – local neuronal circuits were already enough to produce functional animals before any centralized brains came about. Reward-seeking/pain-avoiding was also done by bacteria well before the neuron existed, with chemical & protein signaling cascades[^2].
 		- There is an assumption here that centralized brain => global signals becoming incentivized & evolving quickly. Does that hold up?
-- Kind of outside the scope of this paper, but.. even if you don't have some globally broadcast reward signal, couldn't the reward-seeking behavior be specified via the network architecture, which in turn is specified fairly thoroughly by the genome (at least for very early animals)[^2]?
+- Kind of outside the scope of this paper, but.. even if you don't have some globally broadcast reward signal, couldn't the reward-seeking behavior be specified via the network architecture, which in turn is specified fairly thoroughly by the genome (at least for very early animals)[^3]?
 	- I guess it can't make the network prioritize a *specific* reward vs others? It can only make broad decisions like "seek out any sensory signal" vs not?
 - "The specific tasks a network could perform depended on its parameters (α, β, η, τ) as much as on its rule, and best-performing settings differed between rules as well as between tasks"
 	- Parameters are things that neuromodulation could plausibly adjust
+- Reward magnitude learning: only PC matches high reward -> higher learning rate, but fixed asymptote that is observed in animal behavior
+	- "This outcome is parameter-dependent, and examples of various combinations of rate and asymptote sensitivity can be found in all rules (Fig. S4), although not at the best signal-seeking parameters for rules other than PC"
+- Probability matching: many rules match in both unbaited & baited bandit envs
+- Matching pennies game
+	- "Mice playing a computer opponent that exploits patterns in their choices learn to be highly stochastic (Fig. 3h; Methods), but when the opponent is replaced by a coin flip, they quickly become biased, suggesting that acting stochastically carries a cost (Fig. 3i)"
+	- Wow didn't know that!
+	- "Most networks were less random than the mice against the computer: mice reached close to the maximum of 3 bits (2.81 ±0.06, mean ±s.e.m. across 7 mice), as did LC (2.90), but PC reached 1.87"
+- Discrete behavioral states: many rules allowed for autonomous balancing between discrete explore-exploit states
+- Env sensitive heavy-tailed run lengths: "\[PC\] Networks transition between heavy- and light-tailed run-length distributions depending on the statistics of the environment"
+- Memory
+	- "McGeoch argued that forgetting did not come from the passage of time but from events that interfered with stored memories"
+	- Huh I didn't know that either! Worth looking into in more detail
+	- Many networks reproduced this interference-dependent forgetting, retaining more memory with no input than with constant input
+		- Makes sense given presynaptic input is a gate to plasticity
+	- Across contexts, many local rules but not the RPE rule retained memory of the prior context. Also makes sense given RPE immediately broadcasts the new reward state to all neurons vs local rules propagate reward thru the network
+- "Is the input neuron simply a reward signal under another name?"
+	- Yeah this is the question on my mind, though one obvious difference is the propagation of the reward signal thru the network rather than an unchanged reward signal broadcast to all neurons immediately
+	- They give 3 differences
+		- 1. No additional modulatory factor is needed, the gate is purely the presynaptic signal
+		- 2. Reward propagates thru the network rather than broadcast identically
+		- 3. RPE vs local rules give different behavior in all their tests
+	- So, yeah I do agree this is quite different from an identical reward signal being broadcast to all neurons. Again this is probably a both/and situation in real biology
+- "Like animals, our models learn online, with no separate training and test phases, and they naturally allow for “suboptimal” behaviors that animals show—as from a purely reward-seeking perspective, probability matching in two-armed bandits and continued exploration in static environments are suboptimal."
+- "We take a different approach, asking which behaviors can emerge from which mechanisms and a handful of parameters, and instead of competing with evolutionary accounts, these mechanisms may be the way in which these evolutionary pressures act."
+- "This framework also leads to a different notion of reward than Markov decision processes (MDPs), a standard treatment of agent-environment interactions. In an MDP, reward is a scalar defined separately from the stimulus. Here, reward is the set of inputs an agent learns to seek out and is an emergent property of the agent–environment interaction"
+	- Connects to the notion that "in biology, all rewards are intrinsic"
+- "It would be useful to probe which attractors in the brain are relatively static and which may emerge from environmental interactions. In either case, our model offers an explanation of how such attractors may be learned in the first place."
+	- Going back to how did reward seeking evolve in the first place.. it has to be first through within-lifetime learning that's later codified into DNA I think. So I agree with the conclusion that this kind of local learning rule might be how such environmental closed-loop attractors that define useful behavior might have come about
 
 
 
 [^1]: Hm I am conflating things here that I need to tease apart – within-lifetime vs innate behavior and local rules vs prespecified reward optimization are not exactly the same thing
 
-[^2]: The coral example might be an illuminating concrete case to think thru here
+[^2]: The big difference is that chemical/protein networks can't change based on local coincident activity (plasticity). Tangential, but I wonder if there is a particular behavior/environment, even in the set tested in this paper, that could differentiate between what the two are capable of doing? Hm actually it seems like chemical/protein networks might be *more* like circuits directly optimized for a specific reward, given they can't learn/change? Interesting.
+
+[^3]: The coral example might be an illuminating concrete case to think thru here

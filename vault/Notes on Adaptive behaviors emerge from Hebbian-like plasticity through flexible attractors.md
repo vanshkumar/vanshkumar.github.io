@@ -68,6 +68,9 @@ Stream of consciousness notes from my first pass:
 	- Experimental: attractors are in activity-weight-diff space which is hard to observe directly, so look for signatures in activity when making a decision
 	- Behavioral: vary inter-trial intervals within a task to see if they match what PC networks would predict, look for point/line attractors in foraging behavior
 
+Nice paper! Echoes a lot of what I've been thinking about this year
+
+
 
 
 

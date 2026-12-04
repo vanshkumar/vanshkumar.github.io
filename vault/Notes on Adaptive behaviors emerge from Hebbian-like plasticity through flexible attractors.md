@@ -20,7 +20,7 @@ Stream of consciousness notes from my first pass:
 	- The other approach (reward as a prespecified optimization objective) is still obviously useful though. Presumably it would be encoded in the genome.
 	- Seems like a porque no los dos situation. Real biology uses both approaches.
 	- I could see that much simpler, almost proto-organisms, relied more on the online approach early on, but I would think that natural selection would pressure at least some of the within-lifetime learnings of what is reward or not to get encoded into the genome?
-		- Still, it makes sense to me that the very earliest proto-animals likely relied on such within-lifetime learning first
+		- Still, it makes sense to me that the very earliest proto-animals likely relied on such within-lifetime learning first [^~baldwin-effect]
 - What if we think about very specific animals? Take the first breakthrough (steering, C elegans) from [[A Brief History Of Intelligence]]
 	- Key point in the book is that steering requires changes to what were previously independent local neuronal circuits – an integrated single decision maker (brain) for choosing a direction to go in
 	- Does this require globally broadcast signals (reward, etc)? Not necessarily, but it obviously is useful & feels like something would quickly evolve
@@ -34,7 +34,7 @@ Stream of consciousness notes from my first pass:
 	- I guess it can't make the network prioritize a *specific* reward vs others? It can only make broad decisions like "seek out any sensory signal" vs not?
 - "The specific tasks a network could perform depended on its parameters (α, β, η, τ) as much as on its rule, and best-performing settings differed between rules as well as between tasks"
 	- Parameters are things that neuromodulation could plausibly adjust
-- Reward magnitude learning: only PC matches high reward -> higher learning rate, but fixed asymptote that is observed in animal behavior
+- Reward magnitude learning: only PC matches the high reward -> higher learning rate + fixed asymptote that is observed in animal behavior
 	- "This outcome is parameter-dependent, and examples of various combinations of rate and asymptote sensitivity can be found in all rules (Fig. S4), although not at the best signal-seeking parameters for rules other than PC"
 - Probability matching: many rules match in both unbaited & baited bandit envs
 - Matching pennies game
@@ -48,9 +48,14 @@ Stream of consciousness notes from my first pass:
 	- Huh I didn't know that either! Worth looking into in more detail
 	- Many networks reproduced this interference-dependent forgetting, retaining more memory with no input than with constant input
 		- Makes sense given presynaptic input is a gate to plasticity
-	- Across contexts, many local rules but not the RPE rule retained memory of the prior context. Also makes sense given RPE immediately broadcasts the new reward state to all neurons vs local rules propagate reward thru the network
+	- When switching across contexts, many local rules but not the RPE rule retained memory of the prior context
+		- "Unlike PC and LPL, the RPE rule nearly erases the inactive context when contexts alternate (Fig. 5e,f), consistent with its error signal reaching every synapse rather than only those of the active context"
+		- Hmm but RPE also has presynaptic input as a gate to plasticity, so why did it forget the inactive context? Shouldn't they all retain the inactive context because weight updates don't happen when there is no input to the inactive context neuron?
+		- Best guess: activity noise means that even during an A block, the B input neuron is sometimes active, leading to weight updates for B synapses even during an A block. RPE thus performs weight updates for B synapses using A error signals
+		- In other words, the RPE "error signal reaching every synapse" only works because noise keeps the inactive input active
 - "Is the input neuron simply a reward signal under another name?"
 	- Yeah this is the question on my mind, though one obvious difference is the propagation of the reward signal thru the network rather than an unchanged reward signal broadcast to all neurons immediately
+		- Though there is no practical difference between a broadcast reward signal & an input neuron in the 3 neuron/one layer network used for much of the paper, this difference should only matter for 2+ layer networks
 	- They give 3 differences
 		- 1. No additional modulatory factor is needed, the gate is purely the presynaptic signal
 		- 2. Reward propagates thru the network rather than broadcast identically
@@ -70,10 +75,6 @@ Stream of consciousness notes from my first pass:
 
 Nice paper! Echoes a lot of what I've been thinking about this year
 
----
-
-Second pass, this time having Claude ask me Socratic questions to make sure I understand the details & also specifically focusing on how *in vitro* neuron cultures might be able to test the ideas in the preprint.
-
 
 
 
@@ -81,6 +82,8 @@ Second pass, this time having Claude ask me Socratic questions to make sure I un
 
 
 [^~within-lifetime-vs-innate]: Hm I am conflating things here that I need to tease apart – within-lifetime vs innate behavior and local rules vs prespecified reward optimization are not exactly the same thing
+
+[^~baldwin-effect]: Some key names in this debate for looking into this further later – [Baldwin effect](https://en.wikipedia.org/wiki/Baldwin_effect), [genetic assimilation](https://en.wikipedia.org/wiki/Genetic_assimilation)
 
 [^~chemical-reward-seeking]: The big difference is that chemical/protein networks can't change based on local coincident activity (plasticity). Tangential, but I wonder if there is a particular behavior/environment, even in the set tested in this paper, that could differentiate between what the two are capable of doing? Hm actually it seems like chemical/protein networks might be *more* like circuits directly optimized for a specific reward, given they can't learn/change? Interesting.
 

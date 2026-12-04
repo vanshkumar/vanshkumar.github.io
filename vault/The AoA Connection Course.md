@@ -2,7 +2,7 @@
 slug: the-aoa-connection-course
 title: The AoA Connection Course
 date: 2026-11-14
-lastmod: 2026-11-27
+lastmod: 2026-12-04
 type: post
 description: third time's the charm
 ---
@@ -57,3 +57,13 @@ Gut: I'm Vansh. I'm bursting with excitement & fear. I'm ready to take a big ris
 11/26: what would be a vulnerable truth to say to myself? I don't WANT to be grounded/chill, I WANT to feel my intense emotions, my passion, all of it
 
 11/27: new AoA post-course integration experiment – what would be a vulnerable truth to share with others in your life? Ask yourself what would change in your life if everyone knew that truth. What comes to mind is telling loved ones about my low-level depression/mild suicidal thoughts in college. What would change is that they might see me as much more emotional than I present as? Not sure. Felt a lot of anger this morning, triggered by a particular story, so went out to the car & released it for a few minutes. Felt good. Notably I kinda forgot the initial triggering story as I was releasing the anger, which was a little surprising. Then I sensed there was more to feel & put on a song that I find very intense to listen to, and cried a bit. An emotional morning. Oddly the rest of the day I felt a little emotionally overwhelmed / tired. This whole thing takes a lot of energy out of me.
+
+12/4: what would be a vulnerable truth to share with others in your life? Ask yourself what would change in your life if everyone knew that truth. A few things came to mind today:
+- I have no clue what I am doing, career or life wise
+- I am a little afraid of our money situation longer-term
+- My lack of long-term projects/FOCUS makes me feel inadequate
+- I'm terrified of being ordinary
+- I don't feel that I know how to take real risks
+- I am WAY more emotional/sensitive than I let on
+
+If everyone knew these truths.. they would just know how much more doubt & emotion I have than I present with. My life would change in that I could probably connect with them better. Hm yeah I see that I keep saying I want deep collaborators but if they can't see all these things and connect with me, I'm not allowing them in to work with *me*, they are seeing a fake version of me. Interesting. How can I express these vulnerable truths with the people in my life?

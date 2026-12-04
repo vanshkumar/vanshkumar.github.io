@@ -2,6 +2,21 @@
 
 ## What Has Worked
 
+**[2026-12-02] — Diagnosing a missing Obsidian sidenote**
+- Observation: Live Sidenotes 1.0.3 recognized the Adaptive behaviors footnote. With Make room enabled, the user saw its inline fallback in Minimal 8.2.1 and confirmed that the margin card appeared in the Default theme. The `live-sidenotes-minimal.css` snippet moves the right padding to the editor box the plugin measures. A Chromium fixture with the installed CSS verified room for the 240 px card and 16 px gap across four pane widths. The snippet still needs a live Obsidian check.
+- Action: For this theme-specific fallback, keep Make room enabled and try the vault's `live-sidenotes-minimal` snippet in Live Preview. Keep the fix in a snippet so plugin and theme updates can replace their own CSS.
+- Confidence: high
+
+**[2026-12-02] — Live Sidenotes compatibility with site footnotes**
+- Observation: Live Sidenotes 1.0.3 ignores existing unmarked footnotes. In-memory copies with marked labels parsed all five Arabian Nights notes, including the blockquote, and all 18 Blindsight notes, including its repeated reference. The configured Astro renderer accepts `[^~label]` in the normal footnote sequence, but changing an existing label changes its published fragment. The inline `^[~text]` form renders literally on the site.
+- Action: Use the paired reference and definition form for new publishable sidenotes. If trying the plugin on existing published notes, test on a copy so established fragment links stay valid.
+- Confidence: high
+
+**[2026-12-02] — Inserting footnotes with stable labels**
+- Observation: A fixture through this site's Astro Markdown configuration inserted `[^source]` between existing `[^1]` and `[^2]` references. It rendered as 1, 2, 3, kept the existing second note's fragment URL, and ordered the definitions by first reference. Obsidian's inline `^[text]` syntax rendered without a footnote.
+- Action: Give each new footnote a unique label and use it in both the reference and definition. Leave existing labels in place so their published fragment links stay valid.
+- Confidence: high
+
 **[2026-11-29] — Letting margin footnotes stack farther**
 - Observation: Among the 13 articles with footnotes, Blindsight was the only placement outlier when removing the distance limit. At 1280px unrestricted stacking placed all 18 citations in the margin, displaced one by 1,355px, and added 1,193px below the text. The user preferred keeping the stack in the margin even in this case.
 - Action: Stack eligible footnotes without a distance limit. Reserve room below the text for a stack that extends beyond it, and retain endnotes for notes that do not fit the margin and for narrow screens. Test Blindsight for the full stack and Self-reliance for two notes from the same line.

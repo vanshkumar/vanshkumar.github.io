@@ -2,7 +2,7 @@
 slug: notes-on-adaptive-behaviors-emerge-from-hebbian-like-plasticity-through-flexible-attractors
 title: Notes on Adaptive behaviors emerge from Hebbian-like plasticity through flexible attractors
 date: 2026-11-26
-lastmod: 2026-12-01
+lastmod: 2026-12-04
 type: post
 description: local learning rules
 ---
@@ -16,7 +16,7 @@ Stream of consciousness notes from my first pass:
 - "We consider that the rewards animals receive can themselves be sensory events, or be cued by them—the taste of sugar, or the sound of a bell—and that these signals reach neurons as ordinary inputs. Animals will also work for sensory stimulation alone, and some forms of reward learning survive the loss of dopamine."
 	- In other words, animals will seek out *any* signal rather than nothing. I guess this is another way of saying animals are curious/exploratory by default?
 - Rewards arriving as ordinary sensory input is the key distinction here vs other approaches. How might this map to biology?
-	- In particular, rewards are recognized as rewards in an online fashion and the closed-loop with the env creates attractors that prioritize rewards. So it's more like flexible, within-lifetime learning of rewards vs specifying what is a reward up front [^1]
+	- In particular, rewards are recognized as rewards in an online fashion and the closed-loop with the env creates attractors that prioritize rewards. So it's more like flexible, within-lifetime learning of rewards vs specifying what is a reward up front [^~within-lifetime-vs-innate]
 	- The other approach (reward as a prespecified optimization objective) is still obviously useful though. Presumably it would be encoded in the genome.
 	- Seems like a porque no los dos situation. Real biology uses both approaches.
 	- I could see that much simpler, almost proto-organisms, relied more on the online approach early on, but I would think that natural selection would pressure at least some of the within-lifetime learnings of what is reward or not to get encoded into the genome?
@@ -28,9 +28,9 @@ Stream of consciousness notes from my first pass:
 		- World was primarily bacteria made up of DNA + proteins, which was enough for rudimentary forms of intelligence – moving away from environments that lower the probability of successful replication, etc
 		- At some point (~800mya) the neuron showed up, but it's debated what the first animal was like
 		- One interpretation is that first animal was a coral, which is a colony of independent coral polyps (essentially a stomach with neurons & muscles). They have little tentacles which use neurons to detect food & rapidly pull prey into the stomach. Good ex of the reward signal being a sensory event itself, and how many local independent neuronal circuits (polyps) can make up an animal (coral)
-	- So I suppose if the paper is making the claim that "global signals are not needed for reward seeking," I think I already agree with that – local neuronal circuits were already enough to produce functional animals before any centralized brains came about. Reward-seeking/pain-avoiding was also done by bacteria well before the neuron existed, with chemical & protein signaling cascades[^2].
+	- So I suppose if the paper is making the claim that "global signals are not needed for reward seeking," I think I already agree with that – local neuronal circuits were already enough to produce functional animals before any centralized brains came about. Reward-seeking/pain-avoiding was also done by bacteria well before the neuron existed, with chemical & protein signaling cascades[^~chemical-reward-seeking].
 		- There is an assumption here that centralized brain => global signals becoming incentivized & evolving quickly. Does that hold up?
-- Kind of outside the scope of this paper, but.. even if you don't have some globally broadcast reward signal, couldn't the reward-seeking behavior be specified via the network architecture, which in turn is specified fairly thoroughly by the genome (at least for very early animals)[^3]?
+- Kind of outside the scope of this paper, but.. even if you don't have some globally broadcast reward signal, couldn't the reward-seeking behavior be specified via the network architecture, which in turn is specified fairly thoroughly by the genome (at least for very early animals)[^~coral-innate-architecture]?
 	- I guess it can't make the network prioritize a *specific* reward vs others? It can only make broad decisions like "seek out any sensory signal" vs not?
 - "The specific tasks a network could perform depended on its parameters (α, β, η, τ) as much as on its rule, and best-performing settings differed between rules as well as between tasks"
 	- Parameters are things that neuromodulation could plausibly adjust
@@ -70,12 +70,18 @@ Stream of consciousness notes from my first pass:
 
 Nice paper! Echoes a lot of what I've been thinking about this year
 
+---
+
+Second pass, this time having Claude ask me Socratic questions to make sure I understand the details & also specifically focusing on how *in vitro* neuron cultures might be able to test the ideas in the preprint.
 
 
 
 
-[^1]: Hm I am conflating things here that I need to tease apart – within-lifetime vs innate behavior and local rules vs prespecified reward optimization are not exactly the same thing
 
-[^2]: The big difference is that chemical/protein networks can't change based on local coincident activity (plasticity). Tangential, but I wonder if there is a particular behavior/environment, even in the set tested in this paper, that could differentiate between what the two are capable of doing? Hm actually it seems like chemical/protein networks might be *more* like circuits directly optimized for a specific reward, given they can't learn/change? Interesting.
 
-[^3]: The coral example might be an illuminating concrete case to think thru here
+
+[^~within-lifetime-vs-innate]: Hm I am conflating things here that I need to tease apart – within-lifetime vs innate behavior and local rules vs prespecified reward optimization are not exactly the same thing
+
+[^~chemical-reward-seeking]: The big difference is that chemical/protein networks can't change based on local coincident activity (plasticity). Tangential, but I wonder if there is a particular behavior/environment, even in the set tested in this paper, that could differentiate between what the two are capable of doing? Hm actually it seems like chemical/protein networks might be *more* like circuits directly optimized for a specific reward, given they can't learn/change? Interesting.
+
+[^~coral-innate-architecture]: The coral example might be an illuminating concrete case to think thru here

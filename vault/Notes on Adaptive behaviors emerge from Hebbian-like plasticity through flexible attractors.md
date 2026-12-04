@@ -7,9 +7,11 @@ type: post
 description: local learning rules
 ---
 
-Notes on [this preprint](https://www.biorxiv.org/content/10.64898/2026.11.18.767638v1). I chatted/worked some with the first author early in 2026 on the code underlying the simulations in this paper.
+Working through [this preprint](https://www.biorxiv.org/content/10.64898/2026.11.18.767638v1). I chatted/worked some with the first author early in 2026 on the code underlying the simulations in this paper.
 
-Stream of consciousness notes from my first pass:
+##  Notes
+
+Mostly stream of consciousness + a few updates from Claude Socratic questioning:
 - "In these networks, actions that produce input become self-sustaining states (attractors) of network dynamics. Attractors reside in an activity-weight space and mediate behaviors, and adapt to their environments rather than being fixed properties of the networks."
 	- Online, closed-loop with environment nature of this approach appeals to me
 - Feels like work that depends a lot on how the network architecture is configured
@@ -75,8 +77,44 @@ Stream of consciousness notes from my first pass:
 
 Nice paper! Echoes a lot of what I've been thinking about this year
 
+## Thinking about how *in vitro* neuron cultures might test the paper's ideas
 
+Relevant references (didn't read but chatted through them with Claude):
+- [Shahaf & Marom 2001](https://doi.org/10.1523/JNEUROSCI.21-22-08782.2001)
+	- Neuron culture stimulated with fixed frequency until it produces a target response, at which point stimulation stops for a period of time
+	- Culture learns to produce the target response over time
+	- Explanation – stimulation drives the network to “try out” different topologies by modifying neuronal connections, and removing the stimulus simply freezes the network in its last configuration
+- [Sinapayen et al. 2017](https://doi.org/10.1371/journal.pone.0170388): learning by stimulation avoidance (LSA)
+	- Simulation only (spiking neural nets)
+	- STDP in a closed loop
+		- If an output's spike turns stimulation off, the input neurons fired before that spike and go quiet after it. Their synapses onto that output only fire before it, so they strengthen
+		- If an output's spike turns stimulation on, the input neurons start firing just after it, so those synapses weaken
+	- Over many cycles, whatever ends stimulation gets stronger and whatever starts it gets pruned. No reward signal; the timing set by the environment does all the work
+- [Masumori et al. 2020](https://doi.org/10.1162/artl_a_00314): stimulus avoidance in cultures driving robots, with no experiment where the response brings stimulation
+- [Wagenaar et al. 2006](https://doi.org/10.1186/1471-2202-7-11): bursting in cortical cultures
 
+### 2AFC task in culture
+
+For the 2AFC task in the preprint (3 neuron network, output neurons determine whether next input is activity or silence), the Shahaf paper & the Sinapayen paper would predict a culture would settle on the silent arm, but the preprint predicts it settles on the activity-producing arm.
+
+Notably the exact 2AFC task from the preprint wasn't actually done in culture in those two papers (or in other papers afaict) – Shahaf protocol did not have a closed loop when the culture was silent, and Sinapayen is simulation only. So doing a 2AFC experiment on a neuron culture seems worthwhile, as it can help distinguish here.
+
+### Simulations that might be useful to run
+
+Do the local learning rules from the preprint (PC, etc) still predict stimulation seeking in a network that looks more like a culture? Specifically ones that have:
+- Recurrence, probably the biggest difference
+- Spontaneous bursting (Wagenaar paper above shows that cultures do this)
+- Connectivity that keeps changing (should happen naturally with spontaneous bursting + presynaptic plasticity gating)
+
+What happens if you run the protocol from the Shahaf paper on the simulated network? Do you get similar learning curves to that paper? My guess is yes based on my understanding of their protocol, but worth checking.
+
+Should timing be added to the model somehow? The delay between output response and environmental input to the network will have to be set in culture and presumably matters there for STDP, so worth thinking about if it should go in the model too.
+
+### Other thoughts
+
+- Shahaf paper & other neuron culture papers have cultures with ~100-200k neurons, which is way larger than any of the simulated models. Is there "size risk" due to that?
+- Proper 2AFC requires input neurons specifically being stimulated and not any other neurons; how feasible is that in a culture setting?
+- Will inhibitory neurons be present in the culture? Does that matter?
 
 
 

@@ -2,6 +2,16 @@
 
 ## What Has Worked
 
+**[2026-12-05] — Finding prior teaching material**
+- Observation: Under “Other (random projects etc),” the 2025 Annual Review links three class syllabi Vansh drafted on Anki, newborn care, and Studio Ghibli and parenting. It lists the Education Anti-Book Club separately and gives no teaching dates for the syllabi.
+- Action: Use that section to find existing material when brainstorming classes. Look for a separate account of a session before describing any of the three as a class Vansh has taught.
+- Confidence: high
+
+**[2026-12-05] — Teaching from Partition Summer**
+- Observation: The published comic post documents the gift Pappi received on his 85th birthday and the production choices Vansh would change. The linked Comic Co-Creation Workflow records the plan he made before illustrating.
+- Action: When drawing teaching examples from this project, use the post for what happened and the workflow for the original storyboard process. Character sheets and separate caption layers belong among the improvements Vansh would make on a second comic.
+- Confidence: high
+
 **[2026-12-02] — Diagnosing a missing Obsidian sidenote**
 - Observation: Live Sidenotes 1.0.3 recognized the Adaptive behaviors footnote. With Make room enabled, the user saw its inline fallback in Minimal 8.2.1 and confirmed that the margin card appeared in the Default theme. The `live-sidenotes-minimal.css` snippet moves the right padding to the editor box the plugin measures. A Chromium fixture with the installed CSS verified room for the 240 px card and 16 px gap across four pane widths. The snippet still needs a live Obsidian check.
 - Action: For this theme-specific fallback, keep Make room enabled and try the vault's `live-sidenotes-minimal` snippet in Live Preview. Keep the fix in a snippet so plugin and theme updates can replace their own CSS.

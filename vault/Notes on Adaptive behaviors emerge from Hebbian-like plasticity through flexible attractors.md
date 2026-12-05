@@ -126,6 +126,8 @@ Do the local learning rules from the preprint (PC, etc) still predict stimulatio
 
 How does timing (inter-trial interval) affect the preprint results? It seems to be a key distinction between the 2AFC above & the Shahaf paper's protocol, and is also a key factor in the Sinapayen STDP-driven results. It will be an important setting for a live culture as well.
 
+Masumori also found reduced downstream responses to inputs that the culture could not successfully control. Their simulations showed that this depended on the balance of potentiation and depression in the STDP window. It would be useful to compare how the preprint’s rules respond to controllable versus uncontrollable stimulation.
+
 ### Other thoughts
 
 - Proper 2AFC requires input neurons (or groups of neurons) specifically being stimulated and not any other neurons; how feasible is that in a culture setting? A single pulse might set off a network-wide burst

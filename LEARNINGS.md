@@ -2,6 +2,11 @@
 
 ## What Has Worked
 
+**[2026-12-05] — Copying section links**
+- Observation: Astro already gives the Adaptive behaviors post’s italicized heading a working fragment. Vansh prefers the `#` to appear when hovering the heading. The shared article layout also renders a generated Footnotes heading.
+- Action: Use the rendered heading ID for the link. Reveal the control on heading hover or keyboard focus, keep it visible on touchscreens, and skip headings inside the footnotes block.
+- Confidence: high
+
 **[2026-12-05] — Finding prior teaching material**
 - Observation: Under “Other (random projects etc),” the 2025 Annual Review links three class syllabi Vansh drafted on Anki, newborn care, and Studio Ghibli and parenting. It lists the Education Anti-Book Club separately and gives no teaching dates for the syllabi.
 - Action: Use that section to find existing material when brainstorming classes. Look for a separate account of a session before describing any of the three as a class Vansh has taught.

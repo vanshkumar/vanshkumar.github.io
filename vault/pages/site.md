@@ -34,6 +34,10 @@ site:
     lastUpdatedTemplate: Last updated {date}
     replyEmail: vanshkumar95@gmail.com
     replyLabel: "Reply by email:"
+    sectionLinks:
+      copyLabel: Copy link to this section
+      copied: Section link copied
+      fallback: Copy the section URL from the address bar
   writing:
     postLabel: Blog
     noteLabel: Notes

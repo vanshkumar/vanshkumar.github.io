@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import SectionLinks from '../components/SectionLinks.astro';
 import { formatCopy, getSiteCopy } from '../lib/site-copy';
 
 const {
@@ -82,6 +83,7 @@ const { replyEmail, replyLabel } = siteCopy.content;
       </div>
     ) : null}
   </article>
+  <SectionLinks copy={siteCopy.content.sectionLinks} />
 </BaseLayout>
 
 <script>

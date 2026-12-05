@@ -2,7 +2,7 @@
 slug: notes-on-adaptive-behaviors-emerge-from-hebbian-like-plasticity-through-flexible-attractors
 title: Notes on Adaptive behaviors emerge from Hebbian-like plasticity through flexible attractors
 date: 2026-11-26
-lastmod: 2026-12-04
+lastmod: 2026-12-05
 type: post
 description: local learning rules
 ---
@@ -50,10 +50,10 @@ Mostly stream of consciousness + a few updates from Claude Socratic questioning:
 	- Huh I didn't know that either! Worth looking into in more detail
 	- Many networks reproduced this interference-dependent forgetting, retaining more memory with no input than with constant input
 		- Makes sense given presynaptic input is a gate to plasticity
-	- When switching across contexts, many local rules but not the RPE rule retained memory of the prior context
-		- "Unlike PC and LPL, the RPE rule nearly erases the inactive context when contexts alternate (Fig. 5e,f), consistent with its error signal reaching every synapse rather than only those of the active context"
-		- Hmm but RPE also has presynaptic input as a gate to plasticity, so why did it forget the inactive context? Shouldn't they all retain the inactive context because weight updates don't happen when there is no input to the inactive context neuron?
-		- Best guess: activity noise means that even during an A block, the B input neuron is sometimes active, leading to weight updates for B synapses even during an A block. RPE thus performs weight updates for B synapses using A error signals
+	- When switching across contexts, PC/LPL but not the RPE rule retained memory of the prior context
+		- "the RPE rule nearly erases the inactive context when contexts alternate (Fig. 5e,f), consistent with its error signal reaching every synapse rather than only those of the active context"
+		- Hmm but RPE also has presynaptic input as a gate to plasticity, so why does it forget the inactive context? Shouldn't they all retain the inactive context because weight updates don't happen when there is no input to the inactive context neuron?
+		- Ah it's because of activity noise – during a context A block, the B input neuron is sometimes active due to noise, leading to weight updates for B synapses even during an A block. RPE thus performs weight updates for B synapses using A error signals because there is noise
 		- In other words, the RPE "error signal reaching every synapse" only works because noise keeps the inactive input active
 - "Is the input neuron simply a reward signal under another name?"
 	- Yeah this is the question on my mind, though one obvious difference is the propagation of the reward signal thru the network rather than an unchanged reward signal broadcast to all neurons immediately
@@ -79,27 +79,43 @@ Nice paper! Echoes a lot of what I've been thinking about this year
 
 ## Thinking about how *in vitro* neuron cultures might test the paper's ideas
 
-Relevant references (didn't read but chatted through them with Claude):
+All of this section is based on Socratic questions from + discussion with Claude
+
+Relevant references (didn't read, just chatted through them with Claude):
 - [Shahaf & Marom 2001](https://doi.org/10.1523/JNEUROSCI.21-22-08782.2001)
 	- Neuron culture stimulated with fixed frequency until it produces a target response, at which point stimulation stops for a period of time
 	- Culture learns to produce the target response over time
-	- Explanation – stimulation drives the network to “try out” different topologies by modifying neuronal connections, and removing the stimulus simply freezes the network in its last configuration
+		- Preprint's logic/rule would also predict this result
+	- Their explanation (from Sinapayen) – stimulation drives the network to “try out” different topologies by modifying neuronal connections, and removing the stimulus simply freezes the network in its last configuration [^~sinapayen-explanation]
+	- They propose a general stimulus avoidance principle
+	- Notably no experiment where the network's response can *bring* stimulation, which is where their stimulus avoidance account & the preprint's prediction would differ
 - [Sinapayen et al. 2017](https://doi.org/10.1371/journal.pone.0170388): learning by stimulation avoidance (LSA)
 	- Simulation only (spiking neural nets)
 	- STDP in a closed loop
-		- If an output's spike turns stimulation off, the input neurons fired before that spike and go quiet after it. Their synapses onto that output only fire before it, so they strengthen
+		- If an output's spike turns stimulation off, the input neurons fired before that spike and go quiet after it. The input neurons spike only before the output does, so their synapses onto it strengthen
 		- If an output's spike turns stimulation on, the input neurons start firing just after it, so those synapses weaken
 	- Over many cycles, whatever ends stimulation gets stronger and whatever starts it gets pruned. No reward signal; the timing set by the environment does all the work
-- [Masumori et al. 2020](https://doi.org/10.1162/artl_a_00314): stimulus avoidance in cultures driving robots, with no experiment where the response brings stimulation
+	- Did run an experiment where the network's response brings stimulation, and found it settled on avoiding stimulus. Notably this was with bursts suppressed.
+- [Masumori et al. 2020](https://doi.org/10.1162/artl_a_00314): stimulus avoidance in cultures driving robots
+	- Similar protocol to Shahaf where a target response ends stimulation
+	- Like Shahaf, no experiment where the network's response brings stimulation
 - [Wagenaar et al. 2006](https://doi.org/10.1186/1471-2202-7-11): bursting in cortical cultures
 
-### 2AFC task in culture
+### 2AFC task
 
-For the 2AFC task in the preprint (3 neuron network, output neurons determine whether next input is activity or silence), the Shahaf paper & the Sinapayen paper would predict a culture would settle on the silent arm, but the preprint predicts it settles on the activity-producing arm.
+The 2AFC task in the preprint has one input neuron, optional hidden layer(s), and two output neurons, where the output neurons' difference in activity determines if the next input to the network is activity or silence.
 
-Notably the exact 2AFC task from the preprint wasn't actually done in culture in those two papers (or in other papers afaict) – Shahaf protocol did not have a closed loop when the culture was silent, and Sinapayen is simulation only. So doing a 2AFC experiment on a neuron culture seems worthwhile, as it can help distinguish here.
+![[Screenshot 2026-12-05 at 6.19.26 AM.png|Fig 1]]
 
-### Simulations that might be useful to run
+For this task, the Shahaf, Sinapayen, and Masumori papers would predict[^~shahaf-prediction] the culture settles on the silent arm, whereas the preprint's model would predict settling on the activity-producing arm.
+
+Shahaf and Masumori run experiments in culture where a target response from the network _ends_ stimulation. Both a stimulus avoidance principle & the preprint's rule predict learning given that protocol. But they do not run an experiment like the 2AFC above where a response *brings* stimulation, which is where a stimulus avoidance principle & the preprint's rule would differ.
+
+Sinapayen is simulation only, and did run a "response brings stimulation" 2AFC-style task, where they found the network preferred the silent arm. But it had bursts suppressed, which real cultures do have.
+
+So doing a 2AFC experiment on a neuron culture seems quite useful, as it would help distinguish between these accounts.
+
+### Simulations that might be useful to run before culture experiments
 
 Do the local learning rules from the preprint (PC, etc) still predict stimulation seeking in a network that looks more like a culture? Specifically ones that have:
 - Recurrence, probably the biggest difference
@@ -112,8 +128,8 @@ Should timing be added to the model somehow? The delay between output response a
 
 ### Other thoughts
 
-- Shahaf paper & other neuron culture papers have cultures with ~100-200k neurons, which is way larger than any of the simulated models. Is there "size risk" due to that?
-- Proper 2AFC requires input neurons specifically being stimulated and not any other neurons; how feasible is that in a culture setting?
+- Proper 2AFC requires input neurons specifically being stimulated and not any other neurons; how feasible is that in a culture setting? A single pulse might set off a network-wide burst
+- How many neurons will the culture contain? Is there "size risk" to the experiment from having too many?
 - Will inhibitory neurons be present in the culture? Does that matter?
 
 
@@ -126,3 +142,7 @@ Should timing be added to the model somehow? The delay between output response a
 [^~chemical-reward-seeking]: The big difference is that chemical/protein networks can't change based on local coincident activity (plasticity). Tangential, but I wonder if there is a particular behavior/environment, even in the set tested in this paper, that could differentiate between what the two are capable of doing? Hm actually it seems like chemical/protein networks might be *more* like circuits directly optimized for a specific reward, given they can't learn/change? Interesting.
 
 [^~coral-innate-architecture]: The coral example might be an illuminating concrete case to think thru here
+
+[^~sinapayen-explanation]: From [Sinapayen et al. 2017's summary of their results](https://doi.org/10.1371/journal.pone.0170388)
+
+[^~shahaf-prediction]: Shahaf paper doesn't offer an explicit prediction for the 2AFC task, this comes from applying their general stimulus avoidance principle to this task

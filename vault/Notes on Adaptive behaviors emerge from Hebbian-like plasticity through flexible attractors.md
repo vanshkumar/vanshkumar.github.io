@@ -82,7 +82,7 @@ Nice paper! Echoes a lot of what I've been thinking about this year
 
 All of this section is based on Socratic questions + discussion with Claude & ChatGPT
 
-Some relevant references from the stimulus-avoidance literature (didn't read in detail, only chatted through with LLMs):
+Some relevant references from the stimulus-avoidance literature (didn't read in detail, only chatted about thoroughly with LLMs):
 - [Shahaf & Marom 2001](https://doi.org/10.1523/JNEUROSCI.21-22-08782.2001): original learning **in cultures**
 	- Neuron culture stimulated with fixed frequency until it produces a target response, at which point stimulation stops for a period of time
 	- Culture learns to produce the target response over time
@@ -94,7 +94,7 @@ Some relevant references from the stimulus-avoidance literature (didn't read in 
 		- If an output's spike turns stimulation on, the input neurons start firing just after it, so those synapses weaken
 	- Over many cycles, whatever ends stimulation gets stronger and whatever starts it gets pruned. The timing set by the environment is key
 	- Another stimulation-avoidance style principle
-	- Think network-wide bursts interfere with this effect
+	- They think network-wide bursts interfere with this effect
 - [Masumori et al. 2020](https://doi.org/10.1162/artl_a_00314): stimulus avoidance **in cultures** driving robots
 	- Similar protocol to Shahaf where a target response ends stimulation
 	- Like Shahaf, does not directly test a 2AFC where one action produces stimulation and the alternative produces silence
@@ -108,7 +108,7 @@ The 2AFC task in the preprint has one input neuron, optional hidden layer(s), an
 
 A stimulation-vs-silence choice task like this 2AFC seems useful because the existing studies leave its outcome in culture unresolved, but point towards stimulation-avoidance rather than the stimulation seeking the preprint demonstrates.
 
-Shahaf runs experiments in culture which are *similar* to this 2AFC but (1) don't have a way for the culture to choose to bring stimulation back, and (2) have different temporal characteristics – stimulation continues at a fixed frequency until a target response criterion is met, after which it stops for five minutes. My guess is that PC might also reproduce Shahaf’s learning result, through changes during stimulation and preservation of selected configurations during pauses. This is worth testing using their actual protocol in simulation.
+Shahaf runs experiments in culture which are *similar* to this 2AFC but (1) don't have a way for the culture to choose to bring stimulation back, and (2) have different temporal characteristics – stimulation continues at a fixed frequency until a target response criterion is met, after which it stops for five minutes. It's worth testing their protocol in simulation to see if PC reproduces Shahaf’s learning result.
 
 Sinapayen is simulation only, but also don't seem to have run something directly comparable to the 2AFC task above. Their STDP mechanism showed stimulation avoidance in a 3-neuron chain (Fig. 4C in their paper).
 
@@ -116,7 +116,7 @@ So doing a 2AFC experiment on a neuron culture seems quite useful, as it would h
 
 ### Simulations that might be useful to run before culture experiments
 
-What happens if you run the protocol from the Shahaf paper on the simulated network? Do you get similar learning curves to that paper? My guess is yes based on my understanding of their protocol, but worth testing.
+What happens if you run the protocol from the Shahaf paper on the PC network? Do you get similar learning curves to that paper? This would be a very interesting test.
 
 Do the local learning rules from the preprint still predict stimulation seeking in a network that looks more like a culture? Specifically ones that have:
 - Recurrence, probably the biggest difference

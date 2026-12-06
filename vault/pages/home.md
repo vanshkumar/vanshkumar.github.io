@@ -16,7 +16,7 @@ home:
 wordGarden:
   sectionLabel: Writing activity
   rangeDescriptionTemplate: The visual calendar covers {startDate} through {endDate}. Active days can be focused to hear their word totals.
-  calendarLabel: Word activity calendar. Scroll horizontally to see earlier weeks.
+  calendarLabel: Word activity calendar
   legendLabel: Activity intensity legend
   quietLabel: Quiet
   flourishingLabel: Flourishing

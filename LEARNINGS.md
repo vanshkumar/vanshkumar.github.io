@@ -2,6 +2,11 @@
 
 ## What Has Worked
 
+**[2026-12-06] — Word Garden without sideways scrolling**
+- Observation: The homepage column tops out at 710px. The old 41rem calendar minimum exceeded that width at the site's 110% root font size. A fluid grid fits all 53 weeks on desktop and two rows of 27 and 26 weeks at phone widths.
+- Action: Size the homepage calendar to its container and repeat the weekday labels on the second row. Check the final month label and daily tooltips at the right edge of each row.
+- Confidence: high
+
 **[2026-12-05] — Posts archive naming**
 - Observation: Vansh switched the archive label back to “Posts.” The homepage directory uses lowercase “posts,” and the article links, legacy Terrain heading, redirects, and RSS description also name this collection.
 - Action: Keep these labels in sync across `vault/pages/home.md`, `posts.md`, `site.md`, and `terrain.md` when renaming the archive.

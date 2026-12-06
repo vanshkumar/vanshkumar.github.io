@@ -2,6 +2,8 @@
 import { formatCopy } from '../lib/site-copy';
 
 const { garden, copy } = Astro.props;
+const weeksPerRow = Math.ceil(garden.weeks.length / 2);
+const rows = [garden.weeks.slice(0, weeksPerRow), garden.weeks.slice(weeksPerRow)];
 const number = new Intl.NumberFormat('en-US');
 const touchedLabel = (day) =>
   formatCopy(
@@ -28,18 +30,18 @@ const rangeDescription = formatCopy(copy.rangeDescriptionTemplate, {
   </p>
 
   <div
-    class="word-garden-scroll"
-    tabindex="0"
+    class="word-garden-calendar"
+    style={`--year-weeks: ${garden.weeks.length}; --row-weeks: ${weeksPerRow}`}
+    role="group"
     aria-label={copy.calendarLabel}
     aria-describedby="word-garden-range-description"
   >
-    <div class="word-garden-calendar">
-      <div class="word-garden-weekdays" aria-hidden="true">
-        {copy.weekdayLabels.map((label) => <span>{label}</span>)}
-      </div>
-
-      <div class="word-garden-weeks">
-        {garden.weeks.map((week) => (
+    {rows.map((weeks) => (
+      <div class="word-garden-row">
+        <div class="word-garden-weekdays" aria-hidden="true">
+          {copy.weekdayLabels.map((label) => <span>{label}</span>)}
+        </div>
+        {weeks.map((week) => (
           <div class="word-garden-week">
             <span class="word-garden-month" aria-hidden="true">
               {week.monthLabel}
@@ -70,7 +72,7 @@ const rangeDescription = formatCopy(copy.rangeDescriptionTemplate, {
           </div>
         ))}
       </div>
-    </div>
+    ))}
   </div>
 
   <div class="word-garden-legend" aria-label={copy.legendLabel}>

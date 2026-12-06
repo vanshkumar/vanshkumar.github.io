@@ -116,7 +116,7 @@ So doing a 2AFC experiment on a neuron culture seems quite useful, as it would h
 
 ### Simulations that might be useful to run before culture experiments
 
-What happens if you run the protocol from the Shahaf paper on the PC network? Do you get similar learning curves to that paper? This would be a very interesting test.
+What happens if you run the protocol from the Shahaf paper on the PC network? Do you get similar learning curves to that paper? This would be a very interesting test to run.
 
 Do the local learning rules from the preprint still predict stimulation seeking in a network that looks more like a culture? Specifically ones that have:
 - Recurrence, probably the biggest difference

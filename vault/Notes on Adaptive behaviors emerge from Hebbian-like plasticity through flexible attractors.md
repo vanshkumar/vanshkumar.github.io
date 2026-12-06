@@ -106,7 +106,7 @@ The 2AFC task in the preprint has one input neuron, optional hidden layer(s), an
 
 ![[Screenshot 2026-12-05 at 6.19.26 AM.png|from Fig 1 in the preprint]]
 
-A stimulation-vs-silence choice task like this 2AFC seems useful because the existing studies leave its outcome **in culture** unresolved, but point towards stimulation-avoidance rather than the stimulation seeking the preprint demonstrates.
+A stimulation-vs-silence choice task like this 2AFC seems useful because the existing studies leave its outcome in culture unresolved, but point towards stimulation-avoidance rather than the stimulation seeking the preprint demonstrates.
 
 Shahaf runs experiments in culture which are *similar* to this 2AFC but (1) don't have a way for the culture to choose to bring stimulation back, and (2) have different temporal characteristics – stimulation continues at a fixed frequency until a target response criterion is met, after which it stops for five minutes. My guess is that PC might also reproduce Shahaf’s learning result, through changes during stimulation and preservation of selected configurations during pauses. This is worth testing using their actual protocol in simulation.
 

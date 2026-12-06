@@ -2,6 +2,11 @@
 
 ## What Has Worked
 
+**[2026-12-05] — Adaptive behaviors post outline**
+- Observation: Vault backup `0155ee7` promoted all five headings in the Adaptive behaviors post. Restoring the previous outline passed Pages verification and retained the section fragments, including `#2afc-task`.
+- Action: Keep Notes and the following section on neuron cultures at H2. Keep the three subsections beneath the latter at H3 so their nesting matches the author's outline.
+- Confidence: high
+
 **[2026-12-05] — Copying section links**
 - Observation: Astro already gives the Adaptive behaviors post’s italicized heading a working fragment. Vansh prefers the `#` to appear when hovering the heading. The shared article layout also renders a generated Footnotes heading.
 - Action: Use the rendered heading ID for the link. Reveal the control on heading hover or keyboard focus, keep it visible on touchscreens, and skip headings inside the footnotes block.

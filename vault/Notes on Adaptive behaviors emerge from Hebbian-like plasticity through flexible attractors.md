@@ -144,6 +144,6 @@ Masumori also found reduced downstream responses to inputs that the culture coul
 
 [^~coral-innate-architecture]: The coral example might be an illuminating concrete case to think thru here
 
-[^~claude-rpe-sim]: Confirmed by Claude running a simulation on the public repo. Zeroing the noise on the two input neurons in the Fig. 5e–f notebook took RPE from holding the inactive context in 18% of seeds to 100%, and its accuracy from 0.69 to 1.00. PC held it in 100% either way.
+[^~claude-rpe-sim]: Confirmed by Claude running [a simulation](https://github.com/vanshkumar/hebbian-flexible-attractors/compare/main...input-noise-ablation) on the public repo. Zeroing the noise on the two input neurons in the Fig. 5e–f notebook took RPE from holding the inactive context in 18% of seeds to 100%. PC held it 100% either way.
 
 [^~sinapayen-explanation]: From [Sinapayen et al. 2017's summary of their explanation](https://doi.org/10.1371/journal.pone.0170388)

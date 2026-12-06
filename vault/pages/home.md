@@ -42,7 +42,7 @@ Here you can find:
 - what I’m [reading](/shelf)
 - more [about me](/about)
 - words I've written
-	- [blog](/posts)
+	- [posts](/posts)
 	- [notes](/notes)
 	- [poems](/poems)
 

@@ -2,6 +2,11 @@
 
 ## What Has Worked
 
+**[2026-12-05] — Posts archive naming**
+- Observation: Vansh switched the archive label back to “Posts.” The homepage directory uses lowercase “posts,” and the article links, legacy Terrain heading, redirects, and RSS description also name this collection.
+- Action: Keep these labels in sync across `vault/pages/home.md`, `posts.md`, `site.md`, and `terrain.md` when renaming the archive.
+- Confidence: high
+
 **[2026-12-05] — Adaptive behaviors post outline**
 - Observation: Vault backup `0155ee7` promoted all five headings in the Adaptive behaviors post. Restoring the previous outline passed Pages verification and retained the section fragments, including `#2afc-task`.
 - Action: Keep Notes and the following section on neuron cultures at H2. Keep the three subsections beneath the latter at H3 so their nesting matches the author's outline.

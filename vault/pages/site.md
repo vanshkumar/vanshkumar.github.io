@@ -39,7 +39,7 @@ site:
       copied: Section link copied
       fallback: Copy the section URL from the address bar
   writing:
-    postLabel: Blog
+    postLabel: Posts
     noteLabel: Notes
     poemLabel: Poem
     logsTitle: Logs
@@ -71,13 +71,13 @@ site:
       projectLogMoved: This project log moved
       writingMoved: This writing moved
       taggedPathMoved: This tagged path moved
-      writingNowPost: This writing is now on the Blog
+      writingNowPost: This writing is now under Posts
       writingNowNote: This writing is now in notes
       guessesNowNotes: Guesses now live under notes
       hunchesNowNotes: Hunches now live under notes
-      projectsNowPosts: Projects now live on the Blog
+      projectsNowPosts: Projects now live under Posts
       questionsNowNotes: Questions now live under notes
   rss:
     title: Vansh Kumar — Writing
-    description: Blog posts and notes from Vansh Kumar.
+    description: Posts and notes from Vansh Kumar.
 ---

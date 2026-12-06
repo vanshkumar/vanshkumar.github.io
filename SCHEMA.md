@@ -63,7 +63,7 @@ Source of truth is the Obsidian vault in `vault/`. Build sync copies public cont
     `heroTitle?` `heroAccent?`
   - `home.md` owns the live homepage prose, its `home` display settings, and Word
     Garden labels through `wordGarden`. Keep exactly one `<!-- home-comic -->`
-    marker where the comic belongs. Lowercase blog, notes, and poems navigation lives in the
+    marker where the comic belongs. Lowercase posts, notes, and poems navigation lives in the
     Markdown directory. `home.selected.title` and `home.selected.slugs` control the selected
     posts heading and ordered list; every selected slug must resolve to a Post. Draft selections
     are omitted during sync without changing the authored list, and return when published.
@@ -114,7 +114,7 @@ are not part of the root Terrain collection.
 
 ## URLs and Compatibility
 
-- `/posts` (Blog) and `/notes` (Notes) are the public archives. Posts are sorted by `date` (falling back to
+- `/posts` (Posts) and `/notes` (Notes) are the public archives. Posts are sorted by `date` (falling back to
   `lastmod`); Notes are sorted by `lastmod` (falling back to `date`), with slug tie-breakers.
 - `/poems` is the poetry archive; `/poems/<slug>` renders each poem.
 - `/posts/<slug>` and `/notes/<slug>` are both generated for every Terrain entry. The namespace

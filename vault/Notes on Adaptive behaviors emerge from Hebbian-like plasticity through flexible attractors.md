@@ -9,7 +9,7 @@ description: local learning rules
 
 Working through [this preprint](https://www.biorxiv.org/content/10.64898/2026.11.18.767638v1). I chatted/worked some with the first author early in 2026 on the code underlying the simulations in this paper.
 
-##  Notes
+#  Notes
 
 Mostly stream of consciousness + a few updates from Claude Socratic questioning:
 - "In these networks, actions that produce input become self-sustaining states (attractors) of network dynamics. Attractors reside in an activity-weight space and mediate behaviors, and adapt to their environments rather than being fixed properties of the networks."
@@ -78,7 +78,7 @@ Mostly stream of consciousness + a few updates from Claude Socratic questioning:
 
 Nice paper! Echoes a lot of what I've been thinking about this year
 
-## Thinking about how *in vitro* neuron cultures might test the paper's ideas
+# Thinking about how *in vitro* neuron cultures might test the paper's ideas
 
 All of this section is based on Socratic questions + discussion with Claude & ChatGPT
 
@@ -100,7 +100,7 @@ Some relevant references from the stimulus-avoidance literature (didn't read in 
 	- Like Shahaf, does not directly test a 2AFC where one action produces stimulation and the alternative produces silence
 - [Wagenaar et al. 2006](https://doi.org/10.1186/1471-2202-7-11): bursting in cortical cultures
 
-### 2AFC task
+## 2AFC task
 
 The 2AFC task in the preprint has one input neuron, optional hidden layer(s), and two output neurons, where the output neurons' difference in activity determines if the next input to the network is activity or silence.
 
@@ -114,7 +114,7 @@ Sinapayen is simulation only, but also don't seem to have run something directly
 
 So doing a 2AFC experiment on a neuron culture seems quite useful, as it would help distinguish between these accounts.
 
-### Simulations that might be useful to run before culture experiments
+## Simulations that might be useful to run before culture experiments
 
 What happens if you run the protocol from the Shahaf paper on the PC network? Do you get similar learning curves to that paper? This would be a very interesting test to run.
 
@@ -127,7 +127,7 @@ The preprint already shows that inter-trial intervals affect the dynamics. For c
 
 Masumori also found reduced downstream responses to inputs that the culture could not successfully control. Their simulations showed that this depended on the balance of potentiation and depression in the STDP window. It would be useful to compare how the preprint’s rules respond to controllable versus uncontrollable stimulation.
 
-### Other thoughts
+## Other thoughts
 
 - To approximate the preprint’s architecture, we need controlled stimulation of an input population, and measurements of how direct stimulation & evoked bursts affect the output readouts
 - How many neurons will the culture contain? Is there "size risk" to the experiment from having too many?

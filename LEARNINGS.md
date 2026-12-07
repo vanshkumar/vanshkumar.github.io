@@ -2,6 +2,11 @@
 
 ## What Has Worked
 
+**[2026-12-06] — Firsthand examples for professional and teaching courses**
+- Observation: `vault/Impact.md` describes Vansh cofounding Pasadena LEARNs with friends, working on ads forecasting at Google, leading a Google.org team on the Health Equity Tracker, and managing a telehealth team at Verily. The account includes what he valued and regretted in those roles.
+- Action: Use this essay alongside the Annual Review syllabi when looking for courses Vansh could teach from experience, especially on school outreach, public data, and choosing a technical role.
+- Confidence: high
+
 **[2026-12-06] — Word Garden without sideways scrolling**
 - Observation: The homepage column tops out at 710px. The old 41rem calendar minimum exceeded that width at the site's 110% root font size. A fluid grid fits all 53 weeks on desktop and two rows of 27 and 26 weeks at phone widths.
 - Action: Size the homepage calendar to its container and repeat the weekday labels on the second row. Check the final month label and daily tooltips at the right edge of each row.

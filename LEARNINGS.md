@@ -2,6 +2,11 @@
 
 ## What Has Worked
 
+**[2026-12-09] — 2026 Annual Review deployment**
+- Observation: Pages run 48447453878 failed on the public review's opening section. Changing its heading to H2 preserved the fragment `#a-summary-of-what-i-wrote-this-year` and passed the full build. The companion reading index in `vault/scratch/` is outside the published collection.
+- Action: When expanding `vault/2026 Annual Review.md`, keep review prompts under their respective H2 sections and leave the scratch index separate.
+- Confidence: high
+
 **[2026-12-06] — Firsthand examples for professional and teaching courses**
 - Observation: `vault/Impact.md` describes Vansh cofounding Pasadena LEARNs with friends, working on ads forecasting at Google, leading a Google.org team on the Health Equity Tracker, and managing a telehealth team at Verily. The account includes what he valued and regretted in those roles.
 - Action: Use this essay alongside the Annual Review syllabi when looking for courses Vansh could teach from experience, especially on school outreach, public data, and choosing a technical role.

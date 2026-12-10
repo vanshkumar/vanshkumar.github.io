@@ -2,9 +2,9 @@
 
 ## What Has Worked
 
-**[2026-12-09] — Testing automatic article heading levels**
-- Observation: An in-memory remark transform restricted to `src/content/terrain/` rendered the failing revisions `0155ee7` and `9367a77` identically to their manual fixes. All 89 published Posts and Notes at `1cbd5c8` produced identical HTML with and without the transform. The homepage supplies its own Markdown H1.
-- Action: For automatic heading correction, derive H2–H6 from the nesting of parsed Markdown headings under the layout title. Keep the homepage outside the transform and retain the final HTML checks. This was a renderer experiment only.
+**[2026-12-09] — Automatic article heading levels**
+- Observation: A forced Astro build with both failing revisions (`0155ee7` and `9367a77`) passed the site verifier using `remarkArticleHeadings`. All 89 published Posts and Notes at `ff63e8b` retained identical HTML and heading metadata. A Markdown heading in a footnote definition can change the following section's nesting unless it has its own outline.
+- Action: Let the renderer handle Markdown heading levels in Posts and Notes. Scope it to `src/content/terrain/` so the homepage keeps its own H1, process footnote definitions separately, and keep checking the final HTML.
 - Confidence: high
 
 **[2026-12-09] — 2026 Annual Review deployment**

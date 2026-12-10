@@ -15,6 +15,15 @@ test('a Markdown H1 outline renders like the equivalent H2 outline, including se
   assert.deepEqual(authored.metadata.headings.map((heading) => heading.depth), [2, 2, 3, 3]);
 });
 
+for (const entry of ['shelf/book.md', 'logs/project/day-1.md']) {
+  test(`${entry} nests sections under the title and closes heading gaps`, async () => {
+    const fileURL = new URL(`../content/${entry}`, import.meta.url);
+    const { code } = await processor.render('# Notes\n\n#### Details\n\n# Summary', { fileURL });
+    const expected = await renderArticle('## Notes\n\n### Details\n\n## Summary');
+    assert.equal(code, expected.code);
+  });
+}
+
 test('skipped levels close at the right parent and the deepest heading stays at H6', async () => {
   const { metadata } = await renderArticle(`### Start
 ###### Detail
@@ -54,4 +63,10 @@ test('the homepage keeps its own H1', async () => {
   const fileURL = new URL('../content/pages/home.md', import.meta.url);
   const { code } = await processor.render('# Home', { fileURL });
   assert.equal(code, '<h1 id="home">Home</h1>');
+});
+
+test('the Shelf landing page is independent of Shelf notes', async () => {
+  const fileURL = new URL('../content/pages/shelf.md', import.meta.url);
+  const { code } = await processor.render('# Shelf', { fileURL });
+  assert.equal(code, '<h1 id="shelf">Shelf</h1>');
 });

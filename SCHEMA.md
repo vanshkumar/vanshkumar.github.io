@@ -3,6 +3,11 @@
 Source of truth is the Obsidian vault in `vault/`. Build sync copies public content to
 `src/content/` (generated; ignored by git).
 
+For Posts, Notes, Shelf notes, and project logs, the page title supplies the H1.
+Body sections can start with `#` or `##` in Obsidian. Astro renders them from H2
+through H6 according to their nesting, closing any gaps in heading levels while
+preserving the source Markdown.
+
 ## Collections
 
 - **terrain** → root-level `vault/*.md` → canonical `/posts/<slug>` or `/notes/<slug>`
@@ -16,9 +21,6 @@ Source of truth is the Obsidian vault in `vault/`. Build sync copies public cont
   - Every entry must declare `type: post` or `type: note`. Optional `tags` are topic metadata
     only; the former `projects`, `posts`, `hunches`, and `questions` classification tags are retired.
     Change `type` to move an entry between Posts and Notes without changing its slug.
-  - The page title supplies the H1. Body sections can start with `#` or `##` in Obsidian.
-    Astro renders them from H2 through H6 according to their nesting, closing any gaps
-    in heading levels while preserving the source Markdown.
 - **logs** → `vault/logs/<project>/` → `/posts/<project>/logs/<slug>`
   - `date` (required) `lastmod?` `parent` (required or inferred from folder) `day?` `title?`
     `aliases?[]`

@@ -146,7 +146,7 @@ export default defineConfig({
   trailingSlash: 'never',
   markdown: {
     remarkPlugins: [
-      [remarkArticleHeadings, { directory: path.join(CONTENT_ROOT, 'terrain') }],
+      [remarkArticleHeadings, { contentRoot: CONTENT_ROOT }],
       remarkMath,
       [
         wikiLinkPlugin,

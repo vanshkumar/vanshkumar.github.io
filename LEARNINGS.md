@@ -2,9 +2,14 @@
 
 ## What Has Worked
 
+**[2026-12-10] — Shelf and project log heading coverage**
+- Observation: A forced Astro build with H1 sections in The Structure of Scientific Revolutions and an H1 followed by H5 in Aliveline Day 4 preserved both pages’ heading levels and IDs. The renderer produced identical HTML for all seven existing Shelf notes and 32 project logs.
+- Action: Match `terrain`, `shelf`, and `logs` by the first directory under `src/content/`. This covers nested `logs/<project>/<slug>.md` files while letting `pages/shelf.md` and the homepage control their own headings.
+- Confidence: high
+
 **[2026-12-09] — Automatic article heading levels**
 - Observation: A forced Astro build with both failing revisions (`0155ee7` and `9367a77`) passed the site verifier using `remarkArticleHeadings`. All 89 published Posts and Notes at `ff63e8b` retained identical HTML and heading metadata. A Markdown heading in a footnote definition can change the following section's nesting unless it has its own outline.
-- Action: Let the renderer handle Markdown heading levels in Posts and Notes. Scope it to `src/content/terrain/` so the homepage keeps its own H1, process footnote definitions separately, and keep checking the final HTML.
+- Action: Let the renderer handle Markdown heading levels in Posts and Notes. Process footnote definitions separately and keep checking the final HTML.
 - Confidence: high
 
 **[2026-12-09] — 2026 Annual Review deployment**

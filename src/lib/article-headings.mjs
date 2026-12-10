@@ -1,3 +1,5 @@
+import path from 'node:path';
+
 const normalizeHeadings = (node, outline) => {
   if (node.type === 'heading') {
     // Compare authored levels to find siblings, then count parents below the page title.
@@ -14,6 +16,8 @@ const normalizeHeadings = (node, outline) => {
   node.children?.forEach((child) => normalizeHeadings(child, childOutline));
 };
 
-export const remarkArticleHeadings = ({ directory }) => (tree, file) => {
-  if (file.dirname === directory) normalizeHeadings(tree, []);
+export const remarkArticleHeadings = ({ contentRoot }) => (tree, file) => {
+  if (!file.path) return;
+  const [collection] = path.relative(contentRoot, file.path).split(path.sep);
+  if (['terrain', 'shelf', 'logs'].includes(collection)) normalizeHeadings(tree, []);
 };

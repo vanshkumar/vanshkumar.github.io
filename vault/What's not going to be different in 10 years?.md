@@ -2,7 +2,7 @@
 slug: whats-not-going-to-be-different-in-10-years
 title: What's not going to be different in 10 years?
 date: 2026-12-08
-lastmod: 2026-12-08
+lastmod: 2026-12-09
 type: note
 ---
 
@@ -17,3 +17,4 @@ So, a short list of ideas:
 - Elite universities will still exist and likely continue getting more and more wildly expensive. Even more of their perceived value will be due to cultural/status reasons – both the access to high quality peers (as [[Humans preferentially learn from those we consider high status]]), and the status signaling to others parts
 - Science as an enterprise will continue, I don't think humanity will have answered every question by then. It hopefully will look very different though.
 - Choosing where to direct your attention will still remain the key determinant of a life
+- Building mutual trust with other people will still take *time*

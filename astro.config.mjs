@@ -7,6 +7,7 @@ import wikiLinkPlugin from '@flowershow/remark-wiki-link';
 import rehypeExternalLinks from 'rehype-external-links';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import { remarkArticleHeadings } from './src/lib/article-headings.mjs';
 import { rehypeObsidianCallouts } from './src/lib/callouts.mjs';
 import { remarkImageCaptions } from './src/lib/image-captions.mjs';
 import { remarkPdfEmbeds } from './src/lib/pdf-embeds.mjs';
@@ -145,6 +146,7 @@ export default defineConfig({
   trailingSlash: 'never',
   markdown: {
     remarkPlugins: [
+      [remarkArticleHeadings, { directory: path.join(CONTENT_ROOT, 'terrain') }],
       remarkMath,
       [
         wikiLinkPlugin,

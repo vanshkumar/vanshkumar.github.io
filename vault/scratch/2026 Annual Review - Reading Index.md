@@ -4,7 +4,7 @@ date: 2026-12-09
 ---
 [[2026 Annual Review]]
 
-## Postsl
+## Posts
 
 - Feb 9 · [[How Do We Learn Dec 2025 Aliveline]]
 - Apr 17 · [[Montessori school tour notes]]

@@ -24,7 +24,8 @@ Listened to [this lecture](https://www.youtube.com/watch?v=mDynXJYK3pc) yesterda
 - They used wireless recordings of the brains of free flying bats (sick technology!) to test it. Found periodic activation of grid cells in 3D when controlling for behavior – when bats were flying the same extremely stable trajectory
 - Theoretical work had suggested continuous attractor network models could be the network solution for generating grid cells. Population activity of the entorhinal cortex lives on the surface of the neural sheet, which wraps around itself, forming a torus/donut. Recurrent connectivity is set up to enable this
 	- People found evidence of this in rodents
-- Does this torus exist in 3D? They found it does. But how does a 2D torus shape represent 3D? Doesn't seem possible
+- Does this torus exist in 3D? They found it does
+- But how does a torus represent 3D? Doesn't seem possible because a torus is a 2D sheet folded on itself; would need an infinite number of tori stacked on each other to represent 3D
 - Solution is that bats move through 3D in a planar fashion, which is enough to still be able to use a toroidal 2D representation. Kinda crazy! Evolution loves these hacks lol
 - One of my learnings: these networks are more like hardwired recurrent networks which fire in a fixed periodic way to represent an animals' position & location
 	- He answered a q saying that even when a bat is sitting in a corner not moving, the hippocampal network is firing in this same periodic way, representing its location

@@ -2,6 +2,11 @@
 
 ## What Has Worked
 
+**[2026-12-09] — Testing automatic article heading levels**
+- Observation: An in-memory remark transform restricted to `src/content/terrain/` rendered the failing revisions `0155ee7` and `9367a77` identically to their manual fixes. All 89 published Posts and Notes at `1cbd5c8` produced identical HTML with and without the transform. The homepage supplies its own Markdown H1.
+- Action: For automatic heading correction, derive H2–H6 from the nesting of parsed Markdown headings under the layout title. Keep the homepage outside the transform and retain the final HTML checks. This was a renderer experiment only.
+- Confidence: high
+
 **[2026-12-09] — 2026 Annual Review deployment**
 - Observation: Pages run 48447453878 failed on the public review's opening section. Changing its heading to H2 preserved the fragment `#a-summary-of-what-i-wrote-this-year` and passed the full build. The companion reading index in `vault/scratch/` is outside the published collection.
 - Action: When expanding `vault/2026 Annual Review.md`, keep review prompts under their respective H2 sections and leave the scratch index separate.

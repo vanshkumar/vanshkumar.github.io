@@ -685,6 +685,11 @@
 
 ## Patterns and Preferences
 
+**[2026-12-09] — Annual review reading index**
+- Observation: For the 2026 Annual Review, Vansh asked for the original writing and projects as Obsidian links so he could do the reflection himself. Sixteen site Notes have a 2026 `lastmod` and no `date`.
+- Action: Keep the rereading list in `vault/scratch/` with dates and wikilinks, separate update-only entries from dated writing, and leave the review prompts unanswered. Use web links for project artifacts outside the vault.
+- Confidence: high
+
 **[2026-11-28] — Visible address in the reply sign-off**
 - Observation: The user wants “Reply by email: vanshkumar95@gmail.com” with a bold label, an uppercase R, and a linked email address.
 - Action: Keep the label and colon in `site.content.replyLabel`. Render it in bold, then show `replyEmail` as the linked text with the entry title still prefilled as the subject.

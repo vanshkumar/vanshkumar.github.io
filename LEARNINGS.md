@@ -2,6 +2,31 @@
 
 ## What Has Worked
 
+**[2026-12-11] — Dating changes to Now and the Shelf**
+- Observation: The Now page carries a May 27 site date. Its two learning questions were present in February, and the letter from Pasadena first appeared on August 25. The Shelf had a book grid in June and gained its reading log and statistics on October 21.
+- Action: For a chronology of either page, date the specific passage or feature from its revision history. The current page date can cover several distinct versions.
+- Confidence: high
+
+**[2026-12-11] — Dating study sessions and notebook rereadings in Personal**
+- Observation: The Anki changelogs in `How do we learn?/Anki/changelogs/` date individual card decisions across March and April. September’s Stream entries pair new captions with photographs of older handwritten pages.
+- Action: Use the changelogs to date work on a chapter or paper. For Stream, use the entry date for the rereading and look for a date on the original page before assigning the idea to a month.
+- Confidence: high
+
+**[2026-12-11] — Annual review sources outside the periodic notes**
+- Observation: Nine 2026 family dispatches in Personal’s `IRL/` run from January 11 through March 8. `Publish party.md` contains individually dated April and May pieces. The undated `Essays/Tennis financials.md` has a related Grand Slam data archive with July 2026 work in the separate `tennis-prize-money` repository.
+- Action: For family milestones and short pieces, use the dispatch dates and the dates inside `Publish party.md`. Use the tennis repository’s July history to date the project independently of the undated essay stub.
+- Confidence: high
+
+**[2026-12-11] — Linking the annual review index to personal journals**
+- Observation: The 2026 daily and weekly journals live in the separate `Personal` vault under `Periodic/Daily` and `Periodic/Weekly`. April 7 and April 24 each have a second, different entry in the site vault’s `scratch/` folder.
+- Action: For sources in Personal, use an Obsidian open link with the vault name and encoded note path. Use a folder-qualified wikilink for each site scratch note so both entries from the same day can be reopened.
+- Confidence: high
+
+**[2026-12-11] — Reconstructing a month for the annual review**
+- Observation: The annual-review reading index lists the PhD note under May 27, but the March 2 vault backup already contains its conclusion under the earlier filename `Should I apply for a formal PhD program?.md`. The index alone misses work from that month.
+- Action: For month-by-month retrospectives, check the historical vault filenames and dated personal weekly notes alongside the site's reading index. Use the reading log's `finished` field to date book completions.
+- Confidence: high
+
 **[2026-12-10] — Shelf and project log heading coverage**
 - Observation: A forced Astro build with H1 sections in The Structure of Scientific Revolutions and an H1 followed by H5 in Aliveline Day 4 preserved both pages’ heading levels and IDs. The renderer produced identical HTML for all seven existing Shelf notes and 32 project logs.
 - Action: Match `terrain`, `shelf`, and `logs` by the first directory under `src/content/`. This covers nested `logs/<project>/<slug>.md` files while letting `pages/shelf.md` and the homepage control their own headings.

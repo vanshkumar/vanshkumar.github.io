@@ -2,7 +2,7 @@
 slug: 2026-annual-review
 title: 2026 Annual Review
 date: 2026-12-09
-lastmod: 2026-12-11
+lastmod: 2026-12-12
 type: post
 description: it's december??
 ---
@@ -15,6 +15,14 @@ description: it's december??
 - [Steve Schalfman](https://docs.google.com/document/d/1ssa1cbCETAc54qGSIOhCUOiAemBiJvLFxjJJ3ebiBh8/edit?tab=t.0#heading=h.ew16a92kja2k) – a structured thorough template with some evocative prompts
 
 # Scratch
+
+Some thoughts that keep coming up as I think about next year:
+- I want to ask more questions
+- "_It’s become more of a priority to sustain a living in a way that feels deeply tied to others_" ([source](https://newsletter.pathlesspath.com/p/kris-guest-post))
+	- And one of the bottlenecks here is that I keep saying I want deep collaborators, but if they can't see my fear, uncertainty, etc, and really connect with me, I'm not allowing them in to work with *me*, they are seeing a fake version of me
+- I can sense that I am on the edge of breaking something open emotionally in myself, thanks to my recent experiences with & since [[The AoA Connection Course]]. It's pretty scary...
+	- There is also a choice to spend ~4k or not on either the AoA Great Decisions course or 1:1 coaching coming up very soon. I am feeling quite hesitant due to money fears to do either... even though I know I can afford a one-time spend like this AND it is probably the most direct path to living the life I want
+- 
 
 Notes as I look through the calendar:
 - Year started off with Ekansh visiting, which was fun

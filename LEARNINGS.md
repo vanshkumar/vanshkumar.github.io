@@ -2,6 +2,16 @@
 
 ## What Has Worked
 
+**[2026-12-12] — GitHub Support for the personal Pages repository**
+- Observation: GitHub Support routed a history cleanup for this repository through the personal account under Repositories → Repository features → Branches. The Deletes form asks to remove an entire repository.
+- Action: For a file-level cleanup after rewriting history, include the first changed commit and affected pull request count in the private ticket. Keep case details out of the site repository.
+- Confidence: high
+
+**[2026-12-12] — Verifying default branch protection**
+- Observation: The repository’s “Don't kill it” ruleset applies to the default branch. It protects against branch deletion and non-fast-forward updates, with no bypass actors.
+- Action: After an authorized ruleset change, compare the restored configuration with the saved original and verify both rules are effective on `main` using GitHub’s `rules/branches/main` endpoint.
+- Confidence: high
+
 **[2026-12-11] — Dating changes to Now and the Shelf**
 - Observation: The Now page carries a May 27 site date. Its two learning questions were present in February, and the letter from Pasadena first appeared on August 25. The Shelf had a book grid in June and gained its reading log and statistics on October 21.
 - Action: For a chronology of either page, date the specific passage or feature from its revision history. The current page date can cover several distinct versions.

@@ -2,6 +2,7 @@
 type: note
 slug: ways-to-counteract-confirmation-bias
 title: "Ways to counteract confirmation bias"
+date: 2025-10-23
 lastmod: 2026-02-28
 ---
 Because [[Confirmation bias is the one to watch for]], it is especially useful to think through ways to counteract it or even turn it to your advantage.

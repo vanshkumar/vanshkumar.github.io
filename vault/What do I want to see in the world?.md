@@ -2,8 +2,8 @@
 type: note
 slug: what-do-i-want-to-see-in-the-world
 title: What do I want to see in the world?
-lastmod: 2026-11-10
-date: 2026-05-27
+lastmod: 2026-02-28
+date: 2025-10-23
 ---
 Based on:
 - Themes from [[Concretely describe your utopia]]

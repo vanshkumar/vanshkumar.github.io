@@ -1,7 +1,7 @@
 ---
 slug: do-nothing
 title: Do nothing
-date: 2026-10-16
+date: 2026-10-15
 lastmod: 2026-12-07
 type: note
 ---

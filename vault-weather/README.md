@@ -53,7 +53,8 @@ keep the existing published-by-default behavior.
 
 Vault Weather listens for Obsidian metadata and vault file events, refreshes whenever its view
 becomes active, and recalculates activity at each UTC date boundary. The plus button creates a note
-with minimal `date` and `lastmod` frontmatter. Writing entries use `type: post` or `type: note`;
+with `date` and `lastmod` set to the local calendar day, matching the word count and
+Obsidian's modified-date plugin. Writing entries use `type: post` or `type: note`;
 there are no subtype tags. Creating from Posts or Notes automatically uses that type. The All view
 asks only whether to create a Post or Note. Shelf notes additionally require an
 integer `rating` from 0 to 5. Poems are created in `poems/` with no required type or rating.

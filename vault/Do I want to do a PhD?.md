@@ -3,7 +3,7 @@ type: note
 slug: do-i-want-to-do-a-phd
 title: Do I want to do a PhD?
 lastmod: 2026-06-26
-date: 2026-05-27
+date: 2026-02-28
 ---
 I have been playing with the idea of doing a PhD for a looong time. This note centralizes my thoughts on the topic.
 

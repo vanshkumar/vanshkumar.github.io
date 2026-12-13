@@ -1,7 +1,7 @@
 ---
 title: Now
 lastmod: 2026-09-06
-date: 2026-05-27
+date: 2026-02-03
 ---
 Dear friend,
 

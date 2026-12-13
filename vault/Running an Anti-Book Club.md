@@ -1,7 +1,7 @@
 ---
 slug: running-an-anti-book-club
 title: Running an Anti-Book Club
-date: 2026-10-16
+date: 2026-10-15
 lastmod: 2026-11-09
 draft: true
 type: post

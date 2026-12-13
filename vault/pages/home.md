@@ -31,7 +31,7 @@ wordGarden:
     - ""
     - Fri
     - ""
-date: 2026-05-27
+date: 2026-02-03
 ---
 # Hi! I’m a husband, father, and professional dilettante.
 

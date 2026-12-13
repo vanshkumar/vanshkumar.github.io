@@ -3,7 +3,8 @@ import { mkdtemp, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:f
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { WordActivityService, localDay } from '../lib/wordActivity';
+import { localDay } from '../lib/weatherCore';
+import { WordActivityService } from '../lib/wordActivity';
 
 const roots: string[] = [];
 afterEach(async () => { await Promise.all(roots.splice(0).map(root => rm(root, { recursive: true, force: true }))); });

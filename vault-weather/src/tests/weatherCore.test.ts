@@ -103,6 +103,16 @@ describe('weather core', () => {
     ).toBe('---\ndate: 2026-06-17\nlastmod: 2026-06-17\nrating: 4\n---\n\n');
   });
 
+  it.each([
+    [new Date(2026, 11, 9, 23, 59), '2026-12-09'],
+    [new Date(2026, 11, 10, 0, 1), '2026-12-10']
+  ] as const)('dates new writing by the local day at %s', (now, day) => {
+    const draft = createNoteDraft({
+      collectionKey: 'terrain', title: 'A thought', type: 'note', now
+    });
+    expect(draft.markdown).toContain(`date: ${day}\nlastmod: ${day}\n`);
+  });
+
   it('validates required titles and shelf ratings', () => {
     expect(() => createNoteDraft({ collectionKey: 'terrain', title: '' })).toThrow(
       'Entry title is required'

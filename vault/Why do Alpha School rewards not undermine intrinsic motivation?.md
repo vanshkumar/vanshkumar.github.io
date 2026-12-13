@@ -2,7 +2,7 @@
 slug: why-do-alpha-school-rewards-not-undermine-intrinsic-motivation
 title: Why do Alpha School rewards not undermine intrinsic motivation?
 lastmod: 2026-11-18
-date: 2026-05-27
+date: 2025-12-01
 type: note
 ---
 First, is the premise even accurate? Do Alpha graduates have intrinsic motivation for *formal academics*? Unclear.. they may just prefer the real world projects / life skills afternoons and see formal academic learning as something to "get through" in their 2 hours. Hard to say.

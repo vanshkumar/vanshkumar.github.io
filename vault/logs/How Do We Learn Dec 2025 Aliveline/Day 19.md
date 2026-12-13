@@ -1,7 +1,7 @@
 ---
 parent: how-do-we-learn-dec-2025-aliveline
 date: 2026-01-10
-lastmod: 2026-02-10
+lastmod: 2026-01-13
 ---
 ## Day 19 (1/10)
 

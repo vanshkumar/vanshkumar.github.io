@@ -57,6 +57,11 @@ export const noteFilenameFromTitle = (value: unknown): string | null => {
   return filenameBase ? `${filenameBase}.md` : null;
 };
 
+// A new note and today's word count use the writer's local calendar day.
+// Stored YYYY-MM-DD values already denote a day and must not be shifted.
+export const localDay = (now = new Date()) =>
+  `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
 export const dateToIsoDate = (value: unknown): string | null => {
   if (!value) return null;
   const date = value instanceof Date ? value : new Date(String(value));
@@ -184,7 +189,7 @@ export const createNoteDraft = ({
     throw new WeatherCreateError(`${config.titleLabel} must include letters or numbers`);
   }
 
-  const date = dateToIsoDate(now) ?? dateToIsoDate(new Date())!;
+  const date = localDay(Number.isNaN(now.getTime()) ? new Date() : now);
   const fields = [`date: ${date}`, `lastmod: ${date}`];
   if (collectionKey === 'terrain') {
     if (!type) throw new WeatherCreateError('Writing type is required');

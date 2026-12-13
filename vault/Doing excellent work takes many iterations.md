@@ -2,6 +2,7 @@
 type: note
 slug: doing-excellent-work-takes-many-iterations
 title: "Doing excellent work takes many iterations"
+date: 2025-11-17
 lastmod: 2025-11-17
 ---
 To do really excellent work, you need to:

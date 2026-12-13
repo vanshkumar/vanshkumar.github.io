@@ -3,12 +3,11 @@ import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
+import { localDay } from './weatherCore';
 import { aggregateWordActivity, buildCalendar, WORD_DIFF_ARGS, parseWordDiffChanges, PUBLIC_MARKDOWN_PATHS, type WordChange } from '../../../src/lib/word-activity-core.mjs';
 
 const exec = promisify(execFile);
 const marker = '__WORD_GARDEN_COMMIT__';
-export const localDay = (now = new Date()) =>
-  `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
 export function combineActivity(history: WordChange[], diff: string, today: string) {
   const saved = parseWordDiffChanges(`${marker}${today}\n${diff}`);

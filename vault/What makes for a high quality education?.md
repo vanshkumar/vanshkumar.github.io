@@ -2,8 +2,8 @@
 type: note
 slug: what-makes-for-a-high-quality-education
 title: "What makes for a high quality education?"
-lastmod: 2026-06-09
-date: 2026-05-27
+lastmod: 2026-02-25
+date: 2025-11-17
 ---
 ## A positive context
 A social environment & positive cultural context that prizes educational values such as growth, curiosity, learning, wonder.

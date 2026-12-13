@@ -2,7 +2,7 @@
 type: note
 slug: how-can-i-produce-long-content
 title: How can I produce Long Content?
-lastmod: 2026-10-24
+lastmod: 2026-10-23
 date: 2026-06-09
 ---
 I have been thinking about applying the idea of the [Long Now](https://en.wikipedia.org/wiki/Long_Now_Foundation), inspired by the [About page of gwern.net](https://gwern.net/about#long-content):

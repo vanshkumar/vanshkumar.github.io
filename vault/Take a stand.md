@@ -2,6 +2,7 @@
 type: note
 slug: take-a-stand
 title: "Take a stand"
+date: 2025-10-29
 lastmod: 2026-02-28
 ---
 Make positive claims. [[Develop short feedback loops with reality]], and within that [[Treat answers as tools]].

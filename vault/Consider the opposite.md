@@ -2,6 +2,7 @@
 type: note
 slug: consider-the-opposite
 title: "Consider the opposite"
+date: 2025-10-25
 lastmod: 2026-02-28
 ---
 This is a tool and one of the [[Ways to counteract confirmation bias]].

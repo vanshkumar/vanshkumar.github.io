@@ -1,7 +1,7 @@
 ---
 title: About
 lastmod: 2026-11-21
-date: 2026-05-27
+date: 2026-02-03
 ---
 ## This site
 is a living workspace for my projects and writing.

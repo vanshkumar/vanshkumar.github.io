@@ -1,7 +1,7 @@
 ---
 title: Terrain
 heroAccent: How does a mind develop?
-lastmod: 2026-07-07
+lastmod: 2026-07-06
 terrain:
   postsTitle: Posts
   noPostsMessage: No posts yet.

@@ -3,7 +3,7 @@ type: note
 slug: planning-is-priceless-plans-are-worthless
 title: Planning is priceless, plans are worthless
 lastmod: 2026-07-03
-date: 2026-05-27
+date: 2025-11-06
 ---
 > Anecdote about those film-makers who storyboard heavily but then do whatever feels interesting
 

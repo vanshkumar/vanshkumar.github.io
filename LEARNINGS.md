@@ -2,6 +2,21 @@
 
 ## What Has Worked
 
+**[2026-12-13] — Shelf Wrapped poster export**
+- Observation: The running book’s trailing sneaker extends past the left edge of its inline SVG. The cover showed the whole shoe, but canvas clipped it in the downloaded poster. Expanding the exported viewBox to `-20 0 680 610` preserved the shoe in the 1080×1350 PNG.
+- Action: Keep the padded SVG clone in `src/lib/wrapped-poster.ts` and inspect the actual poster download after changing the character’s pose.
+- Confidence: high
+
+**[2026-12-12] — Tracing rewrites across drafts and published text**
+- Observation: The Aliveline retrospective starts in `vault/drafts/December 2025 Aliveline.md` at `afdc0c4`. The TJ article replaces the earlier lottery question in `b878ac8` under the same slug. Both look like new files in Git. In Self-reliance, `8259545` strikes out the plan and reverses the ending while retaining the old words.
+- Action: For writing audits, match earlier drafts by subject and slug across deletions and additions. Read the Markdown diff alongside word counts so a crossed-out conclusion remains visible as a revision.
+- Confidence: high
+
+**[2026-12-12] — Recovering writing dates across vault moves**
+- Observation: The installed Update modified date plugin fills a missing `date` from `file.stat.ctime`. Thirteen current files inherited May 27 and three inherited July 21 even though earlier revisions already contained the writing. The February 3 import in `896e196` retains two original date lists that were lost in `c312fd2`. Vault Weather also used the following UTC day for evening creations.
+- Action: Preserve explicit dates across moves. For an inherited date, check older filenames, pre-vault `src/content/fixed-points/` and the prior Markdown body. Treat the earliest surviving `lastmod` as a bound on creation. Use Weather's `localDay` for new files and keep stored calendar dates unchanged. See `audits/vault-dates-2026-12-12.md` for the evidence behind `de9aea3`.
+- Confidence: high
+
 **[2026-12-12] — GitHub Support for the personal Pages repository**
 - Observation: GitHub Support routed a history cleanup for this repository through the personal account under Repositories → Repository features → Branches. The Deletes form asks to remove an entire repository.
 - Action: For a file-level cleanup after rewriting history, include the first changed commit and affected pull request count in the private ticket. Keep case details out of the site repository.

@@ -1,0 +1,150 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import SiteHead from '../../components/SiteHead.astro';
+import Icon from '../../components/wrapped/Icon.astro';
+import Landscape from '../../components/wrapped/Landscape.astro';
+import Runner from '../../components/wrapped/Runner.astro';
+import Sky from '../../components/wrapped/Sky.astro';
+import Visual from '../../components/wrapped/Visual.astro';
+import { wrapped, number, shortDate, shortTitle } from '../../lib/wrapped.mjs';
+import { formatPublicationYear } from '../../lib/reading-publication.mjs';
+import { monthNames } from '../../lib/reading-stats.mjs';
+import { formatCopy, getSiteCopy } from '../../lib/site-copy';
+import { amazonBookUrl } from '../../lib/reading-log.mjs';
+import { hasShelfReview } from '../../lib/shelf.mjs';
+import '@fontsource/caprasimo/latin.css';
+import '@fontsource-variable/dm-sans';
+import '../../styles/wrapped.css';
+
+const page = await getEntry('pages', 'shelf/2026');
+if (!page?.data.wrapped || !page.rendered) throw new Error('Missing Shelf Wrapped copy');
+const site = await getSiteCopy();
+const c = page.data.wrapped;
+const year = 2026;
+const entries = await getCollection('reading-log');
+const stats = wrapped(entries.map(({slug,data})=>({
+  slug, data:{...data, slug, award:c.awards[slug]}
+})), year);
+const notes = new Set((await getCollection('shelf')).filter(hasShelfReview).map(book=>book.slug));
+const { count, pages, buckets, chronological, peak, oldest, newest } = stats;
+const library = formatCopy(c.library, {count});
+const herbert = stats.byAuthor('Frank Herbert');
+const ishiguro = stats.byAuthor('Kazuo Ishiguro');
+const sandPages = herbert.reduce((n,e)=>n+(e.pages ?? 0),0);
+const pubYear = ({book}) => formatPublicationYear(book.publicationYear, {approximate: book.publicationYearApproximate});
+const values = {
+  count, pages: number(pages), authors: buckets.authors.length, previous: stats.previous.count,
+  matched: stats.matched && shortDate(stats.matched.finished), peak: peak.label, peakCount: peak.count, peakPages: number(peak.pages),
+  herbert: herbert.length, sandPages: number(sandPages), share: Math.round(sandPages/pages*100), ishiguro: ishiguro.length,
+  ishiguroLast: monthNames[Number(ishiguro.at(-1)?.finished.slice(5,7))-1],
+  span: number(stats.span), days: stats.days, newest: shortTitle(newest.book), oldest: shortTitle(oldest.book),
+  modern: pubYear(newest), ancient: pubYear(oldest), scifi: stats.genre('science fiction'), philosophy: stats.genre('philosophy')
+};
+const escape = (s:string) => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const parts = page.rendered.html.split(/<!-- (\w+) -->/);
+const chapters = parts.filter((_,i)=>i%2 === 1);
+const displayValues = Object.fromEntries(
+  Object.entries(values).map(([k,v])=>[k,escape(String(v))])
+);
+const copy = (id:string) => formatCopy(parts[parts.indexOf(id)+1], displayValues);
+const digits = (n:number) => String(n).padStart(2,'0');
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <SiteHead title={page.data.title} description={page.data.description} canonicalPath="/shelf/2026"/>
+    <meta name="theme-color" content="#ffdf59"/>
+  </head>
+  <body data-scene="cover">
+    <header>
+      <a class="brand" href="/shelf#reading-log" title={c.shelf}><Icon name="logo"/>{c.brand}</a>
+      <div class="actions">
+        <button class="circle" id="audio" aria-label={c.sound} aria-pressed="false" title={c.sound}>
+          <Icon name="mute"/><Icon name="sound"/>
+        </button>
+        <button class="pill" id="library" aria-haspopup="dialog"><Icon name="books"/>{library}</button>
+      </div>
+    </header>
+    <main>
+      <Sky/>
+      <section id="cover">
+        <Landscape/>
+        <div class="cover-content">
+          <div class="intro">
+            <h1>
+              <span class="owner">{site.name}’s</span>
+              <span class="title">{c.headline} <br/>{c.subject}
+                <svg class="underline" viewBox="0 0 500 50" fill="#3157fb" aria-hidden="true">
+                  <path d="M4 39C71 8 384-14 493 21Q506 30 482 27C370 10 120 23 19 48Q2 52 4 39Z"/>
+                  <path d="M135 44Q343 12 455 36C461 38 453 41 447 40Q315 30 139 49Q120 49 135 44Z"/>
+                </svg>
+              </span>
+              <span class="badge">
+                <svg viewBox="0 0 130 130" aria-hidden="true"><path d="M65 3 75 19 93 9 95 29 115 28 108 46 127 53 112 66 127 80 107 85 114 105 94 102 92 122 75 111 64 128 54 111 35 121 34 101 14 103 22 84 3 77 18 65 3 51 22 45 15 27 35 29 37 9 54 19Z"/></svg>
+                {year}
+              </span>
+            </h1>
+            <button class="cta" id="start">{c.start}<Icon name="arrow"/></button>
+          </div>
+          <div class="mascot">
+            <div class="shadow"></div>
+            <button class="jump" aria-label={c.jump}><Runner/></button>
+          </div>
+        </div>
+      </section>
+      {chapters.map(id => (
+        <section id={id} class="chapter" tabindex="-1" hidden>
+          <div class="story">
+            <div set:html={copy(id)}/>
+            {id==='quiz' && <div id="answer" role="status" data-yes={c.quizYes} data-no={c.quizNo} data-answer={c.quizAnswer}></div>}
+            {id==='vinyl' && (
+              <ol class="tracks">
+                {ishiguro.map(({book,finished})=><li>{book.title}<time datetime={finished}>{shortDate(finished)}</time></li>)}
+              </ol>
+            )}
+            {id==='remix' && <button class="cta" id="shuffle">{c.shuffle}<Icon name="shuffle"/></button>}
+            {id==='finale' && (
+              <div class="ending">
+                <a class="cta" id="save" download="vansh-2026-in-books.png">{c.poster}<Icon name="save"/></a>
+                <button id="replay"><Icon name="replay"/>{c.replay}</button>
+              </div>
+            )}
+          </div>
+          <div class="visual"><Visual {id} {c} {stats} {herbert} {year} name={site.name}/></div>
+        </section>
+      ))}
+    </main>
+    <nav hidden aria-label={c.story}>
+      <button class="circle previous" aria-label={c.back}><Icon name="arrow"/></button>
+      <div class="progress">
+        {chapters.map(id=><button data-chapter={id}></button>)}
+      </div>
+      <span class="counter"><b>01</b> / {digits(chapters.length)}</span>
+      <button class="circle next" aria-label={c.next} data-next={c.next} data-replay={c.replay}><Icon name="arrow"/><Icon name="replay"/></button>
+    </nav>
+    <dialog aria-labelledby="library-title">
+      <div class="book-head">
+        <h2 id="library-title">{library}</h2>
+        <form method="dialog"><button class="circle" aria-label={c.close} autofocus><Icon name="close"/></button></form>
+      </div>
+      <ol>
+        {chronological.map(({book,finished,pages,id},i)=>(
+          <li data-read-id={id} data-month={finished.slice(5,7)}>
+            <span class="index">{digits(i+1)}</span>
+            <div>
+              <a href={amazonBookUrl(book)} target="_blank" rel="noopener noreferrer">{book.title}</a>
+              <p>{book.authors.join(', ')} {book.shelfSlug && notes.has(book.shelfSlug) && <a href={`/shelf/${book.shelfSlug}`}>({c.notes})</a>}</p>
+              {book.award && <p class="award"><Icon name="award"/>{book.award}</p>}
+            </div>
+            <div class="date"><time datetime={finished}>{shortDate(finished)}</time>{pages && <p>~{pages} pp.</p>}</div>
+          </li>
+        ))}
+      </ol>
+      <a class="shelf-link" href="/shelf#reading-log">← {c.shelf}</a>
+    </dialog>
+    <noscript><a href="/shelf#reading-log">{library} →</a></noscript>
+    <script>
+      import '../../lib/wrapped-client';
+    </script>
+  </body>
+</html>

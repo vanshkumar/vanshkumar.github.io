@@ -3,56 +3,16 @@ import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 import { getSiteCopy } from '../lib/site-copy';
 
-const {
-  title,
-  description,
-  canonicalPath,
-  pageType = 'website',
-  robots,
-  pageClass
-} = Astro.props;
+import SiteHead from '../components/SiteHead.astro';
+
+const { pageClass } = Astro.props;
 const siteCopy = await getSiteCopy();
-const pageTitle = title ? `${siteCopy.name} | ${title}` : siteCopy.name;
-const pathname = Astro.url.pathname;
-const pageDescription = description?.trim() || siteCopy.brandSubtitle;
-const siteUrl = 'https://vanshkumar.net';
-const ogImage = `${siteUrl}/og.png`;
-const canonicalUrl = new URL(canonicalPath ?? pathname, Astro.site ?? siteUrl);
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Google tag (gtag.js) -->
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-3HGGFGZK6Y"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-3HGGFGZK6Y');
-    </script>
-    <title>{pageTitle}</title>
-    <meta name="description" content={pageDescription} />
-    {robots ? <meta name="robots" content={robots} /> : null}
-    <link rel="canonical" href={canonicalUrl} />
-    <meta property="og:site_name" content={siteCopy.name} />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={pageDescription} />
-    <meta property="og:type" content={pageType} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:url" content={canonicalUrl} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={pageTitle} />
-    <meta name="twitter:description" content={pageDescription} />
-    <meta name="twitter:image" content={ogImage} />
-    <link rel="icon" href="/brand/vk_logo.png" />
-    <link rel="apple-touch-icon" href="/brand/vk_logo.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
+    <SiteHead {...Astro.props} />
   </head>
   <body>
     <a class="skip-link" href="#main-content">{siteCopy.skipLinkLabel}</a>

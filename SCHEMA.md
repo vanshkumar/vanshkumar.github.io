@@ -82,6 +82,9 @@ preserving the source Markdown.
   - `reading-stats.md` owns stats labels through `readingStats`. The page keeps
     data and controls without introductory or methodology prose. The Shelf route
     slug `stats` is reserved for this page.
+  - `shelf/2026.md` supplies the chapters for `/shelf/2026`. Keep the HTML comment
+    before each chapter. The annual totals and book list come from the reading log.
+    Optional awards in `wrapped.awards` use reading-log filename slugs as keys.
   - `terrain.md` owns the legacy archive hero and Posts/Notes section labels through `terrain`.
   - `site.md` owns shared visitor-facing copy through `site`, including the site
     name, description, footer, content and writing labels, comic-reader controls,

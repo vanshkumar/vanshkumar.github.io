@@ -1,0 +1,119 @@
+---
+import { number, shortDate, shortTitle } from '../../lib/wrapped.mjs';
+import { formatCopy } from '../../lib/site-copy';
+
+const { id, stats, c, herbert, year, name } = Astro.props;
+const {count, pages, buckets, newest, oldest, peak, timeline} = stats;
+const totals = [[c.bookLabel,count],[c.estimated,number(pages)],[c.authorLabel,buckets.authors.length]];
+const colors = ['#ff7459','#ffd750','#7ddfc4','#ffabcc','#9fb3ff','#fff9e7'];
+const answers = ['kokoro','how-to-read-a-book','the-prophet'];
+const years = [oldest.finished,newest.finished].sort().map(shortDate);
+---
+{id==='totals' && (
+  <div class="receipt">
+    <div class="smiley" aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="currentColor"><ellipse cx="36" cy="38" rx="6" ry="14"/><ellipse cx="64" cy="38" rx="6" ry="14"/>
+        <path d="M19 55c10 35 52 35 62 0m-67 4 10-7m52 0 10 7" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="slip">
+      <b>{c.ticket}</b>
+      <div>{name} · {year}</div>
+      <dl>
+        {buckets.type.map(group=><div><dt>{group.label}</dt><dd>{group.count}</dd></div>)}
+        <div><dt>{c.firstTimers}</dt><dd>{stats.newAuthors.length}</dd></div>
+        <div><dt>{c.totalPages}</dt><dd>{number(pages)}</dd></div>
+      </dl>
+      <div class="sum">{count + ' ' + c.bookLabel}</div>
+      <div class="barcode"></div>
+    </div>
+  </div>
+)}
+{id==='quiz' && (
+  <div class="choices">
+    {answers.map((slug,i)=>{
+      const event = stats.events.find(e=>e.book.slug===slug);
+      return event && <button class="choice" data-correct={String(slug==='how-to-read-a-book')}>
+        <span>{'ABC'[i]}</span>{shortTitle(event.book)}
+      </button>;
+    })}
+  </div>
+)}
+{id==='rhythm' && (
+  <div class="chart">
+    <div class="shelf">
+      {timeline.map((month,i)=>(
+        <button disabled={!month.count} data-month={String(i+1).padStart(2,'0')} data-title={month.label} class:list={{short: month.pages/peak.pages < .21}}
+          aria-label={`${month.label} · ${month.count} ${c.bookLabel} · ${number(month.pages)} ${c.totalPages}`}
+          style={`--size:${month.pages/peak.pages*84}%;--spine:${colors[i%colors.length]}`}>
+          {month.count>0 && <span class="bar">{month===peak && <b>♛</b>}{month.count}</span>}
+          <span class="month">{month.label.slice(0,3)}</span>
+        </button>
+      ))}
+    </div>
+    <p>{c.chart}</p>
+  </div>
+)}
+{id==='desert' && (
+  <div class="sand">
+    <svg class="suns" viewBox="0 0 500 500" fill="#ffd84d" stroke="currentColor" stroke-width="3" aria-hidden="true">
+      <circle cx="238" cy="214" r="206"/><circle cx="421" cy="57" r="39" fill="#fff9e7"/>
+      <path d="M14 416Q201 318 501 424L484 473H19Z" fill="#ff633c"/>
+      <path d="M-10 424q147-67 391 13Q491 456 523 440q-61 49-265 20T-10 424Z" fill="#ffe6a6"/>
+    </svg>
+    <ol class="stack">
+      {herbert.map(({book,finished},i)=>(
+        <li style={`--i:${i};background:${colors[(i+3)%colors.length]}`}>
+          {book.title}<time datetime={finished}>{shortDate(finished)}</time>
+        </li>
+      ))}
+    </ol>
+  </div>
+)}
+{id==='vinyl' && (
+  <div class="vinyl">
+    <div class="disc"><div>B</div></div>
+    <div class="sleeve">
+      <svg viewBox="0 0 300 300" aria-hidden="true" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+        <circle cx="140" cy="130" r="95" fill="#ff5839"/>
+        <path d="M-10 165 74 128 102 134 157 112 231 138 261 116 310 132V310H-10Z" fill="#ffaab9"/>
+        <path d="M-10 199 155 133 207 161 251 151 310 171V310H-10Z" fill="#8db3ff"/>
+        <path d="m-10 181 52-26 68 31 40-16 62 18 98-8v130h-320Z" fill="#5272ff"/>
+        <path d="M-10 207Q120 133 310 209V310H-10Z" fill="#fff9e7"/>
+        {Array.from({length:12},(_,i)=><path d={`M-10 ${222+i*8}Q${120+i*9} ${142+i*14} 310 ${221+i*9}`} fill="none"/>)}
+        <path d="M-10 202c151 12 230-22 320-50v27C178 210 43 212-10 202ZM150 161l44 41-37-39" fill="currentColor"/>
+        <path d="M150 161c7-10 9-29 3-33-2-1-3 1-4-3 7-5 3-14-2-13-6 0-8 7-3 13 0 3-6 0-7 7l-3 29z" fill="currentColor"/>
+      </svg>
+      <span>Ishiguro</span>
+    </div>
+  </div>
+)}
+{id==='time' && (
+  <div class="clock">
+    <svg viewBox="0 0 400 400" stroke="currentColor" stroke-width="3" fill="#ffd84d" aria-hidden="true">
+      <circle cx="200" cy="200" r="193"/>
+      <circle cx="200" cy="200" r="175" fill="#fff9e7"/>
+      {Array.from({length:60},(_,i)=><path transform={`rotate(${i*6} 200 200)`} d={i%5===0?'M200 34v19':'M200 34v8'} stroke-width={i%5===0?6:2}/>)}
+      <path d="M195 200 200 65l6 135z" fill="currentColor" class="minute"/>
+      <path d="M193 200 200 106l8 94z" fill="#ff5939" class="hour"/>
+      <circle cx="200" cy="200" r="11" fill="#ff5939"/>
+    </svg>
+    <strong>{formatCopy(c.flip,{start:years[0],end:years[1]})}</strong>
+  </div>
+)}
+{id==='remix' && (
+  <div class="mixes" aria-live="polite">
+    {c.remixes.map(({pair,title,pitch},i)=>(
+      <div class="remixed" hidden={i!==0} style={`--mix:${colors[(i+2)%colors.length]}`}>
+        <p>{pair[0]} <span>×</span> {pair[1]}</p>
+        <h3>{title}</h3>
+        <svg viewBox="0 0 40 50" aria-hidden="true"><use href="#star"/></svg>
+        <p>{pitch}</p>
+      </div>
+    ))}
+  </div>
+)}
+{id==='finale' && (
+  <canvas id="poster" width="1080" height="1350" role="img" aria-label={`${name} · ${year} · ${c.personality} · ${totals.map(([key,n])=>n+' '+key).join(' · ')}`}
+    data-poster={JSON.stringify({totals,name,year,personality:c.personality})}></canvas>
+)}

@@ -110,6 +110,16 @@ const readingBooks = fs.readdirSync(readingRoot, { recursive: true })
     data: matter(fs.readFileSync(path.join(readingRoot, name), 'utf8')).data
   }));
 const expectedReads = getReadingLog(readingBooks);
+const wrappedRoute = '/shelf/2026';
+const wrapped = htmlFor(wrappedRoute);
+canonical(wrappedRoute, wrappedRoute);
+assert.ok(shelfHtml.includes(`href="${wrappedRoute}"`), 'Shelf should link to the recap');
+assert.deepEqual(
+  [...wrapped.matchAll(/data-read-id="([^"]+)"/g)].map(([, id]) => id),
+  expectedReads.filter(e => e.finished?.startsWith('2026'))
+    .sort((a,b) => a.finished.localeCompare(b.finished)).map(e => e.id),
+  'The recap should include each completion for the year in chronological order'
+);
 assert.deepEqual(
   [...readingLogHtml.matchAll(/data-read-id="([^"]+)"/g)].map(([, id]) => id),
   expectedReads.map(({ id }) => id),

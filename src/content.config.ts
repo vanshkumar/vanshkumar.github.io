@@ -219,6 +219,10 @@ const pages = defineCollection({
     shelf: shelfCopy.optional(),
     terrain: terrainCopy.optional(),
     wordGarden: wordGardenCopy.optional(),
+    wrapped: z.object({
+      awards: z.record(z.string()),
+      remixes: z.array(z.object({ pair: z.tuple([z.string(), z.string()]), title: z.string(), pitch: z.string() })).min(1)
+    }).catchall(z.string()).optional(),
     readingStats: z.record(z.string()).optional()
   })
 });

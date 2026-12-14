@@ -1,0 +1,19 @@
+<svg class="symbols" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="star" viewBox="0 0 40 50">
+      <path d="M20 2C18 19 16 22 2 25c14 2 16 6 18 23 2-17 4-21 18-23C24 22 22 19 20 2Z" stroke="currentColor" stroke-width="3.1" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="cloud" viewBox="0 0 220 85">
+      <g fill="#fff9e7" stroke="#191914" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 65q-2-19 26-20C29 23 56 15 70 25 87-9 140-2 145 35c13-8 31-3 34 12q29-1 36 18Z"/>
+        <path d="M66 33q9-22 33-27m-75 69h96m14 0h18m33 0h22" fill="none"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+<div class="sky" aria-hidden="true">
+  <svg class="cloud c1" viewBox="0 0 220 85"><use href="#cloud"/></svg>
+  <svg class="cloud c2" viewBox="0 0 220 85"><use href="#cloud"/></svg>
+  <svg class="cloud c3" viewBox="0 0 220 85"><use href="#cloud"/></svg>
+  {Array.from({length:9},(_,i) => <svg class={`star s${i}`} viewBox="0 0 40 50"><use href="#star"/></svg>)}
+</div>

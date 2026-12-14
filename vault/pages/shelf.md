@@ -28,4 +28,4 @@ because they somehow changed how I see the world.
 
 ## Log
 
-[Stats →](/shelf/stats)
+[Stats →](/shelf/stats) · [2026 in books →](/shelf/2026)

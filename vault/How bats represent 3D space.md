@@ -29,6 +29,8 @@ Listened to [this lecture](https://www.youtube.com/watch?v=mDynXJYK3pc) yesterda
 - Solution is that bats move through 3D in a planar fashion, which is enough to still be able to use a toroidal 2D representation. Kinda crazy! Evolution loves these hacks lol
 - One of my learnings: these networks are more like hardwired recurrent networks which fire in a fixed periodic way to represent an animals' position & location
 	- He answered a q saying that even when a bat is sitting in a corner not moving, the hippocampal network is firing in this same periodic way, representing its location
+- There was an interesting question someone asked along the lines of – how do the bats know which plane/torus they are on during their 3D flight? They still need *some* representation of 3D space even if they fly in a planar fashion
+	- Answer was unclear but mentioned something around a gravity-based representation?
 
 
 The 3 conclusions presented in the talk:

@@ -2,6 +2,11 @@
 
 ## What Has Worked
 
+**[2026-12-15] — Measuring a split between two notes**
+- Observation: Moving the November 17 through December 4 entries from The AoA Connection Course into Feeling my feelings added 2,164 words touched. The same 1,082 words appeared on both sides after ignoring date formatting. The original file remained, so Git's rename detection did not apply. A scan of the preceding 90 days found one other move of at least 50 matching words within a single backup, into Return it to Nature.
+- Action: To assess a spike after splitting a note, compare the removed and added passages in the same backup or Weather saved diff using the tracker's word tokens. Check new links, introductions and subsequent entries separately. Literal line matching misses entries with restyled dates.
+- Confidence: high
+
 **[2026-12-14] — Annual review scratch section visibility**
 - Observation: The live 2026 Annual Review renders the post’s `# Scratch` heading at `#scratch`. The live page and GitHub copy ended in March while the working copy continued through December.
 - Action: For a visibility check, compare the local post, the default branch file and the live fragment separately. The exclusion for the `vault/scratch/` folder applies only to separate files there.

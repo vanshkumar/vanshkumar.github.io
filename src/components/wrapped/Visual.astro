@@ -1,13 +1,12 @@
 ---
-import { number, shortDate, shortTitle } from '../../lib/wrapped.mjs';
+import { pageTotal, shortDate } from '../../lib/wrapped.mjs';
 import { formatCopy } from '../../lib/site-copy';
 
-const { id, stats, c, herbert, year, name } = Astro.props;
-const {count, pages, buckets, newest, oldest, peak, timeline} = stats;
-const totals = [[c.bookLabel,count],[c.estimated,number(pages)],[c.authorLabel,buckets.authors.length]];
+const { id, stats, c, herbert, quiz, year, name } = Astro.props;
+const {count, buckets, newest, oldest, peak, timeline} = stats;
+const totals = [[c.bookLabel,count],[c.estimated,pageTotal(stats)],[c.authorLabel,buckets.authors.length]];
 const colors = ['#ff7459','#ffd750','#7ddfc4','#ffabcc','#9fb3ff','#fff9e7'];
-const answers = ['kokoro','how-to-read-a-book','the-prophet'];
-const years = [oldest.finished,newest.finished].sort().map(shortDate);
+const years = id==='time' ? [oldest.finished,newest.finished].sort().map(shortDate) : [];
 ---
 {id==='totals' && (
   <div class="receipt">
@@ -22,7 +21,7 @@ const years = [oldest.finished,newest.finished].sort().map(shortDate);
       <dl>
         {buckets.type.map(group=><div><dt>{group.label}</dt><dd>{group.count}</dd></div>)}
         <div><dt>{c.firstTimers}</dt><dd>{stats.newAuthors.length}</dd></div>
-        <div><dt>{c.totalPages}</dt><dd>{number(pages)}</dd></div>
+        <div><dt>{c.totalPages}</dt><dd>{pageTotal(stats)}</dd></div>
       </dl>
       <div class="sum">{count + ' ' + c.bookLabel}</div>
       <div class="barcode"></div>
@@ -31,12 +30,11 @@ const years = [oldest.finished,newest.finished].sort().map(shortDate);
 )}
 {id==='quiz' && (
   <div class="choices">
-    {answers.map((slug,i)=>{
-      const event = stats.events.find(e=>e.book.slug===slug);
-      return event && <button class="choice" data-correct={String(slug==='how-to-read-a-book')}>
-        <span>{'ABC'[i]}</span>{shortTitle(event.book)}
-      </button>;
-    })}
+    {quiz.choices.map(({title,correct},i)=>(
+      <button class="choice" data-correct={String(correct)}>
+        <span>{'ABC'[i]}</span>{title}
+      </button>
+    ))}
   </div>
 )}
 {id==='rhythm' && (
@@ -44,9 +42,9 @@ const years = [oldest.finished,newest.finished].sort().map(shortDate);
     <div class="shelf">
       {timeline.map((month,i)=>(
         <button disabled={!month.count} data-month={String(i+1).padStart(2,'0')} data-title={month.label} class:list={{short: month.pages/peak.pages < .21}}
-          aria-label={`${month.label} · ${month.count} ${c.bookLabel} · ${number(month.pages)} ${c.totalPages}`}
+          aria-label={`${month.label} · ${month.count} ${c.bookLabel} · ${pageTotal(month)} ${c.totalPages}`}
           style={`--size:${month.pages/peak.pages*84}%;--spine:${colors[i%colors.length]}`}>
-          {month.count>0 && <span class="bar">{month===peak && <b>♛</b>}{month.count}</span>}
+          {month.count>0 && <span class="bar">{stats.uniquePeak && month===peak && <b>♛</b>}{month.count}</span>}
           <span class="month">{month.label.slice(0,3)}</span>
         </button>
       ))}

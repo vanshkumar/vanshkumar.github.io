@@ -6,9 +6,8 @@ import Landscape from '../../components/wrapped/Landscape.astro';
 import Runner from '../../components/wrapped/Runner.astro';
 import Sky from '../../components/wrapped/Sky.astro';
 import Visual from '../../components/wrapped/Visual.astro';
-import { wrapped, number, shortDate, shortTitle } from '../../lib/wrapped.mjs';
+import { wrapped, story2026, number, pageTotal, shortDate, shortTitle } from '../../lib/wrapped.mjs';
 import { formatPublicationYear } from '../../lib/reading-publication.mjs';
-import { monthNames } from '../../lib/reading-stats.mjs';
 import { formatCopy, getSiteCopy } from '../../lib/site-copy';
 import { amazonBookUrl } from '../../lib/reading-log.mjs';
 import { hasShelfReview } from '../../lib/shelf.mjs';
@@ -22,27 +21,33 @@ const site = await getSiteCopy();
 const c = page.data.wrapped;
 const year = 2026;
 const entries = await getCollection('reading-log');
-const stats = wrapped(entries.map(({slug,data})=>({
-  slug, data:{...data, slug, award:c.awards[slug]}
-})), year);
+const stats = wrapped(entries, year);
 const notes = new Set((await getCollection('shelf')).filter(hasShelfReview).map(book=>book.slug));
-const { count, pages, buckets, chronological, peak, oldest, newest } = stats;
+const { count, buckets, chronological, peak, oldest, newest, matched, previous } = stats;
 const library = formatCopy(c.library, {count});
-const herbert = stats.byAuthor('Frank Herbert');
-const ishiguro = stats.byAuthor('Kazuo Ishiguro');
-const sandPages = herbert.reduce((n,e)=>n+(e.pages ?? 0),0);
+const { quiz, herbert, sandPages, share, ishiguro, ishiguroLast } = story2026(stats);
+const available: Record<string,boolean> = {
+  quiz: !!quiz, rhythm: peak.pages > 0, desert: herbert.length > 0 && herbert.every(e => e.pages !== null),
+  vinyl: ishiguro.length > 0, time: stats.days !== undefined
+};
 const pubYear = ({book}) => formatPublicationYear(book.publicationYear, {approximate: book.publicationYearApproximate});
 const values = {
-  count, pages: number(pages), authors: buckets.authors.length, previous: stats.previous.count,
-  matched: stats.matched && shortDate(stats.matched.finished), peak: peak.label, peakCount: peak.count, peakPages: number(peak.pages),
-  herbert: herbert.length, sandPages: number(sandPages), share: Math.round(sandPages/pages*100), ishiguro: ishiguro.length,
-  ishiguroLast: monthNames[Number(ishiguro.at(-1)?.finished.slice(5,7))-1],
-  span: number(stats.span), days: stats.days, newest: shortTitle(newest.book), oldest: shortTitle(oldest.book),
-  modern: pubYear(newest), ancient: pubYear(oldest), scifi: stats.genre('science fiction'), philosophy: stats.genre('philosophy')
+  count, pages: pageTotal(stats), authors: buckets.authors.length,
+  milestone: matched ? formatCopy(c.milestone, {previous: previous.count, matched: shortDate(matched.finished)}) : '',
+  keptGoing: matched && count > previous.count ? c.keptGoing : '',
+  quizDate: quiz?.date, anchor: quiz?.anchor,
+  peak: peak.label, peakCount: peak.count, peakPages: pageTotal(peak), heaviest: stats.uniquePeak ? c.heaviest : '',
+  herbert: herbert.length, sandPages: number(sandPages), sandShare: share === undefined ? '' : formatCopy(c.sandShare, {share}),
+  ishiguro: ishiguro.length, spring: ishiguroLast ? formatCopy(c.spring, {last: ishiguroLast}) : '',
+  ...(available.time && {
+    span: (oldest.book.publicationYearApproximate || newest.book.publicationYearApproximate ? '≈' : '') + number(stats.span),
+    days: stats.days, newest: shortTitle(newest.book), oldest: shortTitle(oldest.book), modern: pubYear(newest), ancient: pubYear(oldest)
+  }),
+  scifi: stats.genre('science fiction'), philosophy: stats.genre('philosophy')
 };
 const escape = (s:string) => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const parts = page.rendered.html.split(/<!-- (\w+) -->/);
-const chapters = parts.filter((_,i)=>i%2 === 1);
+const chapters = parts.filter((id,i)=>i%2 === 1 && available[id] !== false);
 const displayValues = Object.fromEntries(
   Object.entries(values).map(([k,v])=>[k,escape(String(v))])
 );
@@ -96,7 +101,8 @@ const digits = (n:number) => String(n).padStart(2,'0');
         <section id={id} class="chapter" tabindex="-1" hidden>
           <div class="story">
             <div set:html={copy(id)}/>
-            {id==='quiz' && <div id="answer" role="status" data-yes={c.quizYes} data-no={c.quizNo} data-answer={c.quizAnswer}></div>}
+            {id==='quiz' && quiz && <div id="answer" role="status" data-yes={c.quizYes} data-no={c.quizNo}
+              data-answer={formatCopy(c.quizAnswer, {anchor:quiz.anchor, answer:quiz.answer, date:quiz.date})}></div>}
             {id==='vinyl' && (
               <ol class="tracks">
                 {ishiguro.map(({book,finished})=><li>{book.title}<time datetime={finished}>{shortDate(finished)}</time></li>)}
@@ -110,7 +116,7 @@ const digits = (n:number) => String(n).padStart(2,'0');
               </div>
             )}
           </div>
-          <div class="visual"><Visual {id} {c} {stats} {herbert} {year} name={site.name}/></div>
+          <div class="visual"><Visual {id} {c} {stats} {herbert} {quiz} {year} name={site.name}/></div>
         </section>
       ))}
     </main>
@@ -134,7 +140,7 @@ const digits = (n:number) => String(n).padStart(2,'0');
             <div>
               <a href={amazonBookUrl(book)} target="_blank" rel="noopener noreferrer">{book.title}</a>
               <p>{book.authors.join(', ')} {book.shelfSlug && notes.has(book.shelfSlug) && <a href={`/shelf/${book.shelfSlug}`}>({c.notes})</a>}</p>
-              {book.award && <p class="award"><Icon name="award"/>{book.award}</p>}
+              {c.awards[book.slug] && <p class="award"><Icon name="award"/>{c.awards[book.slug]}</p>}
             </div>
             <div class="date"><time datetime={finished}>{shortDate(finished)}</time>{pages && <p>~{pages} pp.</p>}</div>
           </li>

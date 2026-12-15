@@ -5,9 +5,9 @@ export const todayInNewYork = () => new Intl.DateTimeFormat('en-CA', {
   timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'
 }).format(new Date());
 const exact = (d) => typeof d === 'string' && d.length === 10;
-const lastDay = (d) => d.length === 4 ? `${d}-12-31` : d.length === 7
+export const lastDay = (d) => d.length === 4 ? `${d}-12-31` : d.length === 7
   ? `${d}-${new Date(Date.UTC(+d.slice(0,4), +d.slice(5,7), 0)).getUTCDate()}` : d;
-const firstDay = (d) => d.length === 4 ? `${d}-01-01` : d.length === 7 ? `${d}-01` : d;
+export const firstDay = (d) => d.length === 4 ? `${d}-01-01` : d.length === 7 ? `${d}-01` : d;
 const sum = (xs, field) => xs.reduce((s, x) => s + (x[field] ?? 0), 0);
 
 export function statsEvents(books) {

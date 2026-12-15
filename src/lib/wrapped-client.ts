@@ -53,7 +53,7 @@ function show(index: number) {
   one('meta[name="theme-color"]').setAttribute('content',getComputedStyle(document.body).getPropertyValue('--paper'));
   if (!scene) {
     choices.forEach(b=>{b.disabled=false; b.classList.remove('wrong')});
-    answer.textContent='';
+    if (answer) answer.textContent='';
     mixes[remix].hidden=true;
     remix=0;
     mixes[remix].hidden=false;

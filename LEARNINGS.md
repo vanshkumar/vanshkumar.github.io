@@ -2,6 +2,11 @@
 
 ## What Has Worked
 
+**[2026-12-14] — Shelf Wrapped milestone dates**
+- Observation: A January-only finish followed by February 1 and 14 matches a two-book prior year on February 1. A year-only finish in the same fixture leaves the matching day uncertain. The 2026 log itself has exact dates for all 41 finishes and matches 2025’s 25 books on July 19.
+- Action: Rank the Stats `firstDay` and `lastDay` bounds separately across all annual completions. Show the milestone date only when both ranks agree. Keep the library’s display order separate from this calculation.
+- Confidence: high
+
 **[2026-12-13] — Shelf Wrapped poster export**
 - Observation: The running book’s trailing sneaker extends past the left edge of its inline SVG. The cover showed the whole shoe, but canvas clipped it in the downloaded poster. Expanding the exported viewBox to `-20 0 680 610` preserved the shoe in the 1080×1350 PNG.
 - Action: Keep the padded SVG clone in `src/lib/wrapped-poster.ts` and inspect the actual poster download after changing the character’s pose.

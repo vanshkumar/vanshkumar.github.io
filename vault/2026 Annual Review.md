@@ -26,12 +26,15 @@ Some thoughts that keep coming up as I think about next year:
 - I can sense that I am on the edge of breaking something open emotionally in myself, thanks to my recent experiences with & since [[The AoA Connection Course]]. It's pretty scary...
 	- There is also a choice to spend ~4k or not on either the AoA Great Decisions course or 1:1 coaching coming up very soon. I am feeling quite hesitant due to money fears to do either... even though I know I can afford a one-time spend like this AND it is probably the most direct path to living the life I want.
 
-
-## 12/15 free writing
+## 12/15 thoughts
 
 How is it possible that it's been 2 years since quitting??? How is it possible that I feel more confused than ever? And yet at the same time I am certain that working a full-time job, which would force me to give up my flexibility to spend copious amounts of time with Rami, is not the move. A 'major' decision to reaffirm my choice to be on this path came up earlier this year, with the idea of going back to big tech for a lil bit just to get the 6 months of paternity leave for kid #2. But it didn't feel like it fit my life, not to mention my *integrity.* It felt too scammy. Increasingly, I find myself asking questions like "What's the point of having money if I can't freely do X?" X has been things like – the integrity to not scam a big corp for 100k of pat leave, paying for [[The AoA Connection Course|emotional work]]/soon coaching to feel my feelings & heal my childhood trauma, trying out improv classes. Verrrrry slowly my relationship to money is shifting to being OK with spending on things that enrich my life rather than purely cutting expenses, even without a big or steady income. Speaking of, 2026 was the first time since quitting that I made any appreciable amount of money: around $2000 from my project mentorship work the last few months. It felt.. weird to make money. It took way more effort to make that $2000 than in any job beforehand, but also it was more fun. I'm not sure yet if this is the kind of work I can see myself doing forever, but I am enjoying it now, which is enough.
 
 Part of the confusion I feel these days is the confusion I've felt for much of the last 2 years. A sense that I *should* have figured out the work I want to be doing indefinitely by now. It's very annoying that I wrote about exactly this just a couple months after leaving ([[Inscrutable exhortations]] + [[Impact]]).
+
+While re-reading The Pathless Path, Paul Millerd notes that his entire goal is to stay on the pathless path, as it gives him the time & space to *keep* experimenting and find what's worth doing over the long-term. This seems like a useful reframe for me.
+
+He also suggests working backwards from what you *don't* want your life to look like in 10 years rather than directly aiming for success. This also seems like a very useful exercise for me.
 
 ## Major moments, milestones, and events that shaped 2026
 

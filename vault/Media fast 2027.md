@@ -2,7 +2,7 @@
 slug: media-fast-2027
 title: Media fast 2027
 date: 2026-10-15
-lastmod: 2026-12-13
+lastmod: 2026-12-15
 type: post
 description: a random experiment
 ---
@@ -63,4 +63,10 @@ What do I think I might do with the extra time? Possibly writing more on here, p
 
 11/27: I think I will drop the ban on books, as I've still been reading book club books anyway, and keep the other parts of the media fast. I'm still playing video games with my bro sometimes, and I was listening to podcasts as part of the homework for [[The AoA Connection Course]], but otherwise have been pretty good about sticking to the fast lately.
 
-12/12: eh this whole thing is feeling kinda pointless. I'm stopping. I will say though that I did not really miss twitter or substack at all while doing this. I only checked them once or twice during the last two months. My life feels basically the same without them. That's a nice learning from this I guess. visakananv has that tweet that's like "twitter is an extreme sport, it's not for everyone" and I'm really starting to feel like it's not for me. The social aspects & community questions are still open for me, but increasingly it's unclear if twitter or substack are the places tod o it. Hm.
+12/12: I'm done with this I think
+
+Short reflections:
+
+I did not really miss twitter or substack at all while doing this. I only checked them once or twice during the last two months. My life feels basically the same without them. That's a nice learning from this I guess. visakananv has that tweet that's like "twitter is an extreme sport, it's not for everyone" and I'm really starting to feel like it's not for me. The social aspects & community questions are still open for me, but increasingly it's unclear if twitter or substack are the places to do it. Hm. So I will retain the social media ban for now.
+
+My writing frequency is up quite a lot since starting this! Feels like I've built some momentum there. My reading amount is down a lot, which I don't love, but I suspect that'll be fine in the long-term. Adult content use is also down a lot, which is nice, though I do wonder if that's due more to [[The AoA Connection Course]] and the emotional work since.

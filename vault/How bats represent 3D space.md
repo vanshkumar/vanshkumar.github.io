@@ -1,8 +1,8 @@
 ---
 slug: how-bats-represent-3d-space
-title: "How bats represent 3D space"
+title: How bats represent 3D space
 date: 2026-12-09
-lastmod: 2026-12-09
+lastmod: 2026-12-14
 type: note
 ---
 

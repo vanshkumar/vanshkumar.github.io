@@ -2,10 +2,12 @@
 slug: 2026-annual-review
 title: 2026 Annual Review
 date: 2026-12-09
-lastmod: 2026-12-14
+lastmod: 2026-12-15
 type: post
 description: it's december??
 ---
+
+This is very much **in progress** :)
 
 # Approach
 
@@ -14,7 +16,8 @@ description: it's december??
 - [Paul Millerd](https://pmillerd.com/2024annualreview/) – returning to open questions from the previous year, things to celebrate, changes in understanding, questions for the next year
 - [Steve Schalfman](https://docs.google.com/document/d/1ssa1cbCETAc54qGSIOhCUOiAemBiJvLFxjJJ3ebiBh8/edit?tab=t.0#heading=h.ew16a92kja2k) – a structured thorough template with some evocative prompts
 
-# Scratch
+
+# Scratch space
 
 Some thoughts that keep coming up as I think about next year:
 - I want to ask more questions
@@ -23,9 +26,29 @@ Some thoughts that keep coming up as I think about next year:
 - I can sense that I am on the edge of breaking something open emotionally in myself, thanks to my recent experiences with & since [[The AoA Connection Course]]. It's pretty scary...
 	- There is also a choice to spend ~4k or not on either the AoA Great Decisions course or 1:1 coaching coming up very soon. I am feeling quite hesitant due to money fears to do either... even though I know I can afford a one-time spend like this AND it is probably the most direct path to living the life I want.
 
+
+## 12/15 free writing
+
+How is it possible that it's been 2 years since quitting??? How is it possible that I feel more confused than ever? And yet at the same time I am certain that working a full-time job, which would force me to give up my flexibility to spend copious amounts of time with Rami, is not the move. A 'major' decision to reaffirm my choice to be on this path came up earlier this year, with the idea of going back to big tech for a lil bit just to get the 6 months of paternity leave for kid #2. But it didn't feel like it fit my life, not to mention my *integrity.* It felt too scammy. Increasingly, I find myself asking questions like "What's the point of having money if I can't freely do X?" X has been things like – the integrity to not scam a big corp for 100k of pat leave, paying for [[The AoA Connection Course|emotional work]]/soon coaching to feel my feelings & heal my childhood trauma, trying out improv classes. Verrrrry slowly my relationship to money is shifting to being OK with spending on things that enrich my life rather than purely cutting expenses, even without a big or steady income. Speaking of, 2026 was the first time since quitting that I made any appreciable amount of money: around $2000 from my project mentorship work the last few months. It felt.. weird to make money. It took way more effort to make that $2000 than in any job beforehand, but also it was more fun. I'm not sure yet if this is the kind of work I can see myself doing forever, but I am enjoying it now, which is enough.
+
+Part of the confusion I feel these days is the confusion I've felt for much of the last 2 years. A sense that I *should* have figured out the work I want to be doing indefinitely by now. It's very annoying that I wrote about exactly this just a couple months after leaving ([[Inscrutable exhortations]] + [[Impact]]).
+
 ## Major moments, milestones, and events that shaped 2026
 
-
+What bubbles to the top after going through my detailed notes below?
+- The Aliveline, first chat w Chenchen, neuro studying => not wanting to reconstruct a job & taking a month off from neuro stuff => getting back into a bit late in the year
+- Setting up personal site
+- Kathy's knee surgery
+- Coaching, [[The AoA Connection Course]], and follow up work from that
+- Montessori school tour
+- Creating [[Partition Summer]], the chats w Pathless ppl that followed from that
+- SF road trip
+- Project mentorship
+- Kathy pregnancy, solo parenting weekend
+- Doing IRL consistently + doing nightly Rami voice recaps w Kathy
+- Irene/Ashwin/Aziz book clubs
+- [[Media fast 2027]] => writing more, reading less, no social media
+- Successful knee rehab => new injury => rehab again
 
 ## Very detailed notes from calendar/writing/notes
 
@@ -47,6 +70,7 @@ Some thoughts that keep coming up as I think about next year:
 	- Ah I recall around this point I had been taking stretches of like 1-2h in the morning for focused work time on Aliveline and then later on Neuronal Dynamics and other things, in Dec/Jan/Feb/Mar (excepting Kathy's surgery recovery ofc), and then at some point while hearing Rami laugh and play w Kathy while I was learning some neuro research thing, I was like what am I doing and decided to stop taking the focused morning block and work only while he's sleeping. I also have some daily notes around then that suggest I wanted to take a month off or so. So that explains it
 	- Looking back, I was a little mentally tired from 3-4 months of trying to do serious neuro research & also the large amount of household work/childcare while Kathy recovered from surgery in Feb. I needed the break. Happy that I followed the guiding principle of my life right now ([[Always do what feels right]]), and didn't try to keep pushing on the neuro stuff more at the time
 		- Super interesting that in my memory before doing this review of my calendar, I was like ah what did I do in March I must have "wasted all that time," but looking more closely it was actually a natural rest period & break. Illuminating.
+		- Ah yes a 3/16 daily note: > how do i not reconstruct a job haha. that's aprt of what happened, esp w this surgery recovery period but also just more broadly i could sense it – a feeling of putting pressure on myself to study learn whatever. that is defeating the whole point here lol. you can learn while relaxing! it can be fun! it doesn't have to be a grind! tbf it felt way less grindy simply because i was interesting in the topic & choosing to do it, but still elements of the grind were there. wonder if i can relax further into those.
 	- Oh we also spent some time considering doing ~3m of nomad later in the year – Japan, US road tripping, etc, but ultimately decided against it given current apt is goated & next kid will likely be coming soon (lmao how prescient). Impetus for this was the desire for "one yolo per year," which I suppose the upcoming aimless road trip will count as?
 	- Caltech Y finance committee meeting as well
 - More random neuro learning in April – hippocampal waves, endotaxis, a few other things. Reading papers. Emailed Meister about volunteering in his lab with no success
@@ -58,6 +82,7 @@ Some thoughts that keep coming up as I think about next year:
 - Light work on tennis trainer in April – did the serve toss apex cue
 - Did the Publish Party thing for almost all of April on Substack Notes! Might be worth doing something like that again tbh.. the ideas and what I wrote in those notes shaped my thinking on a bunch of diff things
 - Finished Brief History in April, and spent a while thinking about it further
+- Stopped keto in mid April (had been doing it since ~Oct 2025) – lost around 10lb from it
 - May
 	- Went to Pasadena Code & Coffee for the first time, super fun but I did feel a lil awkward
 	- Flew to Nova early May

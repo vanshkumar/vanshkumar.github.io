@@ -2,7 +2,7 @@
 slug: 2026-annual-review
 title: 2026 Annual Review
 date: 2026-12-09
-lastmod: 2026-12-13
+lastmod: 2026-12-14
 type: post
 description: it's december??
 ---
@@ -22,9 +22,13 @@ Some thoughts that keep coming up as I think about next year:
 	- And one of the bottlenecks here is that I keep saying I want deep collaborators, but if they can't see my fear, uncertainty, etc, and really connect with me, I'm not allowing them in to work with *me*, they are seeing a fake version of me
 - I can sense that I am on the edge of breaking something open emotionally in myself, thanks to my recent experiences with & since [[The AoA Connection Course]]. It's pretty scary...
 	- There is also a choice to spend ~4k or not on either the AoA Great Decisions course or 1:1 coaching coming up very soon. I am feeling quite hesitant due to money fears to do either... even though I know I can afford a one-time spend like this AND it is probably the most direct path to living the life I want.
-- 
 
-Notes as I look through the calendar:
+## Major moments, milestones, and events that shaped 2026
+
+
+
+## Very detailed notes from calendar/writing/notes
+
 - Year started off with Ekansh visiting, which was fun
 - I was spending ~4h/day on my [[How Do We Learn Dec 2025 Aliveline]] in Jan
 - Tried out online coworking w ppl for the second half of Jan and first half w Feb, which was a fun way to catch up w friends & work on the aliveline, but annoying to coordinate
@@ -36,12 +40,112 @@ Notes as I look through the calendar:
 - Video call w Chenchen about worm brains in early Feb => discussing her code/current efforts thru Feb/early Mar
 - Kathy knee surgery in mid-Feb! That was intense. Very helpful to have my mom come stay and help out for 3 weeks, which was the bulk of the worst part of her recovery. PT was ongoing for like 7-8 months after that
 	- Randomly started sketching a bit in my notebook during that time period
-- Video calling w Erica's mom about ed stuff was dope
+- Video calling w Erica's mom about ed stuff was dope, gave me the idea of seeing if I could volunteer in Montessori classrooms
 - Not really sure what I did in March? Very strange
 	- Seems like I read a decent amount (~6 books), including some dense works like [[The Structure Of Scientific Revolutions]] and *How To Read A Book*
-	- Oh I also worked through a few chapters of the Neuronal Dynamics textbook, forgot about that
+	- Oh I also worked through a few chapters of the Neuronal Dynamics textbook, forgot about that entirely. And was thinking about what it means to understand a brain, etc
 	- Ah I recall around this point I had been taking stretches of like 1-2h in the morning for focused work time on Aliveline and then later on Neuronal Dynamics and other things, in Dec/Jan/Feb/Mar (excepting Kathy's surgery recovery ofc), and then at some point while hearing Rami laugh and play w Kathy while I was learning some neuro research thing, I was like what am I doing and decided to stop taking the focused morning block and work only while he's sleeping. I also have some daily notes around then that suggest I wanted to take a month off or so. So that explains it
 	- Looking back, I was a little mentally tired from 3-4 months of trying to do serious neuro research & also the large amount of household work/childcare while Kathy recovered from surgery in Feb. I needed the break. Happy that I followed the guiding principle of my life right now ([[Always do what feels right]]), and didn't try to keep pushing on the neuro stuff more at the time
 		- Super interesting that in my memory before doing this review of my calendar, I was like ah what did I do in March I must have "wasted all that time," but looking more closely it was actually a natural rest period & break. Illuminating.
-	- Oh we also spent some time considering doing ~3m of nomad later in the year – Japan, US road tripping, etc, but ultimately decided against it given current apt is goated & next kid will likely be coming soon (lmao how prescient)
-- 
+	- Oh we also spent some time considering doing ~3m of nomad later in the year – Japan, US road tripping, etc, but ultimately decided against it given current apt is goated & next kid will likely be coming soon (lmao how prescient). Impetus for this was the desire for "one yolo per year," which I suppose the upcoming aimless road trip will count as?
+	- Caltech Y finance committee meeting as well
+- More random neuro learning in April – hippocampal waves, endotaxis, a few other things. Reading papers. Emailed Meister about volunteering in his lab with no success
+- Wedding in mid April was super fun, though sent me on a slight regression in terms of getting high for a little while
+- IMA Montessori tour in mid April was super cool & inspiring!
+	- Emailed a few schools to take tours & volunteer, but no real luck
+	- Did finally do low shelf + bit more Rami stuff organization as a result
+	- In retrospect I think around here is when the focus of my year turned mostly from neuro to education
+- Light work on tennis trainer in April – did the serve toss apex cue
+- Did the Publish Party thing for almost all of April on Substack Notes! Might be worth doing something like that again tbh.. the ideas and what I wrote in those notes shaped my thinking on a bunch of diff things
+- Finished Brief History in April, and spent a while thinking about it further
+- May
+	- Went to Pasadena Code & Coffee for the first time, super fun but I did feel a lil awkward
+	- Flew to Nova early May
+	- Chat w Employ America folks to help them think thru their dashboard process
+	- Tours of 2 Montessori schools in Nova late May
+	- Started reading Byrnes Neuro of Social Instincts more thoroughly
+	- Considered doing the free writing sprint a Pathless person was offering but decided against it. It didn't feel right. But in hindsight.. I probably would have liked it. And I kinda knew that at the time. Not being OK with feeling failure or smth like that held me back.
+		- I wrote "writing sprint coaching thing doesn’t come up as one of the ways to advance the plot… so I’m not going to do it" at the time. These were my answers at the time:
+			- move to London for 6 months or whatever (camping road trip, southeast asia) later this year
+			- volunteer in a comp neuro lab
+			- volunteer at zoo/aquarium
+			- volunteer Montessori (or generally some teaching thing)
+			- singing lessons
+			- work w Steve Byrnes on smth
+			- improv/acting
+			- sketching/drawing
+			- [[Alivelines]]
+	- Instead I ended up starting the Pappi comic the next day! So it kinda worked out lol. And I peted on the Pappi comic pretty hard for ~3 weeks, didn't read any books or do too much else beyond that. Pretty happy with the result, probably the thing I'm the most proud of in this year
+	- Did a decent amount of do-nothing meditation while in Nova, which was fun
+	- Considered applying to one of the Long Now Labs things, but ended up not doing it. Again kinda shying away from anything putting myself out there.. hrmm
+- June
+	- Finished Partition Summer. Felt a lil empty after the project sprint work on it
+	- Read the Long Now book, was sick
+	- Desire to host dinner parties again was there, ended up doing one in late Jun and one in early Jul before attendance dropped off again
+	- Read 4 Dune books this month, lmao
+	- Did the online version of Coffee Rush finally and spammed that for a little while lol
+	- Started the TJ admissions analysis, didn't finish & post until mid-July
+	- Seems like idea for project mentorship thing came up first in mid-June. Interesting that I didn't actually do it until August
+	- Writing up notes on books I had read earlier in the year
+	- Old friend from high school years booked a curiosity convo to chat about life, so random & cool
+	- Curiosity convo w another Pathless person in late June
+	- Pasadena Code & Coffee for the second time in late June
+- July
+	- Had a nice chat w the shadow rebbe education guy from substack after leaving some extensive comments on his post. Reinforced how useful good reply game can be
+	- "How do we learn" and "How might we learn" became "How does a mind develop"
+	- Read Children's Machine which gave me some good ideas, wrote up notes
+	- Did some thinking around how expertise acceleration research might relate to Montessori teacher training
+	- Finished & posted TJ admissions analysis
+	- Tried the biokinetic release thing for an hour which was fun!
+	- First free coaching session w Drew in mid-July
+	- SF road trip end of July! So fun, prolly highlight of the year. Ended w knee injury tho lol sad!!
+- August
+	- Good reading month – read Invention of Nature & Impro back to back
+	- Parrots randomly were a big theme of this month, went to City Hall at sunrise & heard them squabble like crazy, wrote a poem mentioning them, went out and recorded Pasadena parrots for like an hour & analyzed their data to see if LLM could decode what they were saying, and just generally they captured my attention quite a bit
+	- Started up project mentorship program
+		- Kathy posted first week of Aug, did consults second week
+		- First sessions third week
+		- Took a decent amount of effort to get things up and running for all 4 kids (tho sessions w one of them quickly ended)
+		- This deserves its own separate reflection, which I started but haven't finished yet
+	- Second coaching sessions w Drew during consults. Super helpful to keep attention in feet while doing consults to notice how I felt
+	- South pas baby meetup
+	- Met up w Kyle Noble
+	- Third coaching session w Drew
+	- Landscape committee got going again
+	- Rewrote Now page on site
+	- Found out Kathy was pregnant!!
+	- Had idea & implemented of doing nightly Rami recaps w Kathy using otter ai + chat
+- September
+	- 3 project mentorship sessions / wk. Did a midterm review for each kid
+	- Kathy kinda dying due to pregnancy, so took Rami in the mornings
+	- Built a personal stream thing to revisit my journal notes inspired by that Henrik journal index post. Kinda lost steam on it after a week or so tho
+	- Built the Montessori baby+toddler books visual guide using LLM, partly to test the design prompts I read
+	- Read Blindsight, sick book
+	- Listened to When We Cease To Understand The World, also sick
+	- Collected everything onto personal site
+	- Attended Protocol Institute Memory SIG research group once
+- October
+	- Ashwin visited for a weekend, super fun
+	- Solo parenting weekend
+	- Knee was noot in great shape lol, yet I kept trying to do regular lifting+tennis+pickle
+	- Nova mid oct
+	- Started media fast which was fiiine
+	- Video call w Amit who reached out due to my Now page, wild!
+	- Massanutten & tons of random Nova things
+	- Lots of RL with Ekansh
+- November
+	- Connection Course!!
+	- Diwali drama
+	- Back to LA
+	- Ryan bday weekend
+	- Starting to get Kathy into AoA stuff haha
+	- Restarting project mentorship stuff, but only with 2 of the 3 kids
+	- Friends (visiting Mark+Jenn, friendsgiving)
+	- Starting a weekly Sabbath practice (was doing it here and there but hoping to be more consistent now)
+	- Trying to extend tennis trainer to 2hbh w Ekansh; a bit of progress but not a ton
+	- Email from Chenchen => 10d of serious study of her preprint + reply
+- December
+	- Finished Chenchen stuff
+	- SD timeshare trip with tons of rain (sad!)
+	- Another coaching call with Drew => should I do 1:1 coaching w him or Great Decisions?
+	- Friends (Ev bday, friendsmas)

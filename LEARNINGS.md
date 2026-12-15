@@ -2,9 +2,24 @@
 
 ## What Has Worked
 
+**[2026-12-14] — Annual review scratch section visibility**
+- Observation: The live 2026 Annual Review renders the post’s `# Scratch` heading at `#scratch`. The live page and GitHub copy ended in March while the working copy continued through December.
+- Action: For a visibility check, compare the local post, the default branch file and the live fragment separately. The exclusion for the `vault/scratch/` folder applies only to separate files there.
+- Confidence: high
+
+**[2026-12-14] — Dating experiments in running posts**
+- Observation: `vault/Media fast 2027.md` has an October 15, 2026 post date and December 13 lastmod. Its dated entries put the actual start on October 16, 2026 and the stop on December 12, superseding a November plan to continue through year-end.
+- Action: When building a timeline from this post, use the entries for the start, rule changes and stop. Keep the title and frontmatter dates for publication history.
+- Confidence: high
+
 **[2026-12-14] — Shelf Wrapped milestone dates**
 - Observation: A January-only finish followed by February 1 and 14 matches a two-book prior year on February 1. A year-only finish in the same fixture leaves the matching day uncertain. The 2026 log itself has exact dates for all 41 finishes and matches 2025’s 25 books on July 19.
 - Action: Rank the Stats `firstDay` and `lastDay` bounds separately across all annual completions. Show the milestone date only when both ranks agree. Keep the library’s display order separate from this calculation.
+- Confidence: high
+
+**[2026-12-14] — Comparing writing frequency with Word Garden**
+- Observation: `getWordActivity` returns 53 Sunday-aligned weeks. Its `activeDays` total covers that entire calendar, and a day spent only updating an experiment log counts as active.
+- Action: For a before-and-after comparison, flatten `weeks[].days`, filter to equal date ranges and count days with `touched > 0`. To check the log’s contribution, use the `runGit` option to append an exclusion for its path only to the `log` call. Keep the shared site allowlist unchanged.
 - Confidence: high
 
 **[2026-12-13] — Shelf Wrapped poster export**
@@ -754,6 +769,11 @@
 - Confidence: high
 
 ## Patterns and Preferences
+
+**[2026-12-14] — Annual review mentorship references**
+- Observation: Vansh revised both the August and November mentorship entries in the 2026 Annual Review to describe participation using group counts.
+- Action: Keep those references at the group level when condensing the timeline into the review.
+- Confidence: high
 
 **[2026-12-09] — Annual review reading index**
 - Observation: For the 2026 Annual Review, Vansh asked for the original writing and projects as Obsidian links so he could do the reflection himself. Sixteen site Notes have a 2026 `lastmod` and no `date`.

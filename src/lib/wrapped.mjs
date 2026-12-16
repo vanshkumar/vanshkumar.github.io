@@ -22,6 +22,12 @@ export function wrapped(books, year) {
   const stats = readingStats(all, {year});
   const previous = readingStats(all, {year: year - 1});
   const chronological = [...stats.events].sort((a,b) => a.finished.localeCompare(b.finished));
+  // A book can appear several times in the library but earns its award once.
+  const firstBySlug = new Map();
+  for (const event of chronological) {
+    const slug = event.book.slug;
+    if (!firstBySlug.has(slug)) firstBySlug.set(slug, event);
+  }
   const matched = milestone(chronological, previous.count);
   const peak = stats.timeline.reduce((best, month) => month.pages > best.pages ? month : best);
   const uniquePeak = stats.pageCoverage === stats.count && !stats.partial.some(e => e.finished.length === 4)
@@ -34,25 +40,27 @@ export function wrapped(books, year) {
     ? Math.abs(Date.parse(oldest.finished)-Date.parse(newest.finished))/86400000 : undefined;
   const byAuthor = name => chronological.filter(e => e.book.authors.includes(name));
   const genre = name => stats.buckets.genres.find(g => g.label === name)?.count ?? 0;
-  return { ...stats, previous, chronological, matched, peak, uniquePeak, oldest, newest, span, days, byAuthor, genre };
+  return { ...stats, previous, chronological, firstBySlug, matched, peak, uniquePeak, oldest, newest, span, days, byAuthor, genre };
 }
 
-function doubleFeature(events) {
-  const find = slug => events.find(e => e.book.slug === slug);
-  const anchor = find('ficciones');
-  const answer = find('how-to-read-a-book');
-  const options = [find('kokoro'), answer, find('the-prophet')];
-  if (anchor?.finished.length !== 10 || options.some(e => e?.finished.length !== 10)) return;
-  // The authored punchline needs this particular pair, with no second right answer.
-  if (answer.finished !== anchor.finished || events.filter(e => e.finished === anchor.finished).length !== 2) return;
-  const [,month,day] = anchor.finished.split('-').map(Number);
-  const choices = options.map(e => ({title:shortTitle(e.book), correct:e.finished === anchor.finished}));
-  if (new Set(choices.map(c => c.title)).size !== choices.length) return;
-  return {date:`${monthNames[month-1]} ${day}`, anchor:shortTitle(anchor.book), answer:shortTitle(answer.book), choices};
+function doubleFeature({chronological, firstBySlug}) {
+  // Look for the actual pair, even if either book was also read on another day.
+  for (const anchor of chronological) {
+    if (anchor.book.slug !== 'ficciones' || anchor.finished.length !== 10) continue;
+    const sameDay = chronological.filter(e => e.finished === anchor.finished);
+    const answer = sameDay.find(e => e.book.slug === 'how-to-read-a-book');
+    if (sameDay.length !== 2 || !answer) continue;
+    const options = [firstBySlug.get('kokoro'), answer, firstBySlug.get('the-prophet')];
+    if (options.some(e => e?.finished.length !== 10)) return;
+    const [,month,day] = anchor.finished.split('-').map(Number);
+    const choices = options.map(e => ({title:shortTitle(e.book), correct:e === answer}));
+    if (new Set(choices.map(c => c.title)).size !== choices.length) return;
+    return {date:`${monthNames[month-1]} ${day}`, anchor:shortTitle(anchor.book), answer:shortTitle(answer.book), choices};
+  }
 }
 
 export function story2026(stats) {
-  const quiz = doubleFeature(stats.events);
+  const quiz = doubleFeature(stats);
   const dune = ['dune','dune-messiah','children-of-dune','god-emperor-of-dune','heretics-of-dune','chapterhouse-dune'];
   const herbert = stats.byAuthor('Frank Herbert').filter(e => dune.includes(e.book.slug));
   const sandPages = herbert.reduce((n,e) => n + (e.pages ?? 0), 0);

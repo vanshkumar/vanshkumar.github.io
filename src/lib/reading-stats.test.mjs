@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { statsEvents, readingStats, compareYears } from './reading-stats.mjs';
-import { renderStats } from './reading-stats-render.mjs';
+import { bookList, renderStats } from './reading-stats-render.mjs';
 const book=(slug,finished,data={})=>({slug,data:{title:slug,authors:['Author'],...(finished===undefined?{}:{finished}),...data}});
 
 test('counts completion events independently of status and handles partial/unknown dates',()=>{
@@ -12,6 +12,26 @@ test('counts completion events independently of status and handles partial/unkno
  assert.equal(readingStats(events,{year:'2025',month:'02'}).count,1);
  assert.equal(readingStats(events,{year:'all'}).timeline[0].count,1);
  assert.equal(readingStats(events,{year:'2024'}).timeline.reduce((s,m)=>s+m.count,0),0);
+});
+test('rereads contribute pages and chart points per completion without introducing an author twice',()=>{
+ const events=statsEvents([book('repeat','2024-04-02',{
+  rereads:['2025-02-28','2025-03-01'], pageCount:120, publicationYear:1990,
+  genres:['classic'], notesUrl:'/shelf/notes'
+ })]);
+ const all=readingStats(events);
+ assert.equal(all.pages,360);
+ assert.equal(all.averagePages,120);
+ assert.deepEqual(all.scatter.map(e=>e.id),['repeat-1','repeat-2','repeat-3']);
+ assert.equal(all.buckets.genres[0].count,3);
+ assert.equal(all.buckets.authors.length,1);
+ assert.equal((bookList(events,{notes:'notes'}).match(/href="\/shelf\/notes"/g) ?? []).length,3);
+ const [original,later]=compareYears(events,'2024','2025');
+ assert.equal(original.newAuthors.length,1);
+ assert.equal(later.newAuthors.length,0);
+ assert.equal(later.count,2);
+ assert.equal(later.pages,240);
+ assert.equal(readingStats(events,{year:'2025',month:'03'}).first.id,'repeat-3');
+ assert.equal(compareYears(events,'2024','2025','ytd','2025-02-28')[1].count,1);
 });
 test('page totals and averages use only books with known reference lengths',()=>{
  const events=statsEvents([book('a','2024-01-01',{pageCount:200}),book('b','2024-02-01'),book('c','2024-03-01',{pageCount:500})]);

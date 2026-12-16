@@ -37,7 +37,7 @@ preserving the source Markdown.
   - Poems are listed newest-first on `/poems`. Ordinary single newlines inside poem paragraphs
     remain visible as line breaks, while blank lines separate stanzas.
 - **reading-log** → `vault/reading-log/` → inline on `/shelf#reading-log`, aggregated at `/shelf/stats`
-  - `title`, nonempty `authors[]`, `finished?`, `status?`, `isbn?`, `amazonAsin?`,
+  - `title`, nonempty `authors[]`, `finished?`, `rereads?[]`, `status?`, `isbn?`, `amazonAsin?`,
     `contributors?`, `dateAdded?`, `owned?`, `shelfSlug?`, `pageCount?`, `bookType?`,
     `genres?[]`, `moods?[]`, `pace?`, `publicationYear?`, `publicationYearApproximate?`, `metadataSources?[]`
   - ISBN and positive integer `pageCount` describe a reference edition, not
@@ -53,12 +53,17 @@ preserving the source Markdown.
     information: enrichment must complete required fields before insertion.
     Astro and the capture helper share `src/lib/reading-record.mjs`; new captures
     additionally require an exact completion date, metadata sources, and provenance.
-  - One Markdown file per book, with one `finished` date. Calendar dates are strings
-    in `YYYY-MM-DD`, `YYYY-MM`, or `YYYY` format. `finished: null` retains a completed
-    book with an unknown date; omitted `finished` means no completion.
+  - Keep one Markdown file per book. The original `finished` date accepts quoted
+    `YYYY-MM-DD`, `YYYY-MM`, or `YYYY`. Use `finished: null` for an unknown date.
+    Omit `finished` for an unfinished book.
+  - Append explicit additional completions to `rereads` as quoted `YYYY-MM-DD`
+    dates. They require a `finished` entry and must be distinct across the record.
+    Correct dates in place. Storage order determines the stable IDs (`<slug>-1`
+    for the original, `<slug>-2` for the first reread, etc.). Display order
+    follows the dates. Each completion counts once using the same book metadata.
   - Optional `status` is `read`, `currently-reading`, `to-read`, or `did-not-finish`.
-    The completed log derives from `finished`, independently of the current status;
-    to-read and abandoned books without a completion are retained but omitted.
+    The completed log derives from `finished` and `rereads`, independently of status.
+    To-read and abandoned books without a completion stay outside the public log.
   - These records have no detail routes or wiki index entries. `shelfSlug` can
     connect a separate `(my notes)` link to an existing Shelf notes route without
     adding a recommendation. Titles link to Amazon using `amazonAsin` or a
@@ -84,7 +89,8 @@ preserving the source Markdown.
     slug `stats` is reserved for this page.
   - `shelf/2026.md` supplies the chapters for `/shelf/2026`. Keep the HTML comment
     before each chapter. The annual totals and book list come from the reading log.
-    Optional awards in `wrapped.awards` use reading-log filename slugs as keys.
+    Optional awards in `wrapped.awards` use reading-log filename slugs as keys
+    and appear on the book's first row in that year's library.
   - `terrain.md` owns the legacy archive hero and Posts/Notes section labels through `terrain`.
   - `site.md` owns shared visitor-facing copy through `site`, including the site
     name, description, footer, content and writing labels, comic-reader controls,

@@ -85,6 +85,8 @@ newer commit cancels this run, verify the descendant still contains the record
 and that its deployment succeeds before reporting published.
 
 After deployment, fetch the live Shelf and stats pages and verify the intended
-record/date and intact statistics. Do not compare against a permanently fixed
+record/date and intact statistics. For rereads, verify each retained completion
+and its distinct ID in both the log and Stats, plus the new event in any
+applicable annual recap. Do not compare against a permanently fixed
 book count. If live verification is unavailable, state that limit explicitly.
 Only then confirm the book, exact completion date, and public log link as published.

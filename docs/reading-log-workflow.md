@@ -8,6 +8,10 @@ the work, researches metadata, validates it, and publishes an actual completion.
 It asks about consequential ambiguity or conflicting completion dates, not every
 print edition. Unknown metadata stays absent.
 
+Say “reread” to add a second completion while keeping the first. For a date
+correction, identify the date to change and the corrected date. An exact
+date already logged for the book leaves the record unchanged.
+
 ## Cloud environment setup
 
 Create a private (Only me) Codex Cloud environment attached to
@@ -68,8 +72,9 @@ result for resumption without purchasing API usage.
 
 ## Acceptance checks
 
-Automated fixtures cover duplicate no-ops, unfinished updates, conflicting dates,
-missing print pages, multiple authors, leading-zero identifiers, invalid dates,
+Automated fixtures cover explicit rereads, single-date corrections, duplicate
+no-ops, unfinished updates, conflicting dates, missing print pages, multiple
+authors, leading-zero identifiers, invalid dates,
 unsafe paths, symlinks, stale file digests, and concurrent helper locks. Existing
 reading-log/statistics tests and the complete root build check the site.
 

@@ -28,14 +28,26 @@ export const amazonBookUrl = (book) => {
   return `https://www.amazon.com/s?k=${encodeURIComponent([book.title, ...book.authors].join(' '))}`;
 };
 
-// One completion per book. Completion date and current shelf status are independent.
+// Storage order gives each completion a stable ID even when a date is corrected.
+// A null finished date still represents a completion, unlike an absent field.
+export const completionDates = ({ finished, rereads = [] }) =>
+  finished === undefined ? [] : [finished, ...rereads].map(readingDateString);
+
+export const hasDistinctCompletions = (book) => {
+  if (!book.rereads?.length) return true;
+  const dates = completionDates(book);
+  return dates.length > 0 && new Set(dates).size === dates.length;
+};
+
 export const getReadingLog = (books) => {
-  const events = books.filter(({ data }) => data.finished !== undefined).map(({ slug, data }) => {
-    const finished = readingDateString(data.finished);
-    if (finished !== null && !isReadingDate(finished)) {
-      throw new Error(`Invalid completion date in ${slug}`);
-    }
-    return { finished, id: `${slug}-1`, book: data };
+  const events = books.flatMap(({ slug, data }) => {
+    if (!hasDistinctCompletions(data)) throw new Error(`Invalid completion history in ${slug}`);
+    return completionDates(data).map((finished, index) => {
+      if ((finished !== null && !isReadingDate(finished)) || (index > 0 && finished?.length !== 10)) {
+        throw new Error(`Invalid completion date in ${slug}`);
+      }
+      return { finished, id: `${slug}-${index + 1}`, book: data };
+    });
   });
   events.sort((a, b) =>
     (b.finished ?? '').localeCompare(a.finished ?? '') ||

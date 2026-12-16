@@ -1,6 +1,6 @@
 import { z } from 'astro/zod';
 import matter from 'gray-matter';
-import { isReadingDate, readingDateString } from './reading-log.mjs';
+import { hasDistinctCompletions, isReadingDate, readingDateString } from './reading-log.mjs';
 
 export const readingDateSchema = z.preprocess(readingDateString, z.string().refine(isReadingDate, {
   message: 'Use a valid YYYY-MM-DD, YYYY-MM, or YYYY calendar date'
@@ -17,10 +17,11 @@ export const metadataSourceSchema = z.object({
 });
 
 // Shared by Astro and the capture writer. Historical partial/unknown dates remain valid.
-export const readingRecordSchema = z.object({
+export const readingRecordFields = z.object({
   title: z.string().trim().min(1),
   authors: z.array(z.string().trim().min(1)).min(1),
   finished: readingDateSchema.nullable().optional(),
+  rereads: z.array(z.preprocess(readingDateString, exactReadingDateSchema)).optional(),
   status: z.enum(['read', 'currently-reading', 'to-read', 'did-not-finish']).optional(),
   isbn: z.string().optional(),
   amazonAsin: z.string().regex(/^[A-Z0-9]{10}$/).optional(),
@@ -41,11 +42,18 @@ export const readingRecordSchema = z.object({
   shelfSlug: z.string().regex(/^[a-z0-9-]+$/).optional()
 });
 
+const withHistory = schema => schema.refine(hasDistinctCompletions, {
+  path: ['rereads'], message: 'Rereads require a finished entry and distinct completion dates'
+});
+export const readingRecordSchema = withHistory(readingRecordFields);
+export const strictReadingRecordSchema = withHistory(readingRecordFields.strict());
+
 export function serializeReadingRecord(body, record) {
   const data = { ...record };
   for (const key of ['finished', 'dateAdded']) {
     if (data[key] !== undefined && data[key] !== null) data[key] = readingDateString(data[key]);
   }
+  if (data.rereads) data.rereads = data.rereads.map(readingDateString);
   if (data.metadataSources) {
     data.metadataSources = data.metadataSources.map(source => ({
       ...source, retrieved: readingDateString(source.retrieved)

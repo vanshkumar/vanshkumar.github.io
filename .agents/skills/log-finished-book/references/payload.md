@@ -31,10 +31,21 @@ is appended. Changing the reference ISBN without supplying a new page count
 removes the previous edition's page count. Verify all retained metadata still
 describes the same work. Same work/date is a no-op even if new metadata differs.
 
-Replacing a previous completion requires top-level `replaceFinished`, equal to
-the old date or null, **only after the reader has confirmed the replacement**.
-The helper cannot establish that consent. Omit this property for an unfinished
-or new record. A target must already exist and match the work identity.
+Every capture supplies one new exact date in `record.finished`. Never pass
+`record.rereads` in a payload. A target must already exist and match the work.
+
+- For a new book or the first completion of an unfinished book, omit both controls.
+- For an explicit reread of an already completed book, set top-level
+  `"reread": true`. The helper appends the new date to the stored `rereads`
+  list, preserving the original `finished`. Keep the book's existing metadata
+  unless the reader requests a change. The reference length applies to all reads.
+- For a correction confirmed by the reader, set top-level `replaceFinished`
+  to the precise old date from `finished` or `rereads`, including null for an
+  unknown original date. The helper replaces only that entry in place.
+
+These controls are mutually exclusive. A different date on a completed work
+without either control requires clarification. A date already in the history
+is a no-op. If the reader intends to merge two entries, clarify before editing.
 
 New filenames are derived from title and, on collision, author. Do not pass an
 arbitrary new filename. Traversal, unsafe filenames, symlinks, ambiguous matches,

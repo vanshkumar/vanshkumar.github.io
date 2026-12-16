@@ -5,23 +5,31 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { z } from 'astro/zod';
 import matter from 'gray-matter';
-import { exactReadingDateSchema, readingDateSchema, readingRecordSchema, serializeReadingRecord } from '../src/lib/reading-record.mjs';
+import { completionDates } from '../src/lib/reading-log.mjs';
+import {
+  exactReadingDateSchema, readingDateSchema, readingRecordFields, readingRecordSchema,
+  serializeReadingRecord, strictReadingRecordSchema
+} from '../src/lib/reading-record.mjs';
 import { todayInNewYork } from '../src/lib/reading-stats.mjs';
 
 const repoRoot = fileURLToPath(new URL('../', import.meta.url));
 const safeTarget = z.string().regex(/^[a-z0-9][a-z0-9_-]*(?:\/[a-z0-9][a-z0-9_-]*)*\.md$/);
 export const finishedBookInputSchema = z.object({
-  record: readingRecordSchema.strict().extend({
+  // A capture supplies one date. Only the writer edits the stored history.
+  record: readingRecordFields.strict().omit({ rereads: true }).extend({
     finished: exactReadingDateSchema,
     status: z.literal('read').default('read'),
-    metadataSources: readingRecordSchema.shape.metadataSources.unwrap().min(1)
+    metadataSources: readingRecordFields.shape.metadataSources.unwrap().min(1)
   }),
   provenance: z.string().trim().min(1),
   target: safeTarget.optional(),
   expectedSha256: z.string().regex(/^[a-f0-9]{64}$/).optional(),
+  reread: z.literal(true).optional(),
   // Supply the old date (or null), only after the reader confirms replacement.
   replaceFinished: readingDateSchema.nullable().optional()
-}).strict();
+}).strict().refine(input => !input.reread || input.replaceFinished === undefined, {
+  message: 'Choose either reread or replaceFinished.'
+});
 
 export const sha256 = text => createHash('sha256').update(text).digest('hex');
 const normalized = value => value.normalize('NFKC').trim().toLocaleLowerCase('en').replace(/\s+/g, ' ');
@@ -105,21 +113,30 @@ function planRecord(input, records, today) {
     }
     existing = candidate;
   }
+  const dates = existing ? completionDates(existing.record) : [];
   if (existing) {
     if (input.expectedSha256 && input.expectedSha256 !== existing.sha256) {
       throw new Error('Stale record: inspect the current file and re-evaluate the change.');
     }
-    if (existing.record.finished === incoming.finished) {
+    if (dates.includes(incoming.finished)) {
       return { status: 'already-logged', target: existing.target, finished: incoming.finished };
-    }
-    if (existing.record.finished !== undefined && input.replaceFinished !== existing.record.finished) {
-      return clarify('This book already has a completion. Ask which date to keep before replacing it.', [existing]);
     }
   } else if (input.expectedSha256 || input.replaceFinished !== undefined) {
     throw new Error('Replacement controls cannot be used for a new book.');
   }
 
-  const record = { ...(existing?.data ?? {}), ...incoming };
+  if (input.reread && !dates.length) return clarify('A reread requires a previously logged completion.');
+  if (input.replaceFinished !== undefined) {
+    const index = dates.indexOf(input.replaceFinished);
+    if (index === -1) return clarify('The date to replace does not match a logged completion.');
+    dates[index] = incoming.finished;
+  } else {
+    if (dates.length && !input.reread) return clarify('Confirm a reread or specify which completion to correct.');
+    dates.push(incoming.finished);
+  }
+  // Preserve storage order so appends and corrections keep existing event IDs.
+  const record = { ...(existing?.data ?? {}), ...incoming, finished: dates[0] };
+  if (dates.length > 1) record.rereads = dates.slice(1);
   // Do not carry a length from the old reference edition onto a different ISBN.
   if (existing?.record.isbn && incoming.isbn && isbn13(existing.record.isbn) !== isbn13(incoming.isbn) && incoming.pageCount === undefined) {
     delete record.pageCount;
@@ -127,7 +144,7 @@ function planRecord(input, records, today) {
   if (!existing && !record.dateAdded) record.dateAdded = today;
   const sources = [...(existing?.record.metadataSources ?? []), ...incoming.metadataSources];
   record.metadataSources = [...new Map(sources.map(source => [JSON.stringify(source), source])).values()];
-  readingRecordSchema.strict().parse(record);
+  strictReadingRecordSchema.parse(record);
   const body = [existing?.body.trim(), input.provenance].filter(Boolean).join('\n\n') + '\n';
   const markdown = serializeReadingRecord(body, record);
   let target = existing?.target;

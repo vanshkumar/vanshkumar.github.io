@@ -64,8 +64,8 @@ Math uses `$...$` inline and `$$...$$` on separate lines for display equations, 
 ## Reading Log
 
 `vault/reading-log/` is the source of truth for reading history. Each book is a
-Markdown file with its authors and one completion date in frontmatter. The Shelf
-renders completed books newest-first in one continuous list below the recommendation
+Markdown file with its authors and completion dates in frontmatter. The Shelf
+renders completions newest-first in one continuous list below the recommendation
 grid, with the year included in each row's date.
 The footer counts the displayed completions and shows the latest Git commit date for
 `vault/reading-log/`, so unrelated builds do not change its updated date.
@@ -83,7 +83,11 @@ finished: '2026-10-21'
 ---
 ```
 
-Dates can be `'YYYY-MM-DD'`, `'YYYY-MM'`, or `'YYYY'`; use `finished: null`
+For an explicit reread, keep the original `finished` value and add a list such
+as `rereads: ['2026-11-02']` to that file. Append each additional date once.
+The log, Stats, and annual recap count each completion separately.
+
+The original date can be `'YYYY-MM-DD'`, `'YYYY-MM'`, or `'YYYY'`. Use `finished: null`
 for a completed book whose date is unknown. Keep dates quoted. Omit `finished`
 for a book that has not been completed. Current `status` does not determine
 whether a book appears in the completed log.

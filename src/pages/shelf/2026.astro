@@ -140,7 +140,9 @@ const digits = (n:number) => String(n).padStart(2,'0');
             <div>
               <a href={amazonBookUrl(book)} target="_blank" rel="noopener noreferrer">{book.title}</a>
               <p>{book.authors.join(', ')} {book.shelfSlug && notes.has(book.shelfSlug) && <a href={`/shelf/${book.shelfSlug}`}>({c.notes})</a>}</p>
-              {c.awards[book.slug] && <p class="award"><Icon name="award"/>{c.awards[book.slug]}</p>}
+              {stats.firstBySlug.get(book.slug)?.id === id && c.awards[book.slug] && (
+                <p class="award"><Icon name="award"/>{c.awards[book.slug]}</p>
+              )}
             </div>
             <div class="date"><time datetime={finished}>{shortDate(finished)}</time>{pages && <p>~{pages} pp.</p>}</div>
           </li>

@@ -22,6 +22,19 @@ test('an earlier month counts toward the milestone, independently of coauthors a
   assert.deepEqual(recap.chronological.map(e=>e.book.title), ['partial','first','second']);
 });
 
+test('the annual library counts every finish and gives each book one award position per year', () => {
+  const recap = wrapped([
+    book('twice','2025-10-01',{rereads:['2026-08-01','2026-03-01'], pageCount:200}),
+    book('other','2026-05-01',{pageCount:120})
+  ],2026);
+  assert.deepEqual(recap.chronological.map(e=>e.id), ['twice-3','other-1','twice-2']);
+  assert.equal(recap.firstBySlug.get('twice').id,'twice-3');
+  assert.equal(recap.pages,520);
+  assert.equal(recap.previous.pages,200);
+  assert.equal(recap.matched.id,'twice-3');
+  assert.equal(recap.newAuthors.length,0);
+});
+
 test('only report the matching day when every possible ordering agrees', () => {
   const match = (...dates) => wrapped([
     book('prior','2023'), book('other','2023-04'),
@@ -108,4 +121,17 @@ test('the quiz needs the intended pair on one exact day and two valid distractor
   assert.equal(quiz(dates.with(1,dates[0])),undefined);
   assert.equal(quiz(dates.with(3,'2025-03-04')),undefined);
   assert.equal(quiz(dates,[book('third',dates[0])]),undefined);
+});
+
+test('a reread on another day preserves the quiz while a third finish on that day hides it', () => {
+  const books = [
+    book('ficciones','2026-03-19',{rereads:['2026-10-10']}),
+    book('how-to-read-a-book','2026-01-01',{rereads:['2026-03-19']}),
+    book('kokoro','2026-02-16'), book('the-prophet','2026-03-04')
+  ];
+  const quiz = story2026(wrapped(books,2026)).quiz;
+  assert.equal(quiz.date,'March 19');
+  assert.deepEqual(quiz.choices.map(c => c.correct),[false,true,false]);
+  books[2].data.rereads = ['2026-03-19'];
+  assert.equal(story2026(wrapped(books,2026)).quiz,undefined);
 });

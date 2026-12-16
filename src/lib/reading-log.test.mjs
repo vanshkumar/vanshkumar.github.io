@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { amazonBookUrl, formatReadingDate, getReadingLog, isReadingDate, readingDateString } from './reading-log.mjs';
+import { readingRecordSchema } from './reading-record.mjs';
 
 test('Amazon links use explicit product IDs without losing leading zeros, otherwise search by title and author', () => {
   const book = { title: 'A Book & Another', authors: ['An Author'] };
@@ -49,4 +50,36 @@ test('lists completed books newest first, preserving date precision and unknown 
     title: 'Unquoted YAML date', finished: new Date('2026-01-01T00:00:00Z')
   } }])[0].finished, '2026-01-01');
   assert.throws(() => getReadingLog([{ slug: 'invalid', data: { title: 'Invalid', finished: '2026-02-30' } }]), /completion date/);
+});
+
+test('rereads share the book and retain their IDs when dates are sorted for display', () => {
+  const data = {
+    title: 'History', authors: ['Author'], finished: '2022-08', shelfSlug: 'notes',
+    rereads: [new Date('2026-01-01T00:00:00Z'), '2025-07-01']
+  };
+  const before = structuredClone(data);
+  const events = getReadingLog([{ slug: 'history', data }]);
+  assert.deepEqual(events.map(e => [e.id, e.finished]), [
+    ['history-2', '2026-01-01'], ['history-3', '2025-07-01'], ['history-1', '2022-08']
+  ]);
+  assert.ok(events.every(event => event.book === data));
+  assert.deepEqual(data, before);
+});
+
+test('rereads require an existing completion and distinct exact calendar dates', () => {
+  const record = { title: 'History', authors: ['Author'], finished: '2024-02-29' };
+  const rereads = ['2025-01-02'];
+  for (const invalid of [
+    { finished: undefined, rereads }, { rereads: [new Date(record.finished)] },
+    { rereads: [...rereads, ...rereads] }, { rereads: ['2025-02-29'] },
+    { rereads: [null] }, { rereads: ['2025-01'] }, { rereads: ['2025'] }
+  ]) {
+    const data = { ...record, ...invalid };
+    assert.equal(readingRecordSchema.safeParse(data).success, false);
+    assert.throws(() => getReadingLog([{ slug: 'history', data }]), /Invalid completion/);
+  }
+  for (const finished of [null, '2024', '2024-02', record.finished]) {
+    const data = readingRecordSchema.parse({ ...record, finished, rereads });
+    assert.deepEqual(getReadingLog([{ slug: 'history', data }]).map(e => e.finished), [...rereads, finished]);
+  }
 });

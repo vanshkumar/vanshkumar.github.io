@@ -56,7 +56,7 @@ test('new capture rejects incomplete records, retired fields, invalid/future dat
     { title: '' }, { title: '  ' }, { authors: [] }, { authors: [' '] },
     { finished: null }, { finished: '2026' }, { finished: '2026-02-29' },
     { finished: '2027-01-01' }, { isbn: 671212095 }, { pageCount: 0 },
-    { format: 'audio' }, { languages: ['English'] }, { reads: [] }, { metadataSources: [] }
+    { format: 'audio' }, { languages: ['English'] }, { reads: [] }, { rereads: ['2025-01-01'] }, { metadataSources: [] }
   ]) assert.throws(() => logFinishedBook(candidate(record), options(root, true)));
   assert.throws(() => logFinishedBook(candidate({}, { provenance: '' }), options(root, true)));
   assert.deepEqual(inspectReadingLog(root), []);
@@ -116,7 +116,7 @@ test('completion of an unfinished book preserves notes, existing metadata, and S
 });
 
 test('replacing an existing completion requires the precise old date and a fresh digest', t => {
-  for (const finished of ['2020-01-01', null]) {
+  for (const finished of ['2020-01-01', '2020-01', '2020', null]) {
     const raw = serializeReadingRecord('', { title: 'A Test Book', authors: ['One Author', 'Another Author'], finished });
     const root = fixture(t, { 'a-test-book.md': raw });
     const input = candidate({}, { target: 'a-test-book.md', expectedSha256: sha256(raw) });
@@ -124,6 +124,69 @@ test('replacing an existing completion requires the precise old date and a fresh
     assert.equal(read(root, input.target), raw);
     assert.equal(logFinishedBook({ ...input, replaceFinished: finished }, options(root, true)).status, 'written');
   }
+});
+
+test('an explicit reread appends one date, retains provenance and links, and is idempotent across the history', t => {
+  const original = candidate({ finished: '2020-01-01', shelfSlug: 'notes', isbn: '0671212095', pageCount: 123 }).record;
+  const raw = serializeReadingRecord('Original source.\n', original);
+  const root = fixture(t, { 'a-test-book.md': raw });
+  const input = candidate({ metadataSources: [{ url: 'https://author.example/book', retrieved: today }] }, { reread: true });
+  const plan = logFinishedBook(input, options(root));
+  assert.equal(plan.action, 'update');
+  assert.throws(() => logFinishedBook(input, options(root, true)), /expectedSha256/);
+  const update = { ...input, target: plan.target, expectedSha256: plan.expectedSha256 };
+  const written = logFinishedBook(update, options(root, true));
+  assert.equal(written.markdown, plan.markdown);
+  assert.throws(() => logFinishedBook(update, options(root, true)), /Stale record/);
+  const [entry] = inspectReadingLog(root);
+  assert.deepEqual(entry.record, {
+    ...original, status: 'read', rereads: [input.record.finished],
+    metadataSources: [...original.metadataSources, ...input.record.metadataSources]
+  });
+  assert.equal(entry.body.trim(), 'Original source.\n\n' + input.provenance);
+  for (const finished of [original.finished, input.record.finished]) {
+    for (const controls of [{}, { reread: true }]) {
+      const repeat = candidate({ finished, pageCount: 999 }, controls);
+      assert.equal(logFinishedBook(repeat, options(root, true)).status, 'already-logged');
+    }
+  }
+  assert.equal(read(root, plan.target), written.markdown);
+  assert.equal(inspectReadingLog(root).length, 1);
+  syncContent(root);
+  const generated = matter(fs.readFileSync(path.join(root, 'src', 'content', 'reading-log', plan.target), 'utf8'));
+  assert.deepEqual(readingRecordSchema.parse(generated.data), entry.record);
+});
+
+test('corrections target one completion without dropping or reordering the others', t => {
+  const old = candidate({ finished: null, rereads: ['2023-05-12', '2024-10-01'] }).record;
+  const raw = serializeReadingRecord('', old);
+  const root = fixture(t, { 'a-test-book.md': raw });
+  const capture = (finished, controls) => {
+    const [{ target, sha256: expectedSha256 }] = inspectReadingLog(root);
+    return logFinishedBook(candidate({ finished }, { target, expectedSha256, ...controls }), options(root, true));
+  };
+  assert.equal(capture(today).status, 'needs-clarification');
+  assert.equal(capture(today, { replaceFinished: '2023-05-01' }).status, 'needs-clarification');
+  assert.equal(capture('2024-10-01', { replaceFinished: '2023-05-12' }).status, 'already-logged');
+  assert.throws(() => capture(today, { reread: true, replaceFinished: null }), /either reread or replaceFinished/);
+  assert.equal(read(root, 'a-test-book.md'), raw);
+  assert.equal(capture(today, { reread: true }).status, 'written');
+  assert.equal(inspectReadingLog(root)[0].record.finished, null);
+  assert.equal(capture('2023-05-11', { replaceFinished: '2023-05-12' }).status, 'written');
+  assert.equal(capture('2020-10-20', { replaceFinished: null }).status, 'written');
+  const [{ record }] = inspectReadingLog(root);
+  assert.equal(record.finished, '2020-10-20');
+  assert.deepEqual(record.rereads, ['2023-05-11', '2024-10-01', today]);
+});
+
+test('rereads require a completed work and never infer a completion for an unread record', t => {
+  const raw = serializeReadingRecord('', { title: 'A Test Book', authors: ['One Author', 'Another Author'] });
+  const root = fixture(t, { 'a-test-book.md': raw });
+  for (const record of [{}, { title: 'Another Book' }]) {
+    assert.equal(logFinishedBook(candidate(record, { reread: true }), options(root, true)).status, 'needs-clarification');
+  }
+  assert.equal(inspectReadingLog(root).length, 1);
+  assert.equal(read(root, 'a-test-book.md'), raw);
 });
 
 test('stale updates and concurrent helper writes fail without losing edits or locks', t => {

@@ -2,7 +2,7 @@
 slug: feeling-my-feelings
 title: Feeling my feelings
 date: 2026-12-15
-lastmod: 2026-12-15
+lastmod: 2026-12-16
 type: post
 description: an emotional journal
 ---
@@ -19,10 +19,9 @@ Notes as I work on integrating VIEW into my life after [[The AoA Connection Cour
 
 **11/21:** went into another question about my life where I feel I haven't been making any progress despite having the same conversation with myself dozens of times over the last two years. Laid down for do nothing meditation & quickly went into a myriad of emotions – sadness, pleasure, and hard to tell what else. I noticed the voice in my head narrating which emotions were which, which I found a little distracting, so I thanked it for noting everything down & asked it to continue watching but not say anything for a few minutes, which worked to get me purely into bodily sensation for a little bit. Very interesting, a fun technique I"ll experiment further with.
 
-**11/24:** trying out the first post-course integration experiment the AoA folks posted – what is the most vulnerable thing you can say to yourself? What came up was "I'm terrified that I am weak and helpless." Asked a couple how/what Qs to myself, felt into the fear, and shook it off. Quickly felt it transform into buzzing/excitement, so had to get up & move around. Cool to viscerally feel how related excitement & fear really are.
+**11/24:** what is the most vulnerable thing you can say to yourself? What came up was "I'm terrified that I am weak and helpless." Asked a couple how/what Qs to myself, felt into the fear, and shook it off. Quickly felt it transform into buzzing/excitement, so had to get up & move around. Cool to viscerally feel how related excitement & fear really are.
 
-**11/25:** tried out an experiment in an email from AoA:
-![[Screenshot 2026-11-25 at 3.30.28 PM.png]]
+**11/25:** introduce yourself to someone for the first time, from your head, heart, and gut (putting attention in each as you write)
 
 Head: I'm Vansh, I'm 31, husband and father. I am semi-retired and a stay-at-home dad. I am fascinated by learning, development, & how people grow and change.
 
@@ -32,9 +31,9 @@ Gut: I'm Vansh. I'm bursting with excitement & fear. I'm ready to take a big ris
 
 **11/26:** what would be a vulnerable truth to say to myself? I don't WANT to be grounded/chill, I WANT to feel my intense emotions, my passion, all of it
 
-**11/27:** new AoA post-course integration experiment – what would be a vulnerable truth to share with others in your life? Ask yourself what would change in your life if everyone knew that truth. What comes to mind is telling loved ones about my low-level depression/mild suicidal thoughts in college. What would change is that they might see me as much more emotional than I present as? Not sure. Felt a lot of anger this morning, triggered by a particular story, so went out to the car & released it for a few minutes. Felt good. Notably I kinda forgot the initial triggering story as I was releasing the anger, which was a little surprising. Then I sensed there was more to feel & put on a song that I find very intense to listen to, and cried a bit. An emotional morning. Oddly the rest of the day I felt a little emotionally overwhelmed / tired. This whole thing takes a lot of energy out of me.
+**11/27:** what would be a vulnerable truth to share with others in your life? Ask yourself what would change in your life if everyone knew that truth. What comes to mind is telling loved ones about my low-level depression/mild suicidal thoughts in college. What would change is that they might see me as much more emotional than I present as? Not sure. Felt a lot of anger this morning, triggered by a particular story, so went out to the car & released it for a few minutes. Felt good. Notably I kinda forgot the initial triggering story as I was releasing the anger, which was a little surprising. Then I sensed there was more to feel & put on a song that I find very intense to listen to, and cried a bit. An emotional morning. Oddly the rest of the day I felt a little emotionally overwhelmed / tired. This whole thing takes a lot of energy out of me.
 
-**12/4:** what would be a vulnerable truth to share with others in your life? Ask yourself what would change in your life if everyone knew that truth. A few things came to mind today:
+**12/4:** what would be a vulnerable truth to share with others in your life? Ask yourself what would change in your life if everyone knew that truth. A few things came to mind:
 - I have no clue what I am doing, career or life wise
 - I am a little afraid of our money situation longer-term
 - My lack of long-term projects/FOCUS makes me feel inadequate

@@ -11,11 +11,7 @@ This is very much **in progress** :)
 
 # Approach
 
-[[2025 Annual Review|Last year's annual review]] used a template from Jonny Miller. It was a lot of fun to do. This year, I don't want to use a template and want to mostly see what emerges. I did have ChatGPT suggest a few templates based on my interests & people I respect, so I could look through them to pull ideas:
-- [Henrik Karlsson](https://www.henrikkarlsson.xyz/p/2024) – a summary of what he wrote in the year, surfacing questions he naturally keeps asking in different ways while following his curiosity
-- [Paul Millerd](https://pmillerd.com/2024annualreview/) – returning to open questions from the previous year, things to celebrate, changes in understanding, questions for the next year
-- [Steve Schalfman](https://docs.google.com/document/d/1ssa1cbCETAc54qGSIOhCUOiAemBiJvLFxjJJ3ebiBh8/edit?tab=t.0#heading=h.ew16a92kja2k) – a structured thorough template with some evocative prompts
-
+[[2025 Annual Review|Last year's annual review]] used a template from Jonny Miller. It was a lot of fun to do. This year, I plan to do a mix of going through [Steve Schalfman's template](https://www.steveschlafman.com/annual-reflection) & writing my own narrative like [Paul Millerd's reflections](https://pmillerd.com/2024annualreview/).
 
 # Scratch space
 
@@ -26,7 +22,16 @@ Some thoughts that keep coming up as I think about next year:
 - I can sense that I am on the edge of breaking something open emotionally in myself, thanks to my recent experiences with & since [[The AoA Connection Course]]. It's pretty scary...
 	- There is also a choice to spend ~4k or not on either the AoA Great Decisions course or 1:1 coaching coming up very soon. I am feeling quite hesitant due to money fears to do either... even though I know I can afford a one-time spend like this AND it is probably the most direct path to living the life I want.
 
-The thing I am most proud of this year is making [[Partition Summer]] and giving it to Pappi for his 85th birthday
+The thing I am most proud of this year is making [[Partition Summer]] and giving it to Pappi for his 85th birthday.
+
+Questions to think about:
+- What deserves celebration?
+- What happened to the questions I carried into this year?
+- What did living through this year actually teach me?
+- Which questions became clearer, and which stopped mattering?
+- What changed in my understanding of work, relationships, or myself?
+- What questions do I want to carry into next year?
+
 
 ## 12/15 thoughts
 
@@ -49,7 +54,7 @@ What bubbles to the top after going through my detailed notes below?
 - Creating [[Partition Summer]], the chats w Pathless ppl that followed from that
 - SF road trip
 - Project mentorship
-- Kathy pregnancy, solo parenting weekend
+- Kathy pregnancy, solo parenting weekendd
 - Doing IRL consistently + doing nightly Rami voice recaps w Kathy
 - Irene/Ashwin/Aziz book clubs
 - [[Media fast 2027]] => writing more, reading less, no social media

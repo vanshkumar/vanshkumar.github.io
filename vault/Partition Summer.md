@@ -4,7 +4,7 @@ slug: partition-summer
 title: Partition Summer
 description: a comic memoir of the 1947 Partition of India, as seen through my grandfather’s childhood memories
 date: 2026-06-03T12:00:00-04:00
-lastmod: 2026-07-03
+lastmod: 2026-12-16
 comic:
   assetDir: partition-summer
   pageCount: 35

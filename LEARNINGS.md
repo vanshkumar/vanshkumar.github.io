@@ -2,6 +2,11 @@
 
 ## What Has Worked
 
+**[2026-12-16] — Article images and narrow screens**
+- Observation: The Montessori note and Day 18 log built successfully with 22 unresolved Obsidian images. The wiki plugin emitted `img.wikilink-missing` with bare filenames. At 320px, seven more articles overflowed than at 390px, including a Shelf caption and list text without links.
+- Action: Restore matching originals under `vault/assets/` and check both unresolved embeds and the files referenced by built `/assets/` images. Test prose at 320px as well as 390px and keep long-token wrapping on the article body so it reaches captions and nested lists.
+- Confidence: high
+
 **[2026-12-16] — First visit to a section link**
 - Observation: On a cold visit to Apartment planning's `#180-window-place`, smooth scrolling stopped about 1,800px early as the floor plans loaded. Reserving image dimensions alone still left the heading 164px from the top after the fonts loaded. Letting the browser position the fragment without animation placed it at 39px.
 - Action: On direct section links, leave initial positioning to the browser until `pageshow`, then restore the site's scroll preference. Test with delayed images and fonts and normal motion as well as a warm reload.

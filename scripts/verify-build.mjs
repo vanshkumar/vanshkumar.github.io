@@ -307,6 +307,13 @@ assert.equal(
 builtHtmlFiles
   .forEach((file) => {
     const html = fs.readFileSync(file, 'utf8');
+    for (const [tag, src] of html.matchAll(/<img\b[^>]*?\ssrc="([^"]*)"[^>]*>/g)) {
+      assert.doesNotMatch(tag, /\sclass="[^"]*\bwikilink-missing\b/, `${file}: unresolved image embed: ${src}`);
+      if (!src.startsWith('/assets/')) continue;
+      const asset = decodeURIComponent(src.split(/[?#]/)[0].replaceAll('&amp;', '&'));
+      const image = fs.statSync(path.join(dist, asset), { throwIfNoEntry: false });
+      assert.ok(image?.isFile(), `${file}: missing image: ${asset}`);
+    }
     if (file !== fileForRoute('/')) {
       assert.equal(subscriptionEmbeds(html).length, 0, `${file}: subscription signup belongs on the homepage only`);
     }

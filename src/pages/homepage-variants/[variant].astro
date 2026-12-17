@@ -241,6 +241,16 @@ const recent = [
       .garden-footer { display: flex; justify-content: space-between; margin-top: 72px; padding-top: 18px; border-top: 1px solid #d8dace; color: #7e867c; font-size: .68rem; }
       .garden-footer a { color: #596656; }
 
+      @media (max-width: 920px) {
+        .ledger-row { grid-template-columns: 78px 1fr; gap: 14px; }
+        .ledger-date { display: none; }
+        .postcard-shell { display: block; }
+        .postcard-left { min-height: 480px; padding: 30px 25px; border-right: 0; border-bottom: 1px solid rgba(36,29,25,.3); }
+        .postcard-left h1 { font-size: min(5.4rem, 22vw); }
+        .postcard-right { padding: 45px 25px 60px; }
+        .postcard-intro { margin-bottom: 48px; font-size: 1.25rem; }
+      }
+
       @media (max-width: 780px) {
         .plainspoken { font-size: 17px; }
         .plain-page { padding-top: 30px; }
@@ -256,13 +266,6 @@ const recent = [
         .ledger-grid { grid-template-columns: 1fr; gap: 48px; padding-top: 50px; }
         .ledger-intro { position: static; }
         .ledger-intro h1 { font-size: 3.25rem; }
-        .ledger-row { grid-template-columns: 78px 1fr; gap: 14px; }
-        .ledger-date { display: none; }
-        .postcard-shell { display: block; }
-        .postcard-left { min-height: 480px; padding: 30px 25px; border-right: 0; border-bottom: 1px solid rgba(36,29,25,.3); }
-        .postcard-left h1 { font-size: 5.4rem; }
-        .postcard-right { padding: 45px 25px 60px; }
-        .postcard-intro { margin-bottom: 48px; font-size: 1.25rem; }
         .quiet-header { margin-bottom: 68px; }
         .quiet-nav a:nth-child(2) { display: none; }
         .quiet-intro { margin-bottom: 68px; font-size: 2.15rem; }

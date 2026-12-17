@@ -8,6 +8,8 @@ const { copy } = Astro.props;
 <div id="section-link-status" role="status" data-copy={copy.copyLabel} data-copied={copy.copied} data-fallback={copy.fallback}></div>
 
 <script>
+  import { addArticleContents } from '../lib/article-contents';
+
   const status = document.querySelector<HTMLElement>('#section-link-status')!;
   let dismiss: number;
   function announce(message: string) {
@@ -15,6 +17,10 @@ const { copy } = Astro.props;
     window.clearTimeout(dismiss);
     dismiss = window.setTimeout(() => { status.textContent = ''; }, 3000);
   }
+
+  // Read the section titles before appending the copy-link controls.
+  const prose = document.querySelector<HTMLElement>('.prose[data-contents-label]');
+  if (prose) addArticleContents(prose);
 
   for (const heading of document.querySelectorAll('.prose :is(h2, h3, h4, h5, h6)[id]')) {
     if (!heading.id || heading.closest('[data-footnotes]')) continue;

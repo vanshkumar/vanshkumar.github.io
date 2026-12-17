@@ -31,6 +31,7 @@ site:
     downloadLabel: Download
   content:
     backlinksTitle: Backlinks
+    contentsLabel: Contents
     lastUpdatedTemplate: Last updated {date}
     replyEmail: vanshkumar95@gmail.com
     replyLabel: "Reply by email:"

@@ -2,6 +2,16 @@
 
 ## What Has Worked
 
+**[2026-12-16] — Reviewing the outline across window sizes**
+- Observation: At 1920×1440, the final two links in The Structure of Scientific Revolutions land at the same scroll position. Shrinking the 2025 Annual Review from 1280×900 to 1280×420 also hid its highlighted link without changing the current section.
+- Action: At the page bottom, check the visible fragment target on hash changes. Recheck the active link's position inside the outline after a resize even when the section stays the same. Test both routes when changing the outline.
+- Confidence: high
+
+**[2026-12-16] — Article contents in the left margin**
+- Observation: The 2025 Annual Review has 16 H2/H3 sections outside its folded template. Highlighting at 20% of the viewport skipped ahead on seven jumps. The in-app browser landed 1.04px below the sticky top on Apartment planning's Window Place link. A 16px allowance matched all 129 links in Chrome.
+- Action: Collect direct H2 and H3 children of `.prose` before SectionLinks appends its copy controls. Keep the scroll margin aligned with the sticky top, allow for fractional offsets and check adjacent headings in the review. Use Apartment planning to check both margins together.
+- Confidence: high
+
 **[2026-12-16] — Aliveline equations inside lists**
 - Observation: The Day 23 predictor appeared as raw TeX between square brackets. Four-space-indented `$$` fences kept the display equation inside step 2. After formatting both logs, Day 21 and Day 23 retained their heading and list structure and all links.
 - Action: In numbered project log steps, indent both fences and the equation to match the step’s continuation text. Use inline `$$…$$` around the symbols in the surrounding prose.

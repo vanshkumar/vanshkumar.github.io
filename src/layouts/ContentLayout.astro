@@ -53,7 +53,7 @@ const { replyEmail, replyLabel } = siteCopy.content;
       {description ? <p class="lede">{description}</p> : null}
       {meta ? <p class="meta">{meta}</p> : null}
     </header>
-    <div class:list={['prose', proseClass]}>
+    <div class:list={['prose', proseClass]} data-contents-label={kind && siteCopy.content.contentsLabel}>
       <slot />
     </div>
     {showReply ? (

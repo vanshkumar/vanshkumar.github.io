@@ -4,6 +4,14 @@ export function addArticleContents(prose: HTMLElement) {
     .filter((heading) => heading.id && heading.textContent?.trim());
   if (headings.length < 3) return;
 
+  // Native fragment navigation tracks images and fonts as they load. A smooth
+  // scroll instead stops at the heading's position before the layout settled.
+  if (location.hash && document.readyState !== 'complete') {
+    const root = document.documentElement;
+    root.style.scrollBehavior = 'auto';
+    window.addEventListener('pageshow', () => root.style.removeProperty('scroll-behavior'), { once: true });
+  }
+
   const nav = document.createElement('nav');
   nav.className = 'article-contents';
   nav.setAttribute('aria-label', prose.dataset.contentsLabel!);

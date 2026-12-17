@@ -2,6 +2,11 @@
 
 ## What Has Worked
 
+**[2026-12-16] — First visit to a section link**
+- Observation: On a cold visit to Apartment planning's `#180-window-place`, smooth scrolling stopped about 1,800px early as the floor plans loaded. Reserving image dimensions alone still left the heading 164px from the top after the fonts loaded. Letting the browser position the fragment without animation placed it at 39px.
+- Action: On direct section links, leave initial positioning to the browser until `pageshow`, then restore the site's scroll preference. Test with delayed images and fonts and normal motion as well as a warm reload.
+- Confidence: high
+
 **[2026-12-16] — Reviewing the outline across window sizes**
 - Observation: At 1920×1440, the final two links in The Structure of Scientific Revolutions land at the same scroll position. Shrinking the 2025 Annual Review from 1280×900 to 1280×420 also hid its highlighted link without changing the current section.
 - Action: At the page bottom, check the visible fragment target on hash changes. Recheck the active link's position inside the outline after a resize even when the section stays the same. Test both routes when changing the outline.

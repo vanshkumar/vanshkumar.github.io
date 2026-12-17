@@ -59,7 +59,9 @@ content first. Edit markdown in `vault/`, not `src/content/`.
 - GitHub Actions builds the Astro site, then builds `terminal-desires-ranker/`,
   `coffee-rush/`, and `montessori-books/`, then assembles the final Pages artifact.
 
-Math uses `$...$` inline and `$$...$$` on separate lines for display equations, rendered at build time with KaTeX. Escape literal currency signs as `\$` so prices remain prose.
+Write prices like `$2000` directly. Single dollar signs are literal on the site.
+Use `$$f = ma$$` for inline math. For a display equation, put the opening and
+closing `$$` on their own lines. KaTeX renders both forms at build time.
 
 ## Reading Log
 

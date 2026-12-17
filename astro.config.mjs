@@ -147,7 +147,7 @@ export default defineConfig({
   markdown: {
     remarkPlugins: [
       [remarkArticleHeadings, { contentRoot: CONTENT_ROOT }],
-      remarkMath,
+      [remarkMath, { singleDollarTextMath: false }],
       [
         wikiLinkPlugin,
         {

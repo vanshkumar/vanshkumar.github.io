@@ -91,8 +91,8 @@ Below are experiments grouped by claim, with **what to compute** and **what woul
 This is the _core_ “degeneracy” test.
 
 **Method**
-1. For each worm, compute ADM latent coordinates (z(t)) (2D or 3D).
-2. Fit a decoder from (z(t)\rightarrow x_i(t)) for each neuron (i) (simple ridge regression, or a small MLP).
+1. For each worm, compute ADM latent coordinates $$z(t)$$ (2D or 3D).
+2. Fit a decoder from $$z(t)\rightarrow x_i(t)$$ for each neuron $$i$$ (simple ridge regression, or a small MLP).
 3. Compare:
     - manifold topology similarity across worms (e.g., Betti-1, loop length, phase velocity profile)
     - **decoder variability** across worms for the same neuron identity.
@@ -121,17 +121,17 @@ qSimeon provides a neuron mask per worm and standardized traces, so this is easy
 
 **Method**
 - For each worm, repeatedly subsample neurons:
-    - random subsets of size k (k = 5,10,15,30,50…)
+    - random subsets of size $$k$$ ($$k = 5,10,15,30,50\ldots$$)
     - structured subsets (top variance neurons, random-but-excluding command neurons if identities exist, etc.)
 - Run ADM on each subset.
 - Score whether you recover the same loop topology + a consistent phase progression (e.g., phase monotonicity, loop closure, similarity to full-set embedding).
 
 **Prediction**
-- Above some k*, recovery probability becomes high and not restricted to a tiny privileged set.
+- Above some $$k^*$$, recovery probability becomes high and not restricted to a tiny privileged set.
 - There _will_ be “bad” neurons/subsets, but loop recovery should be broadly achievable.
 
 **Falsifiers**
-- Only a very specific neuron set recovers the loop; random subsets fail even at moderate k.
+- Only a very specific neuron set recovers the loop; random subsets fail even at moderate $$k$$.
 
 (You can also replicate Brennan/Proekt’s “single neuron sometimes suffices” idea across many datasets as a special case.)
 
@@ -143,8 +143,8 @@ A clean way to separate “macro constraint” from “micro freedom” is: topo
 
 **Method**  
 For each worm/dataset:
-- Extract phase (\theta(t)) along the loop.
-- Compute phase velocity (d\theta/dt), dwell-time distributions near “decision regions,” loop switching probabilities if you recover two loops.
+- Extract phase $$\theta(t)$$ along the loop.
+- Compute phase velocity $$d\theta/dt$$, dwell-time distributions near “decision regions,” loop switching probabilities if you recover two loops.
 
 Compare across conditions (fed vs starved, different genotypes, immobilized vs free).
 

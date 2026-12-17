@@ -62,26 +62,28 @@ That’s the tightest bridge:
         - a **main loop phase** (e.g., angle in the first 2 diffusion components), and
         - a **discrete “regime” label** (e.g., clusters / branches via transition matrix structure).
 2. **Fit a simple local linear predictor of population dynamics**  
-    For each regime (and optionally phase-bin within regime), fit:  
-    [  
-    x_{t+1} \approx A_{r} x_t + b_r  
-    ]  
-    where (x_t) is the full neural population vector at time (t), and (r) is the regime/strand (optionally phase-bin).
+    For each regime (and optionally phase-bin within regime), fit:
+
+    $$
+    x_{t+1} \approx A_{r} x_t + b_r
+    $$
+
+    where $$x_t$$ is the full neural population vector at time $$t$$, and $$r$$ is the regime/strand (optionally phase-bin).
     
-    Use ridge regression (you’ll need it because (n) can be large vs samples per bin).
+    Use ridge regression (you’ll need it because $$n$$ can be large vs samples per bin).
     
 3. **Cross-validated test: piecewise vs global**  
     Compare prediction error of:
-    - a single global (A)
-    - your piecewise (A_r) (and/or (A_{r,\phi}))
+    - a single global $$A$$
+    - your piecewise $$A_r$$ (and/or $$A_{r,\phi}$$)
     
     If LOOPER’s scaffold is “real computational structure,” the piecewise model should beat global **especially near branch/merge regions**.
     
 4. **Extract “control leverage” of each neuron**  
-    For each regime/bin, quantify neuron (i)’s leverage as something like:
-    - **state influence:** ( |A_r[:, i]| ) (how much neuron (i) predicts changes in everyone else next step)
-    - **phase influence:** regress **phase velocity** (\Delta \theta_t) on (x_t), and look at coefficients per neuron
-    - **switching influence:** logistic regression predicting branch choice (r_{t+1}) from (x_t); coefficients give “who drives switches”
+    For each regime/bin, quantify neuron $$i$$’s leverage as something like:
+    - **state influence:** $$\lvert A_r[{:}, i]\rvert$$ (how much neuron $$i$$ predicts changes in everyone else next step)
+    - **phase influence:** regress **phase velocity** $$\Delta \theta_t$$ on $$x_t$$, and look at coefficients per neuron
+    - **switching influence:** logistic regression predicting branch choice $$r_{t+1}$$ from $$x_t$$; coefficients give “who drives switches”
         
 5. **Do the key comparison across worms**  
     This is where it becomes a real test of “degeneracy vs constraint”:
@@ -113,13 +115,13 @@ With calcium imaging you don’t have true causal interventions, so “control l
 If you want something that **really looks like DD-DC → LOOPER** end-to-end:
 
 #### Minimal simulation recipe
-- Latent motor phase (\theta_t) on a ring (oscillator).
-- High-dimensional neural state (x_t) that is a nonlinear embedding of (\theta_t) plus noise.
+- Latent motor phase $$\theta_t$$ on a ring (oscillator).
+- High-dimensional neural state $$x_t$$ that is a nonlinear embedding of $$\theta_t$$ plus noise.
 - Add a **switching mechanism** (e.g., two gaits / turn vs forward) that changes the local linearization.
 - Implement neurons as **adaptive AR/ARX filters** (DD-DC-flavored) that stabilize the oscillator and enact switching when certain sensory inputs occur.
     
 
-Then run LOOPER (or LOOPER-like extraction) on the simulated (x_t) and show it recovers:
+Then run LOOPER (or LOOPER-like extraction) on the simulated $$x_t$$ and show it recovers:
 - 1-D strands (the phase trajectory),
 - plus branches/merges (switching),
 - and your piecewise linear fits recover the ground-truth regime switches.

@@ -2,6 +2,16 @@
 
 ## What Has Worked
 
+**[2026-12-16] — Aliveline equations inside lists**
+- Observation: The Day 23 predictor appeared as raw TeX between square brackets. Four-space-indented `$$` fences kept the display equation inside step 2. After formatting both logs, Day 21 and Day 23 retained their heading and list structure and all links.
+- Action: In numbered project log steps, indent both fences and the equation to match the step’s continuation text. Use inline `$$…$$` around the symbols in the surrounding prose.
+- Confidence: high
+
+**[2026-12-16] — Literal dollar signs in site Markdown**
+- Observation: The live 2026 Annual Review paired two `$2000` prices as one KaTeX expression. With `singleDollarTextMath: false` and double delimiters on the five Kuhn equations, only the Annual Review's rendered body changed. All 30 dollar signs in Arabian Nights stayed literal, including the two in its footnotes.
+- Action: This supersedes the September 20 advice to escape currency. Write prices directly, use `$$f = ma$$` inline, and put each `$$` on its own line for display math. Existing `\$` escapes still work.
+- Confidence: high
+
 **[2026-12-16] — Rereads in the public reading log**
 - Observation: Adding the December 16 reread of The Pathless Path kept its July 15, 2024 row and added 220 estimated pages to 2026. The log, Stats and Wrapped use completion IDs, while Shelf notes and annual awards belong to the book.
 - Action: For an explicit reread, use the capture helper's top-level `reread: true`. Keep `finished` and append to `rereads` in storage order so earlier IDs stay stable. Use `replaceFinished` only for a confirmed correction. Leave previously removed StoryGraph repeats out of the log.

@@ -2,6 +2,11 @@
 
 ## What Has Worked
 
+**[2026-12-16] — Ranker mobile layout**
+- Observation: The ranker's form, comparison cards and result actions each caused horizontal scrolling independently at 320px. Applying `overflow-wrap: anywhere` at the app root also split the fixed-width Restart label across two lines.
+- Action: Wrap long entries on `.card` and the result `.content` only. Check all three screens with a 50-character name and an unbroken description, including the action buttons below the results.
+- Confidence: high
+
 **[2026-12-16] — Article images and narrow screens**
 - Observation: The Montessori note and Day 18 log built successfully with 22 unresolved Obsidian images. The wiki plugin emitted `img.wikilink-missing` with bare filenames. At 320px, seven more articles overflowed than at 390px, including a Shelf caption and list text without links.
 - Action: Restore matching originals under `vault/assets/` and check both unresolved embeds and the files referenced by built `/assets/` images. Test prose at 320px as well as 390px and keep long-token wrapping on the article body so it reaches captions and nested lists.

@@ -35,6 +35,7 @@
 
 .content {
   flex: 1;
+  overflow-wrap: anywhere;
   letter-spacing: 0.01px;
 }
 
@@ -99,6 +100,13 @@
 
 .button-container {
   display: flex; /* Use flexbox to arrange buttons horizontally */
+  flex-wrap: wrap;
   gap: 0.05rem; /* Further decrease the space between buttons */
   justify-content: center; /* Center the buttons */
-} 
+}
+
+@media (max-width: 40rem) {
+  .results-page {
+    padding: 0;
+  }
+}

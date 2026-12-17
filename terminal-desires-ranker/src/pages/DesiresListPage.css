@@ -17,6 +17,12 @@
   margin: 2rem 0;
 }
 
+@media (max-width: 34rem) {
+  .add-desire-form {
+    flex-direction: column;
+  }
+}
+
 .add-desire-form input {
   padding: 0.5rem;
   border-radius: 4px;
@@ -60,4 +66,4 @@
 .warning {
   color: #ef4444;
   text-align: center;
-} 
+}

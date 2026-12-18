@@ -2,6 +2,11 @@
 
 ## What Has Worked
 
+**[2026-12-17] — Uncertain authorship in the neuro inbox**
+- Observation: The original mathematical-language note in `97c80c4` has the vault’s only three full-path links into the neuro inbox. Those links shortened in `ae626d0` when the memo script switched to short links for existing notes. Two passages in the hypothesis-tree note resemble the saved Claude draft without matching it exactly.
+- Action: Search for `unconfirmed` to find all six tentative attributions. The four March 9 notes on dendritic computation, brain theory components, natural selection and simulation use `Possibly LLM-generated` for the weaker evidence. Keep them separate from the likely cases and confirmed passages.
+- Confidence: high
+
 **[2026-12-17] — Marking model wording in neuro notes**
 - Observation: The neuron architecture note links Claude, but both prose paragraphs match a March 12 ChatGPT rewrite. The DNA example adapts one sentence and copies the next from Claude’s Neuronal Dynamics chapter 2 transcript. The ion-channel solution matches ChatGPT’s LaTeX.
 - Action: Search for `LLM-generated` in the neuro inbox to find verified passages. Keep the architecture source link outside the callout and the equation attribution outside the math delimiters. The DNA highlight covers only the copied sentence.

@@ -50,7 +50,7 @@ Ahead of doing this, I did a re-read along with Kathy of The Pathless Path. Some
 	- Happiness: “What if I am not happy?”
 4. Fill in my own verbs in the second sentence below
 	- "The work I get paid for may shift over time, and it may or may not involve the things that I want to keep doing. But what I want to keep doing, such as mentoring young people, writing, teaching, sharing ideas, connecting people, and having meaningful conversations, is worth fighting for."
-5. Who do I want to serve? Who can I help?
+5. Who do I want to serve? Describe them in detail
 
 Other quotes I like:
 

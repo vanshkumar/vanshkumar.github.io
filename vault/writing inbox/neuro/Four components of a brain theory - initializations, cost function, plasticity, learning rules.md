@@ -4,6 +4,8 @@ tags:
   - neuroscience
   - how-do-we-learn
 ---
+> [!question] Possibly LLM-generated wording (unconfirmed)
+
 Any complete theory of how the brain works needs to specify four things:
 
 1. **Initializations** — what does genetics give you at birth? (connectome, ion channels, receptor distributions) → [[How does DNA bridge the micro (local neuronal rules) to the macro (evolutionarily relevant behavior)?]]

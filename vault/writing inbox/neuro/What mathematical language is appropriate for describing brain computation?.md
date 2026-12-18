@@ -4,6 +4,9 @@ tags:
   - neuroscience
   - how-do-we-learn
 ---
+> [!question] Likely LLM-generated wording (unconfirmed)
+> The three original links in the list below match the format requested by the March 9 Claude script. No matching draft was found.
+
 Standard tools (linear algebra, dynamical systems, information theory, statistics) dominate computational neuroscience. But is the right mathematical language for the brain something we haven't tried yet?
 
 Some candidate "weird" frameworks already being explored:

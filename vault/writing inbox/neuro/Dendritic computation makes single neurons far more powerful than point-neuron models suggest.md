@@ -4,6 +4,8 @@ tags:
   - neuroscience
   - how-do-we-learn
 ---
+> [!question] Possibly LLM-generated wording (unconfirmed)
+
 A single neuron with a dendritic tree can reportedly solve MNIST. This is surprising if you hold the standard point-neuron model where a neuron is just a weighted sum + nonlinearity.
 
 If dendritic trees enable individual neurons to perform complex nonlinear computations, this has implications for:

@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
 import { classifyWritingType, isDraftPost } from '../src/lib/writing.mjs';
 import { serializeReadingRecord } from '../src/lib/reading-record.mjs';
+import { buildWikiIndex, wikiDependencyDigest } from '../src/lib/wiki-index.mjs';
 
 const root = path.dirname(fileURLToPath(new URL(import.meta.url)));
 const repoRoot = path.resolve(root, '..');
@@ -56,6 +57,7 @@ export const syncContent = (sourceRoot = repoRoot) => {
   const vaultRoot = path.join(sourceRoot, 'vault');
   const contentRoot = path.join(sourceRoot, 'src', 'content');
   const draftSlugs = new Set();
+  const linkedFiles = new Map();
 
   const syncCollection = (collection) => {
     const sourceDir = collection === 'terrain' ? vaultRoot : path.join(vaultRoot, collection);
@@ -146,6 +148,9 @@ export const syncContent = (sourceRoot = repoRoot) => {
       const targetPath = path.join(targetDir, `${cleanRel}.md`);
       ensureDir(path.dirname(targetPath));
       fs.writeFileSync(targetPath, output);
+      if (parsed.content.includes('[[')) {
+        linkedFiles.set(targetPath, { body: parsed.content, output });
+      }
     });
   };
 
@@ -175,6 +180,17 @@ export const syncContent = (sourceRoot = repoRoot) => {
   collections.forEach(syncCollection);
   validateLogParents();
   retiredCollections.forEach((collection) => clearDir(path.join(contentRoot, collection)));
+
+  // Resolve against the complete published collection, including later files.
+  // Astro hashes the generated source. A YAML comment changes its cache key
+  // without changing the parsed frontmatter, Markdown body or vault.
+  if (linkedFiles.size) {
+    const index = buildWikiIndex(sourceRoot);
+    for (const [file, { body, output }] of linkedFiles) {
+      const digest = wikiDependencyDigest(body, index);
+      if (digest) fs.writeFileSync(file, output.replace(/^---\n/, `---\n# wiki-links ${digest}\n`));
+    }
+  }
 };
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

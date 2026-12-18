@@ -3,13 +3,20 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { createMarkdownProcessor } from '@astrojs/markdown-remark';
+import wikiLinkPlugin from '@flowershow/remark-wiki-link';
 import matter from 'gray-matter';
 import { syncContent } from '../../scripts/sync-content.mjs';
+import { buildWikiIndex } from './wiki-index.mjs';
 
 const fixture = (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'draft-content-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const raw = (name, generated = true) => fs.readFileSync(
+    path.join(root, generated ? 'src/content' : 'vault', name), 'utf8'
+  );
   return {
+    root, raw,
     sync: () => syncContent(root),
     write: (name, data, body = '') => {
       const file = path.join(root, 'vault', name);
@@ -17,11 +24,81 @@ const fixture = (t) => {
       fs.writeFileSync(file, matter.stringify(body, data));
     },
     exists: (name) => fs.existsSync(path.join(root, 'src/content', name)),
-    read: (name, generated = true) => matter(fs.readFileSync(
-      path.join(root, generated ? 'src/content' : 'vault', name), 'utf8'
-    ))
+    read: (name, generated) => matter(raw(name, generated))
   };
 };
+
+test('publishing a target invalidates only Markdown that depends on its wiki links', async (t) => {
+  const vault = fixture(t);
+  const source = { type: 'note', title: 'Source' };
+  const body = 'See [[Future name#First part|the article]].\n';
+  vault.write('Source.md', source, body);
+  vault.write('Other.md', { type: 'note' }, '[[Source]]');
+  const target = { type: 'post', aliases: ['Future name'] };
+  const render = async () => {
+    vault.sync();
+    const { permalinks, urlResolver } = buildWikiIndex(vault.root);
+    const processor = await createMarkdownProcessor({
+      remarkPlugins: [[wikiLinkPlugin, { permalinks, urlResolver }]]
+    });
+    const key = vault.raw('terrain/source.md');
+    const file = matter(key);
+    assert.deepEqual(file.data, source);
+    assert.equal(file.content, body);
+    return { key, html: (await processor.render(file.content)).code };
+  };
+
+  const missing = await render();
+  assert.match(missing.html, /class="internal new"/);
+  const other = vault.raw('terrain/other.md');
+  vault.write('Article.md', target);
+  const published = await render();
+  assert.match(published.html, /href="\/posts\/article#first-part"/);
+  assert.notEqual(published.key, missing.key);
+  assert.equal(vault.raw('terrain/other.md'), other);
+  assert.doesNotMatch(vault.raw('Source.md', false), /wiki-links/);
+
+  vault.write('Article.md', target, 'Updated prose');
+  assert.deepEqual(await render(), published);
+  vault.write('Article.md', { ...target, type: 'note' });
+  const note = await render();
+  assert.match(note.html, /href="\/notes\/article#first-part"/);
+  assert.notEqual(note.key, published.key);
+  vault.write('Article.md', { type: 'post' });
+  assert.deepEqual(await render(), missing, 'alias removed with the same slug');
+  vault.write('Article.md', { ...target, draft: true });
+  assert.deepEqual(await render(), missing);
+});
+
+test('wiki cache follows the first suffix match and literal asset embeds', (t) => {
+  const vault = fixture(t);
+  vault.write('Source.md', { type: 'note' }, '[[finish]]');
+  vault.write('Picture.md', { type: 'note' }, '![[Image Here.png|320]]');
+  const current = () => {
+    vault.sync();
+    return {
+      link: vault.raw('terrain/source.md'),
+      embed: vault.raw('terrain/picture.md')
+    };
+  };
+  const missing = current();
+  vault.write('New Finish.md', { type: 'post' });
+  const linked = current();
+  assert.notEqual(linked.link, missing.link);
+  assert.equal(linked.embed, missing.embed);
+
+  const addImage = (folder) => {
+    const dir = path.join(vault.root, 'public/assets', folder);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'Image Here.png'), '');
+    return current();
+  };
+  const first = addImage('b');
+  assert.notEqual(first.embed, linked.embed);
+  assert.equal(first.link, linked.link);
+  assert.deepEqual(addImage('c'), first);
+  assert.notEqual(addImage('a').embed, first.embed);
+});
 
 test('drafts omit Posts and logs, retain local source, and return when published', (t) => {
   const vault = fixture(t);

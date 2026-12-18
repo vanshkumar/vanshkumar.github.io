@@ -2,6 +2,11 @@
 
 ## What Has Worked
 
+**[2026-12-17] — Pages upload and test CPU**
+- Observation: Pages accepted the 71.9 MB uncompressed ZIP in run 50237803706. The upload took 3.18 seconds versus 3.37 seconds for the prior 63.8 MB ZIP. Running the 84 tests in one Node process took 1.70 seconds on the new runner and reduced CPU use alongside Astro locally.
+- Action: Keep a single `artifact.tar` in the ZIP, including `.nojekyll`, and pass the archive name through to Chrome. Scope shared test execution to the Pages build. A workflow edit invalidates the app cache, so time a subsequent push separately.
+- Confidence: high
+
 **[2026-12-17] — Caching Pages builds across writing edits**
 - Observation: A filtered checkout retained the full Word Garden history in 15.45 MiB of Git objects. Fresh checkouts with either, both or neither of the app and public caches produced the same 1,393 files. Changing a wiki alias alone leaves the permalink list unchanged.
 - Action: Use Git tree IDs for sources outside the sparse checkout and include the Coffee Rush relay setting in the app key. Keep Astro's store separate and hash the wiki lookup in the Markdown options so unchanged articles pick up new targets. Measure publication through Pages reporting success on the build runner. Chrome checks the uploaded artifact afterward, superseding the separate deploy job.

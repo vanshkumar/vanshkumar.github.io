@@ -2,6 +2,11 @@
 
 ## What Has Worked
 
+**[2026-12-17] — Caching Pages builds across writing edits**
+- Observation: A filtered checkout retained the full Word Garden history in 15.45 MiB of Git objects. Fresh checkouts with either, both or neither of the app and public caches produced the same 1,393 files. Changing a wiki alias alone leaves the permalink list unchanged.
+- Action: Use Git tree IDs for sources outside the sparse checkout and include the Coffee Rush relay setting in the app key. Keep Astro's store separate and hash the wiki lookup in the Markdown options so unchanged articles pick up new targets. Measure publication through Pages reporting success on the build runner. Chrome checks the uploaded artifact afterward, superseding the separate deploy job.
+- Confidence: high
+
 **[2026-12-17] — Pages checks on a hosted runner**
 - Observation: The same six Chrome tests took 5.2 and 19.4 seconds on two hosted runners. Rerunning the build in run 50232822157 left two artifacts named `github-pages` and both deploy attempts rejected the ambiguous name.
 - Action: Install Playwright from the separate `e2e/` lockfile in a job alongside deployment. Use the build attempt's artifact name for upload, browser download and both deploy steps so a deploy-only retry still uses the successful build.

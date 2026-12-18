@@ -16,10 +16,16 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04-arm
     # A rerun can leave earlier artifacts in the same workflow run.
     env:
       PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
+      STATIC_PATHS: |
+        node_modules
+        terminal-desires-ranker/dist
+        coffee-rush/dist
+        montessori-books/dist
+        public
     outputs:
       artifact_name: ${{ steps.artifact.outputs.name }}
     steps:
@@ -39,8 +45,12 @@ jobs:
             !/coffee-rush/
             !/montessori-books/
 
-      - name: Setup Node
-        id: node
+      - name: Check preinstalled Node
+        id: runtime
+        run: echo "version=$(node --version)" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Node 24 if the runner default changes
+        if: ${{ !startsWith(steps.runtime.outputs.version, 'v24.') }}
         uses: actions/setup-node@v6
         with:
           node-version: 24
@@ -57,27 +67,20 @@ jobs:
             HEAD:.github/workflows/deploy.yml)
           assets=$(git rev-parse HEAD:public HEAD:vault/assets HEAD:scripts/sync-assets.mjs HEAD:package-lock.json)
           renderer=$(git rev-parse HEAD:astro.config.mjs HEAD:src/content.config.ts HEAD:src/lib HEAD:package-lock.json)
-          echo "apps=$(printf '%s\n' "$apps" "$RELAY_URL" | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          runtime="$RUNNER_OS-$RUNNER_ARCH-$(node --version)"
+          echo "apps=$runtime-$(printf '%s\n' "$apps" "$RELAY_URL" | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           echo "assets=$(printf '%s\n' "$assets" | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           echo "renderer=$(printf '%s\n' "$renderer" | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 
-      - name: Restore dependencies and built apps
-        id: apps
-        uses: actions/cache@v5
+      # A writing edit needs just one download for all static files. If only
+      # assets changed, the prefix still matches the exact apps and runtime.
+      - name: Restore dependencies, built apps and public files
+        id: static
+        uses: actions/cache/restore@v5
         with:
-          path: |
-            node_modules
-            terminal-desires-ranker/dist
-            coffee-rush/dist
-            montessori-books/dist
-          key: apps-${{ runner.os }}-${{ runner.arch }}-${{ steps.node.outputs.node-version }}-${{ steps.inputs.outputs.apps }}
-
-      - name: Restore public files and optimized assets
-        id: assets
-        uses: actions/cache@v5
-        with:
-          path: public
-          key: public-${{ runner.os }}-${{ runner.arch }}-${{ steps.node.outputs.node-version }}-${{ steps.inputs.outputs.assets }}
+          path: ${{ env.STATIC_PATHS }}
+          key: static-${{ steps.inputs.outputs.apps }}-${{ steps.inputs.outputs.assets }}
+          restore-keys: static-${{ steps.inputs.outputs.apps }}-
 
       # Astro rechecks each source file. Roll the small content store forward
       # without reinstalling dependencies after a change to the wiki index.
@@ -91,21 +94,19 @@ jobs:
       - name: Build and test site
         shell: bash
         env:
-          APPS_HIT: ${{ steps.apps.outputs.cache-hit }}
-          ASSETS_HIT: ${{ steps.assets.outputs.cache-hit }}
+          APPS_HIT: ${{ steps.static.outputs.cache-matched-key != '' }}
+          ASSETS_HIT: ${{ steps.static.outputs.cache-hit }}
           COFFEE_RUSH_RELAY_URL: ${{ vars.COFFEE_RUSH_RELAY_URL }}
         run: |
-          # Expand the checkout once so Git can batch-fetch missing objects.
-          # Include the tracked public files even when only the apps changed.
-          sources=(public)
-          if [[ "$APPS_HIT" != true ]]; then
-            sources+=(terminal-desires-ranker coffee-rush montessori-books)
-          fi
+          # A prefix hit has old public files. Move them out before checkout
+          # so renamed and removed assets cannot leak into the artifact.
           if [[ "$ASSETS_HIT" != true ]]; then
-            sources+=(vault/assets)
-          fi
-          if (( ${#sources[@]} > 1 )); then
-            printf '/%s/\n' "${sources[@]}" | git sparse-checkout add --stdin
+            if [[ -d public ]]; then mv public "$RUNNER_TEMP/previous-public"; fi
+            if [[ "$APPS_HIT" == true ]]; then
+              git sparse-checkout add /public/ /vault/assets/
+            else
+              git sparse-checkout disable
+            fi
           fi
 
           jobs=()
@@ -185,6 +186,13 @@ jobs:
         with:
           artifact_name: ${{ env.PAGES_ARTIFACT }}
           reporting_interval: 1000
+
+      - name: Cache static files after publication
+        if: steps.static.outputs.cache-hit != 'true' && steps.static.outputs.cache-primary-key != ''
+        uses: actions/cache/save@v5
+        with:
+          path: ${{ env.STATIC_PATHS }}
+          key: ${{ steps.static.outputs.cache-primary-key }}
 
   # Check the exact uploaded artifact even if publication failed.
   browser:

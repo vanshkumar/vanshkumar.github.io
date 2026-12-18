@@ -88,12 +88,6 @@ jobs:
           key: markdown-${{ steps.inputs.outputs.renderer }}-${{ github.sha }}
           restore-keys: markdown-${{ steps.inputs.outputs.renderer }}-
 
-      - name: Setup pnpm for Montessori companion
-        if: steps.apps.outputs.cache-hit != 'true'
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10
-
       - name: Build and test site
         shell: bash
         env:
@@ -120,7 +114,9 @@ jobs:
             jobs+=("$!")
             (cd coffee-rush && npm ci && VITE_COFFEE_RUSH_RELAY_URL="$COFFEE_RUSH_RELAY_URL" npm run build) &
             jobs+=("$!")
-            (cd montessori-books && pnpm install --frozen-lockfile && pnpm build) &
+            # Install pnpm only on a miss, alongside the other installs.
+            (cd montessori-books && npm exec --yes --package=pnpm@10.34.10 -- \
+              sh -ec 'pnpm install --frozen-lockfile && pnpm build') &
             jobs+=("$!")
             npm ci
           fi
@@ -130,7 +126,9 @@ jobs:
 
           # Both Astro and the Markdown tests read the generated wiki index.
           node scripts/sync-content.mjs
-          npm test &
+          # Share the Markdown processor dependencies across test files while
+          # Astro is compiling. Keep the same test list and failure gate.
+          NODE_OPTIONS=--test-isolation=none npm test &
           jobs+=("$!")
           npm run build:site
           for job in "${jobs[@]}"; do wait "$job"; done
@@ -149,13 +147,19 @@ jobs:
           done
           touch site/.nojekyll
           if [ -f CNAME ]; then cp CNAME site/CNAME; fi
+          # Match upload-pages-artifact's Linux archive, including .nojekyll.
+          tar --dereference --hard-dereference --directory site \
+            --exclude=.git --exclude=.github -cf "$RUNNER_TEMP/artifact.tar" .
 
+      # Images dominate the archive. Store the tar in the ZIP without deflating it.
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ env.PAGES_ARTIFACT }}
-          path: site
-          include-hidden-files: true
+          path: ${{ runner.temp }}/artifact.tar
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
 
       - name: Record uploaded artifact for browser tests
         id: artifact

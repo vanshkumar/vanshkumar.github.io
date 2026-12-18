@@ -2,6 +2,11 @@
 
 ## What Has Worked
 
+**[2026-12-17] — Publishing new posts with cached Markdown**
+- Observation: Adding a post that resolved a missing alias made Astro render 312 Markdown files with the global wiki index in its config. With per-file link hashes, just the post and one referring article rendered. Adding an unlinked post rendered one file. Both incremental builds matched forced builds byte for byte.
+- Action: This supersedes the global lookup hash below. Keep the changing index inside the remark plugin closure and fingerprint resolved links in generated YAML comments after asset sync. Include the first suffix match and the literal embed target because Flowershow bypasses the URL resolver for embeds.
+- Confidence: high
+
 **[2026-12-17] — Pages builds on ARM**
 - Observation: All 1,393 files from ARM run 50238642924 matched the x64 deployment byte for byte, including the WebP pages. The ARM runner already had Node 24. The x64 run 50238043629 spent 20.6 seconds queued before any workflow steps started.
 - Action: Keep the architecture and Node version in the dependencies cache key. When only the asset hash differs, move the restored public directory aside before expanding the sparse checkout. In a local check this removed both an obsolete public file and an obsolete vault image.

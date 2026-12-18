@@ -59,7 +59,10 @@ content first. Edit markdown in `vault/`, not `src/content/`.
 - Each push to `main` rebuilds and verifies Astro on a GitHub-hosted Ubuntu
   ARM runner. Writing edits reuse one cache of installed dependencies,
   built apps and public assets. Asset-only changes reuse the dependencies and
-  apps, then regenerate the public files. The Markdown cache is separate.
+  apps, then regenerate the public files. With a warm Markdown cache, a new
+  post renders its own Markdown and refreshes articles whose wiki links or
+  embeds resolve differently. Astro still rebuilds the pages, feeds and
+  backlinks. Run asset sync before content sync when running the steps manually.
   Unit tests run alongside Astro and must pass before upload. The same runner
   publishes to Pages, then a separate job checks the uploaded artifact in
   Chrome. Browser failures mark the workflow red without blocking publication.

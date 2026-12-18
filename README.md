@@ -56,12 +56,33 @@ content first. Edit markdown in `vault/`, not `src/content/`.
   `src/components/SiteHead.astro`. Deployed sibling Vite apps should include the
   same snippet in their `index.html` and any GitHub Pages SPA fallback
   `public/404.html`.
-- GitHub Actions builds the Astro site, then builds `terminal-desires-ranker/`,
-  `coffee-rush/`, and `montessori-books/`, then assembles the final Pages artifact.
+- GitHub Actions builds Astro and the three side apps in parallel. Playwright
+  tests the assembled `site/` in the runner's Chrome before Pages upload.
 
 Write prices like `$2000` directly. Single dollar signs are literal on the site.
 Use `$$f = ma$$` for inline math. For a display equation, put the opening and
 closing `$$` on their own lines. KaTeX renders both forms at build time.
+
+## Browser regressions
+
+To check article layout, section navigation and the ranker locally, run these
+commands from the root with Node 24. Only Astro and the ranker are needed.
+
+```bash
+npm ci
+npm run build
+npm --prefix terminal-desires-ranker ci
+npm --prefix terminal-desires-ranker run build
+mkdir -p site/terminal-desires-ranker
+cp -a dist/. site/
+cp -a terminal-desires-ranker/dist/. site/terminal-desires-ranker/
+npx playwright install --only-shell chromium
+npm run test:browser
+```
+
+With Chrome installed, skip the browser download and use
+`PLAYWRIGHT_CHANNEL=chrome npm run test:browser`. Rebuild and copy the affected
+output after edits. The tests serve `site/` on a temporary loopback port.
 
 ## Reading Log
 

@@ -38,39 +38,27 @@ jobs:
       - name: Test writing classification
         run: npm test
 
-      - name: Build Astro site
-        run: npm run build
-
-      - name: Install ranker dependencies
-        run: npm ci
-        working-directory: terminal-desires-ranker
-
-      - name: Build ranker
-        run: npm run build
-        working-directory: terminal-desires-ranker
-
-      - name: Install coffee-rush dependencies
-        run: npm ci
-        working-directory: coffee-rush
-
-      - name: Build coffee-rush
-        run: npm run build
-        working-directory: coffee-rush
-        env:
-          VITE_COFFEE_RUSH_RELAY_URL: ${{ vars.COFFEE_RUSH_RELAY_URL }}
-
       - name: Setup pnpm for Montessori companion
         uses: pnpm/action-setup@v4
         with:
           version: 10
 
-      - name: Install Montessori companion dependencies
-        run: pnpm install --frozen-lockfile
-        working-directory: montessori-books
+      - name: Build Astro site and side apps in parallel
+        env:
+          COFFEE_RUSH_RELAY_URL: ${{ vars.COFFEE_RUSH_RELAY_URL }}
+        run: |
+          (cd terminal-desires-ranker && npm ci && npm run build) &
+          ranker=$!
+          (cd coffee-rush && npm ci && VITE_COFFEE_RUSH_RELAY_URL="$COFFEE_RUSH_RELAY_URL" npm run build) &
+          coffee=$!
+          (cd montessori-books && pnpm install --frozen-lockfile && pnpm build) &
+          montessori=$!
 
-      - name: Build Montessori companion
-        run: pnpm build
-        working-directory: montessori-books
+          npm run build
+          # Check each exit status before assembling anything.
+          wait "$ranker"
+          wait "$coffee"
+          wait "$montessori"
 
       - name: Assemble site artifact
         run: |
@@ -91,6 +79,11 @@ jobs:
           test -f site/terminal-desires-ranker/index.html
           test -f site/coffee-rush/index.html
           test -f site/montessori-books/index.html
+
+      - name: Test assembled site in Chrome
+        env:
+          PLAYWRIGHT_CHANNEL: chrome
+        run: npm run test:browser
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5

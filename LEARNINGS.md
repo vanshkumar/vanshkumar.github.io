@@ -2,6 +2,11 @@
 
 ## What Has Worked
 
+**[2026-12-17] — Fast browser checks for Pages**
+- Observation: Serving the three Apartment planning floor plans and local fonts through the test server let Chrome reuse both on reload. With the four app builds overlapping, the deployment shell steps took 9.8–9.9 seconds locally including Playwright, down from 11.5–11.7 seconds. The assembled files matched byte for byte.
+- Action: Keep normal motion for the cold fragment test and use reduced motion for the two outline click tests. Serve the assembled `site/` with the runner's Chrome, keep Playwright request routing off for the warm cache check and wait for each app's exit status before assembling.
+- Confidence: high
+
 **[2026-12-17] — Uncertain authorship in the neuro inbox**
 - Observation: The original mathematical-language note in `97c80c4` has the vault’s only three full-path links into the neuro inbox. Those links shortened in `ae626d0` when the memo script switched to short links for existing notes. Two passages in the hypothesis-tree note resemble the saved Claude draft without matching it exactly.
 - Action: Search for `unconfirmed` to find all six tentative attributions. The four March 9 notes on dendritic computation, brain theory components, natural selection and simulation use `Possibly LLM-generated` for the weaker evidence. Keep them separate from the likely cases and confirmed passages.

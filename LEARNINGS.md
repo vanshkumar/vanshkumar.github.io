@@ -2,6 +2,11 @@
 
 ## What Has Worked
 
+**[2026-12-17] — Pages checks on a hosted runner**
+- Observation: The same six Chrome tests took 5.2 and 19.4 seconds on two hosted runners. Rerunning the build in run 50232822157 left two artifacts named `github-pages` and both deploy attempts rejected the ambiguous name.
+- Action: Install Playwright from the separate `e2e/` lockfile in a job alongside deployment. Use the build attempt's artifact name for upload, browser download and both deploy steps so a deploy-only retry still uses the successful build.
+- Confidence: high
+
 **[2026-12-17] — Fast browser checks for Pages**
 - Observation: Serving the three Apartment planning floor plans and local fonts through the test server let Chrome reuse both on reload. With the four app builds overlapping, the deployment shell steps took 9.8–9.9 seconds locally including Playwright, down from 11.5–11.7 seconds. The assembled files matched byte for byte.
 - Action: Keep normal motion for the cold fragment test and use reduced motion for the two outline click tests. Serve the assembled `site/` with the runner's Chrome, keep Playwright request routing off for the warm cache check and wait for each app's exit status before assembling.

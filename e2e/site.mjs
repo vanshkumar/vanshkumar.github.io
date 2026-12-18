@@ -1,6 +1,7 @@
 import { once } from 'node:events';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
+import { fileURLToPath } from 'node:url';
 import { expect, test as base } from '@playwright/test';
 import sirv from 'sirv';
 
@@ -22,11 +23,13 @@ export async function fontsReady(page) {
   expect(loaded, 'Libre Caslon Text loaded').toBe(true);
 }
 
+// Index the assembled files once per worker. Each test still gets a fresh origin and cache.
+let serve;
 export const test = base.extend({
   // Keep Chromium's HTTP cache active. Playwright request routing disables it.
   delays: async ({}, use) => use({}),
   baseURL: async ({ delays }, use) => {
-    const serve = sirv('site', { maxAge: 600 });
+    serve ??= sirv(fileURLToPath(new URL('../site', import.meta.url)), { maxAge: 600 });
     const server = createServer(async (req, res) => {
       res.setHeader('Content-Security-Policy', "default-src 'self' 'unsafe-inline' data:");
       if (files.has(req.url)) {

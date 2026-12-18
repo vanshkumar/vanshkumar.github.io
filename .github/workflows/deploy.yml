@@ -17,6 +17,11 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # A rerun can leave earlier artifacts in the same workflow run.
+    env:
+      PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
+    outputs:
+      artifact_name: ${{ env.PAGES_ARTIFACT }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -80,16 +85,38 @@ jobs:
           test -f site/coffee-rush/index.html
           test -f site/montessori-books/index.html
 
-      - name: Test assembled site in Chrome
-        env:
-          PLAYWRIGHT_CHANNEL: chrome
-        run: npm run test:browser
-
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
+          name: ${{ env.PAGES_ARTIFACT }}
           path: site
           include-hidden-files: true
+
+  # Check the exact Pages artifact alongside deployment, without delaying it.
+  browser:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: e2e
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm --prefix e2e ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.build.outputs.artifact_name }}
+          path: ${{ runner.temp }}/pages
+      - name: Test assembled site in Chrome
+        env:
+          PLAYWRIGHT_CHANNEL: chrome
+        run: |
+          mkdir -p site
+          tar -xf "$RUNNER_TEMP/pages/artifact.tar" -C site
+          npm run test:browser
 
   deploy:
     needs: build
@@ -99,6 +126,8 @@ jobs:
         id: pages
         continue-on-error: true
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact_name }}
 
       # A transient OIDC token timeout can occur after the build has succeeded.
       - name: Wait before retrying deployment
@@ -108,3 +137,5 @@ jobs:
       - name: Retry GitHub Pages deployment
         if: steps.pages.outcome == 'failure'
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact_name }}

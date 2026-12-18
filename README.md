@@ -56,8 +56,9 @@ content first. Edit markdown in `vault/`, not `src/content/`.
   `src/components/SiteHead.astro`. Deployed sibling Vite apps should include the
   same snippet in their `index.html` and any GitHub Pages SPA fallback
   `public/404.html`.
-- GitHub Actions builds Astro and the three side apps in parallel. Playwright
-  tests the assembled `site/` in the runner's Chrome before Pages upload.
+- GitHub Actions builds Astro and the three side apps in parallel. After upload,
+  Chrome tests the same Pages artifact alongside deployment. Browser failures
+  mark the workflow red without delaying or blocking publication.
 
 Write prices like `$2000` directly. Single dollar signs are literal on the site.
 Use `$$f = ma$$` for inline math. For a display equation, put the opening and
@@ -76,7 +77,8 @@ npm --prefix terminal-desires-ranker run build
 mkdir -p site/terminal-desires-ranker
 cp -a dist/. site/
 cp -a terminal-desires-ranker/dist/. site/terminal-desires-ranker/
-npx playwright install --only-shell chromium
+npm --prefix e2e ci
+(cd e2e && npx playwright install --only-shell chromium)
 npm run test:browser
 ```
 

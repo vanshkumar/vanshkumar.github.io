@@ -2,6 +2,11 @@
 
 ## What Has Worked
 
+**[2026-12-17] — Pages builds on ARM**
+- Observation: All 1,393 files from ARM run 50238642924 matched the x64 deployment byte for byte, including the WebP pages. The ARM runner already had Node 24. The x64 run 50238043629 spent 20.6 seconds queued before any workflow steps started.
+- Action: Keep the architecture and Node version in the dependencies cache key. When only the asset hash differs, move the restored public directory aside before expanding the sparse checkout. In a local check this removed both an obsolete public file and an obsolete vault image.
+- Confidence: high
+
 **[2026-12-17] — Pages upload and test CPU**
 - Observation: Pages accepted the 71.9 MB uncompressed ZIP in run 50237803706. The upload took 3.18 seconds versus 3.37 seconds for the prior 63.8 MB ZIP. Running the 84 tests in one Node process took 1.70 seconds on the new runner and reduced CPU use alongside Astro locally.
 - Action: Keep a single `artifact.tar` in the ZIP, including `.nojekyll`, and pass the archive name through to Chrome. Scope shared test execution to the Pages build. A workflow edit invalidates the app cache, so time a subsequent push separately.

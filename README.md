@@ -56,9 +56,10 @@ content first. Edit markdown in `vault/`, not `src/content/`.
   `src/components/SiteHead.astro`. Deployed sibling Vite apps should include the
   same snippet in their `index.html` and any GitHub Pages SPA fallback
   `public/404.html`.
-- GitHub Actions rebuilds and verifies Astro on every push to `main`. It reuses
-  installed dependencies, side app builds and public assets when their inputs
-  match. The Markdown cache is separate so Astro can refresh edited entries.
+- Each push to `main` rebuilds and verifies Astro on a GitHub-hosted Ubuntu
+  ARM runner. Writing edits reuse one cache of installed dependencies,
+  built apps and public assets. Asset-only changes reuse the dependencies and
+  apps, then regenerate the public files. The Markdown cache is separate.
   Unit tests run alongside Astro and must pass before upload. The same runner
   publishes to Pages, then a separate job checks the uploaded artifact in
   Chrome. Browser failures mark the workflow red without blocking publication.

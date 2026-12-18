@@ -2,7 +2,7 @@
 slug: 2026-annual-review
 title: 2026 Annual Review
 date: 2026-12-09
-lastmod: 2026-12-17
+lastmod: 2026-12-18
 type: post
 description: it's december??
 ---
@@ -65,16 +65,13 @@ Other quotes I like:
 
 > I have bold aspirations. They may not be legible, measurable, or understandable to you, but they give my life a direction and a purpose. In sum, the goal of being on this path is: Being able to get to a state of being where I can spend almost all my time helping, supporting, and inspiring others to do great things with their lives.
 
+> Early on in my journey, I realized that my entire goal was to stay on the pathless path indefinitely. This is what author James Carse calls the “infinite game”: “A finite game is played for the purpose of winning, an infinite game for the purpose of continuing the play.”⁠2 By working backward, I realized that the biggest risks for me are spending my time doing things that undermine my ability to stay optimistic and energized, and obviously, running out of money. This is why I’ve spent so much time focusing on creating the conditions for success and lowering my risk of failure, rather than aiming at success itself. Almost everyone who stays on the pathless path eventually adopts a similar approach. The reason? The longer you stay on the path, the higher your odds you’ll be able to sustain it over the long term. People come to realize that the challenge is not to find work to pay the bills but instead to have time to keep taking chances and exploring opportunities to find the things worth committing to over the long term.
 
 ## 12/15 thoughts
 
 How is it possible that it's been 2 years since quitting??? How is it possible that I feel more confused than ever? And yet at the same time I am certain that working a full-time job, which would force me to give up my flexibility to spend copious amounts of time with Rami, is not the move. A 'major' decision to reaffirm my choice to be on this path came up earlier this year, with the idea of going back to big tech for a lil bit just to get the 6 months of paternity leave for kid #2. But it didn't feel like it fit my life, not to mention my *integrity.* It felt too scammy. Increasingly, I find myself asking questions like "What's the point of having money if I can't freely do X?" X has been things like – the integrity to not scam a big corp for 100k of pat leave, paying for [[The AoA Connection Course|emotional work]]/soon coaching to feel my feelings & heal my childhood trauma, trying out improv classes. Verrrrry slowly my relationship to money is shifting to being OK with spending on things that enrich my life rather than purely cutting expenses, even without a big or steady income. Speaking of, 2026 was the first time since quitting that I made any appreciable amount of money: around $2000 from my project mentorship work the last few months. It felt.. weird to make money. It took way more effort to make that $2000 than in any job beforehand, but also it was more fun. I'm not sure yet if this is the kind of work I can see myself doing forever, but I am enjoying it now, which is enough.
 
 Part of the confusion I feel these days is the confusion I've felt for much of the last 2 years. A sense that I *should* have figured out the work I want to be doing indefinitely by now. It's very annoying that I wrote about exactly this just a couple months after leaving ([[Inscrutable exhortations]] + [[Impact]]).
-
-While re-reading The Pathless Path, Paul Millerd notes that his entire goal is to stay on the pathless path, as it gives him the time & space to *keep* experimenting and find what's worth doing over the long-term. This seems like a useful reframe for me.
-
-He also suggests working backwards from what you *don't* want your life to look like in 10 years rather than directly aiming for success. This also seems like a very useful exercise for me.
 
 ## Major moments, milestones, and events that shaped 2026
 

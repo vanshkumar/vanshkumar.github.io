@@ -2,7 +2,7 @@
 slug: feeling-my-feelings
 title: Feeling my feelings
 date: 2026-12-15
-lastmod: 2026-12-16
+lastmod: 2026-12-17
 type: post
 description: an emotional journal
 ---
@@ -42,5 +42,7 @@ Gut: I'm Vansh. I'm bursting with excitement & fear. I'm ready to take a big ris
 - I am WAY more emotional/sensitive than I let on
 
 If everyone knew these truths.. they would just know how much more doubt & emotion I have than I present with. My life would change in that I could probably connect with them better. Hm yeah I see that I keep saying I want deep collaborators but if they can't see all these things and connect with me, I'm not allowing them in to work with *me*, they are seeing a fake version of me. Interesting. How can I express these vulnerable truths with the people in my life?
+
+**12/11:** when taking Rami to the park, met a dog & started chatting with the owner very naturally. I'm generally fine in social interactions like that, but this felt even lighter & easier than usual. Less thought about what I was going to say or how it was going to be perceived, more just saying stuff. Pretty interesting side effect, likely directly from this emotional work.
 
 **12/15:** took Rami to the park this morning and over time 4 other parents showed up with their kids. They all knew each other and were speaking foreign languages (Russian, Portuguese). Even though we said hello & shared our kids' toys with each other, I had a feeling of being 'outside'/socially isolated come over me. I could tell that I was being more aloof as a result. I decided to try feeling the feeling rather than pushing it aside as I would normally have done. I pointed myself towards a VIEW mindset by saying "I can't wait to feel the pain of social isolation" to myself, which quickly led me to feel into the pain. It was over in a minute or two. I felt light tears behind my eyes & the world appeared way more vivid & immersive compared to just a few minutes ago. I felt more raw and open. So cool!!

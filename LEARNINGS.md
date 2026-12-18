@@ -2,6 +2,26 @@
 
 ## What Has Worked
 
+**[2026-12-17] — Marking model wording in neuro notes**
+- Observation: The neuron architecture note links Claude, but both prose paragraphs match a March 12 ChatGPT rewrite. The DNA example adapts one sentence and copies the next from Claude’s Neuronal Dynamics chapter 2 transcript. The ion-channel solution matches ChatGPT’s LaTeX.
+- Action: Search for `LLM-generated` in the neuro inbox to find verified passages. Keep the architecture source link outside the callout and the equation attribution outside the math delimiters. The DNA highlight covers only the copied sentence.
+- Confidence: high
+
+**[2026-12-17] — Tracing authorship in the neuro inbox**
+- Observation: Aliveline Day 30 separates Vansh’s rough list from Codex’s suggestions. Nine current neuro notes have predecessors in `afdc0c4` under `vault/traces/Dec2025Aliveline/`. The March 9 voice memo suggestion in `ae626d0` preserves both the spoken hypothesis-tree idea and Claude’s proposed draft.
+- Action: Compare individual passages with the two sections of Day 30, earlier filenames and speaker-labelled transcripts. Check `vault/voice inbox/` in older backups for drafts. The current `_voice_inbox/.processed` file records inputs only.
+- Confidence: high
+
+**[2026-12-17] — Dating the Aliveline worm reading**
+- Observation: The December 20, 2025 Day 17 log links Chenchen Li’s three posts under `ccli.substack.com` without naming her. The links and response were already in the 8:30 p.m. PST backup `29342e1`. An earlier December 18 entry also carried the Day 17 heading before renumbering.
+- Action: Use the Substack URL and dated filename in `_posts/December 2025 Aliveline/` to identify the original entry. The backup time gives an upper bound on the reading time.
+- Confidence: high
+
+**[2026-12-16] — Buttondown migration assessment**
+- Observation: Nine published Posts and Notes link to eight distinct articles on Vansh’s Substack. The homepage build check in `scripts/verify-build.mjs` recognizes only an iframe, while Buttondown also accepts a standard HTML signup form.
+- Action: If switching to a native form, update the verifier to check its destination, placement after the Word Garden and absence on article pages. Keep the old archive available until those eight destinations have working replacements.
+- Confidence: high
+
 **[2026-12-16] — Ranker mobile layout**
 - Observation: The ranker's form, comparison cards and result actions each caused horizontal scrolling independently at 320px. Applying `overflow-wrap: anywhere` at the app root also split the fixed-width Restart label across two lines.
 - Action: Wrap long entries on `.card` and the result `.content` only. Check all three screens with a 50-character name and an unbroken description, including the action buttons below the results.

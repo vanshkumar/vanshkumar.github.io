@@ -10,7 +10,7 @@ From the [Neuronal Dynamics textbook](https://neuronaldynamics.epfl.ch/online/Ch
 > Ion channels are complex transmembrane proteins which exist in many different forms. It is possible to classify an ion channel using (i) its genetic sequence; (ii) the ion type (sodium, potassium, calcium …) that can pass through the open channel; (iii) its voltage dependence; (iv) its sensitivity to second-messengers such as intra-cellular calcium; (v) its presumed functional role; (vi) its response to pharmacological drugs or to neuromodulators such as acetylcholine and dopamine.
 
 Eq 2.6: $$ \dot{x}=-\frac{1}{\tau_x(u)}[x-x_0(u)] $$
-So $x$ (when $u$ is not a function of time) evolves like: $$ x(t)=x_0(u)+\left[x(t_0)-x_0(u)\right]e^{-(t-t_0)/\tau_x(u)} $$
+So $x$ (when $u$ is not a function of time) evolves like: $$ x(t)=x_0(u)+\left[x(t_0)-x_0(u)\right]e^{-(t-t_0)/\tau_x(u)} $$ *(LLM-generated LaTeX · ChatGPT)*
 
 Qualitatively the ways an ion channel can shape firing behavior boil down to:
 1. Voltage dependence – determine where in voltage the channel engages (activates/inactivates)

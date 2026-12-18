@@ -2,12 +2,12 @@
 slug: 2026-annual-review
 title: 2026 Annual Review
 date: 2026-12-09
-lastmod: 2026-12-16
+lastmod: 2026-12-17
 type: post
 description: it's december??
 ---
 
-This is very much **in progress** :)
+This is very much **in progress**!
 
 # Approach
 
@@ -31,6 +31,39 @@ Questions to think about:
 - Which questions became clearer, and which stopped mattering?
 - What changed in my understanding of work, relationships, or myself?
 - What questions do I want to carry into next year?
+
+## Pathless Path
+
+Ahead of doing this, I did a re-read along with Kathy of The Pathless Path. Some questions from the book that I want to think through:
+1. How are you complicit in creating the conditions you say you don’t want?
+	- Write a description of the person you don't want to be, and brainstorm actions that might create that outcome
+2. Given who you are, what life is sufficient?
+	- Explicitly define what "enough" means to me
+	- What are my priorities? Eg Paul ordered – health, relationships, fun & creativity, career
+		- "Making more money was not one of the priorities on the list I read on my phone every morning, so why was I so attached to what I thought I was worth?"
+	- "Are you a worker? If you are not a worker, then who are you? Given who you are, what life is sufficient?"
+3. What am I really afraid of?
+	- Success: “What if I’m not good enough?”
+	- Money: “What happens if I go broke?”
+	- Health: “What if I get sick?”
+	- Belonging: “Will I still be loved?”
+	- Happiness: “What if I am not happy?”
+4. Fill in my own verbs in the second sentence below
+	- "The work I get paid for may shift over time, and it may or may not involve the things that I want to keep doing. But what I want to keep doing, such as mentoring young people, writing, teaching, sharing ideas, connecting people, and having meaningful conversations, is worth fighting for."
+5. Who do I want to serve? Who can I help?
+
+Other quotes I like:
+
+> I became more optimistic not because I started to write better or was right, but because I stopped hiding. I led with my curiosity, vulnerability, and passion and it immediately attracted the kind of people I wanted to meet.
+
+> I embraced three guiding principles:
+> Find ways to give without expectation of anything in return.
+> Be willing to receive gifts in any form and on any timeline.
+> Be open to being wrong about all of this and adjust my approach as necessary.
+
+> Being a recipient of this encouragement has inspired me to create a rule for myself: Anytime I consume something from an individual that inspires me, I have to send them a note to let them know. Creating and sharing in public takes an incredible amount of courage, and I remember how awkward and scared I was at the beginning of my journey. It’s easy to tell people what they got wrong but much harder to say “I love what you are doing. I hope you keep going and let me know if I can help.”
+
+> I have bold aspirations. They may not be legible, measurable, or understandable to you, but they give my life a direction and a purpose. In sum, the goal of being on this path is: Being able to get to a state of being where I can spend almost all my time helping, supporting, and inspiring others to do great things with their lives.
 
 
 ## 12/15 thoughts

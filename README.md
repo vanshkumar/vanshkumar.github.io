@@ -56,9 +56,12 @@ content first. Edit markdown in `vault/`, not `src/content/`.
   `src/components/SiteHead.astro`. Deployed sibling Vite apps should include the
   same snippet in their `index.html` and any GitHub Pages SPA fallback
   `public/404.html`.
-- GitHub Actions builds Astro and the three side apps in parallel. After upload,
-  Chrome tests the same Pages artifact alongside deployment. Browser failures
-  mark the workflow red without delaying or blocking publication.
+- GitHub Actions rebuilds and verifies Astro on every push to `main`. It reuses
+  installed dependencies, side app builds and public assets when their inputs
+  match. The Markdown cache is separate so Astro can refresh edited entries.
+  Unit tests run alongside Astro and must pass before upload. The same runner
+  publishes to Pages, then a separate job checks the uploaded artifact in
+  Chrome. Browser failures mark the workflow red without blocking publication.
 
 Write prices like `$2000` directly. Single dollar signs are literal on the site.
 Use `$$f = ma$$` for inline math. For a display equation, put the opening and

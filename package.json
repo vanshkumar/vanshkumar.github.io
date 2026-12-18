@@ -6,7 +6,8 @@
   "scripts": {
     "clean-lock": "node scripts/clean-lock.mjs",
     "dev": "npm run sync-content && npm run sync-assets && astro dev",
-    "build": "npm run sync-content && npm run sync-assets && astro build && npm run verify-build",
+    "build": "node scripts/sync-content.mjs && node scripts/sync-assets.mjs && npm run build:site",
+    "build:site": "astro build && node scripts/verify-build.mjs",
     "normalize-content": "node scripts/normalize-content.mjs",
     "log-book": "node scripts/log-finished-book.mjs",
     "postinstall": "npm run clean-lock",

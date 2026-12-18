@@ -21,69 +21,134 @@ jobs:
     env:
       PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
     outputs:
-      artifact_name: ${{ env.PAGES_ARTIFACT }}
+      artifact_name: ${{ steps.artifact.outputs.name }}
     steps:
-      - name: Checkout
+      - name: Checkout writing and build sources
         uses: actions/checkout@v7
         with:
+          # Word Garden needs all commits and historical Markdown. Defer large
+          # binaries and side app sources until we know which caches missed.
           fetch-depth: 0
+          filter: blob:limit=262144
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/public/
+            !/vault/assets/
+            !/terminal-desires-ranker/
+            !/coffee-rush/
+            !/montessori-books/
 
       - name: Setup Node
+        id: node
         uses: actions/setup-node@v6
         with:
           node-version: 24
-          cache: npm
+          package-manager-cache: false
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v6
+      - name: Identify build inputs
+        id: inputs
+        env:
+          RELAY_URL: ${{ vars.COFFEE_RUSH_RELAY_URL }}
+        run: |
+          # Git tree IDs include files outside the sparse checkout.
+          apps=$(git rev-parse HEAD:terminal-desires-ranker HEAD:coffee-rush HEAD:montessori-books \
+            HEAD:package.json HEAD:package-lock.json HEAD:scripts/clean-lock.mjs \
+            HEAD:.github/workflows/deploy.yml)
+          assets=$(git rev-parse HEAD:public HEAD:vault/assets HEAD:scripts/sync-assets.mjs HEAD:package-lock.json)
+          renderer=$(git rev-parse HEAD:astro.config.mjs HEAD:src/content.config.ts HEAD:src/lib HEAD:package-lock.json)
+          echo "apps=$(printf '%s\n' "$apps" "$RELAY_URL" | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "assets=$(printf '%s\n' "$assets" | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "renderer=$(printf '%s\n' "$renderer" | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 
-      - name: Install Astro dependencies
-        run: npm ci
+      - name: Restore dependencies and built apps
+        id: apps
+        uses: actions/cache@v5
+        with:
+          path: |
+            node_modules
+            terminal-desires-ranker/dist
+            coffee-rush/dist
+            montessori-books/dist
+          key: apps-${{ runner.os }}-${{ runner.arch }}-${{ steps.node.outputs.node-version }}-${{ steps.inputs.outputs.apps }}
 
-      - name: Test writing classification
-        run: npm test
+      - name: Restore public files and optimized assets
+        id: assets
+        uses: actions/cache@v5
+        with:
+          path: public
+          key: public-${{ runner.os }}-${{ runner.arch }}-${{ steps.node.outputs.node-version }}-${{ steps.inputs.outputs.assets }}
+
+      # Astro rechecks each source file. Roll the small content store forward
+      # without reinstalling dependencies after a change to the wiki index.
+      - name: Reuse rendered Markdown
+        uses: actions/cache@v5
+        with:
+          path: .astro/build-cache
+          key: markdown-${{ steps.inputs.outputs.renderer }}-${{ github.sha }}
+          restore-keys: markdown-${{ steps.inputs.outputs.renderer }}-
 
       - name: Setup pnpm for Montessori companion
+        if: steps.apps.outputs.cache-hit != 'true'
         uses: pnpm/action-setup@v4
         with:
           version: 10
 
-      - name: Build Astro site and side apps in parallel
+      - name: Build and test site
+        shell: bash
         env:
+          APPS_HIT: ${{ steps.apps.outputs.cache-hit }}
+          ASSETS_HIT: ${{ steps.assets.outputs.cache-hit }}
           COFFEE_RUSH_RELAY_URL: ${{ vars.COFFEE_RUSH_RELAY_URL }}
         run: |
-          (cd terminal-desires-ranker && npm ci && npm run build) &
-          ranker=$!
-          (cd coffee-rush && npm ci && VITE_COFFEE_RUSH_RELAY_URL="$COFFEE_RUSH_RELAY_URL" npm run build) &
-          coffee=$!
-          (cd montessori-books && pnpm install --frozen-lockfile && pnpm build) &
-          montessori=$!
+          # Expand the checkout once so Git can batch-fetch missing objects.
+          # Include the tracked public files even when only the apps changed.
+          sources=(public)
+          if [[ "$APPS_HIT" != true ]]; then
+            sources+=(terminal-desires-ranker coffee-rush montessori-books)
+          fi
+          if [[ "$ASSETS_HIT" != true ]]; then
+            sources+=(vault/assets)
+          fi
+          if (( ${#sources[@]} > 1 )); then
+            printf '/%s/\n' "${sources[@]}" | git sparse-checkout add --stdin
+          fi
 
-          npm run build
-          # Check each exit status before assembling anything.
-          wait "$ranker"
-          wait "$coffee"
-          wait "$montessori"
+          jobs=()
+          if [[ "$APPS_HIT" != true ]]; then
+            (cd terminal-desires-ranker && npm ci && npm run build) &
+            jobs+=("$!")
+            (cd coffee-rush && npm ci && VITE_COFFEE_RUSH_RELAY_URL="$COFFEE_RUSH_RELAY_URL" npm run build) &
+            jobs+=("$!")
+            (cd montessori-books && pnpm install --frozen-lockfile && pnpm build) &
+            jobs+=("$!")
+            npm ci
+          fi
+          if [[ "$ASSETS_HIT" != true ]]; then
+            node scripts/sync-assets.mjs
+          fi
 
-      - name: Assemble site artifact
+          # Both Astro and the Markdown tests read the generated wiki index.
+          node scripts/sync-content.mjs
+          npm test &
+          jobs+=("$!")
+          npm run build:site
+          for job in "${jobs[@]}"; do wait "$job"; done
+
+      - name: Assemble and verify site artifact
         run: |
-          rm -rf site
-          mkdir -p site
-          cp -a dist/. site/
-          mkdir -p site/terminal-desires-ranker
-          cp -a terminal-desires-ranker/dist/. site/terminal-desires-ranker/
-          mkdir -p site/coffee-rush
-          cp -a coffee-rush/dist/. site/coffee-rush/
-          mkdir -p site/montessori-books
-          cp -a montessori-books/dist/. site/montessori-books/
+          # Check standalone public files too, including routes outside Astro.
+          while IFS= read -r -d '' file; do
+            test -f "dist/${file#public/}"
+          done < <(git ls-files -z -- public/)
+          mv dist site
+          for app in terminal-desires-ranker coffee-rush montessori-books; do
+            test -f "$app/dist/index.html"
+            mkdir -p "site/$app"
+            cp -a "$app/dist/." "site/$app/"
+          done
           touch site/.nojekyll
           if [ -f CNAME ]; then cp CNAME site/CNAME; fi
-
-      - name: Verify side app artifacts
-        run: |
-          test -f site/terminal-desires-ranker/index.html
-          test -f site/coffee-rush/index.html
-          test -f site/montessori-books/index.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
@@ -92,9 +157,35 @@ jobs:
           path: site
           include-hidden-files: true
 
-  # Check the exact Pages artifact alongside deployment, without delaying it.
+      - name: Record uploaded artifact for browser tests
+        id: artifact
+        run: echo "name=$PAGES_ARTIFACT" >> "$GITHUB_OUTPUT"
+
+      # Publish immediately on this runner, before cache saves and cleanup.
+      - name: Deploy to GitHub Pages
+        id: pages
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
+          reporting_interval: 1000
+
+      # A transient OIDC token timeout can occur after the build has succeeded.
+      - name: Wait before retrying deployment
+        if: steps.pages.outcome == 'failure'
+        run: sleep 20
+
+      - name: Retry GitHub Pages deployment
+        if: steps.pages.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
+          reporting_interval: 1000
+
+  # Check the exact uploaded artifact even if publication failed.
   browser:
     needs: build
+    if: ${{ !cancelled() && needs.build.outputs.artifact_name != '' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -117,25 +208,3 @@ jobs:
           mkdir -p site
           tar -xf "$RUNNER_TEMP/pages/artifact.tar" -C site
           npm run test:browser
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Deploy to GitHub Pages
-        id: pages
-        continue-on-error: true
-        uses: actions/deploy-pages@v5
-        with:
-          artifact_name: ${{ needs.build.outputs.artifact_name }}
-
-      # A transient OIDC token timeout can occur after the build has succeeded.
-      - name: Wait before retrying deployment
-        if: steps.pages.outcome == 'failure'
-        run: sleep 20
-
-      - name: Retry GitHub Pages deployment
-        if: steps.pages.outcome == 'failure'
-        uses: actions/deploy-pages@v5
-        with:
-          artifact_name: ${{ needs.build.outputs.artifact_name }}

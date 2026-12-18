@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,9 +24,9 @@ import {
 const CONTENT_ROOT = fileURLToPath(new URL('./src/content', import.meta.url));
 const VAULT_ROOT = fileURLToPath(new URL('./vault', import.meta.url));
 const { data: sitePage } = matter(fs.readFileSync(path.join(VAULT_ROOT, 'pages/site.md'), 'utf8'));
-const ASSETS_DIR = fs.existsSync(path.join(VAULT_ROOT, 'assets'))
-  ? path.join(VAULT_ROOT, 'assets')
-  : path.join(CONTENT_ROOT, 'assets');
+// Pages can restore the published assets without checking out their originals.
+const publicAssets = fileURLToPath(new URL('./public/assets', import.meta.url));
+const ASSETS_DIR = fs.existsSync(publicAssets) ? publicAssets : path.join(VAULT_ROOT, 'assets');
 
 const walkMarkdownFiles = (dir) => {
   const entries = fs.readdirSync(dir, { withFileTypes: true });
@@ -142,6 +143,8 @@ const urlResolver = (name) => {
 export default defineConfig({
   site: 'https://vanshkumar.net',
   output: 'static',
+  cacheDir: './.astro/build-cache',
+  build: { concurrency: 6 },
   devToolbar: { enabled: false },
   trailingSlash: 'never',
   markdown: {
@@ -152,6 +155,8 @@ export default defineConfig({
         wikiLinkPlugin,
         {
           urlResolver,
+          // Astro hashes plugin options, but cannot see aliases captured by urlResolver.
+          lookupDigest: createHash('sha256').update(JSON.stringify([...wikiIndex.lookup])).digest('hex'),
           permalinks: wikiIndex.permalinks,
           newClassName: 'wikilink-missing'
         }

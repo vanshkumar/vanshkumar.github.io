@@ -2,7 +2,7 @@
 slug: feeling-my-feelings
 title: Feeling my feelings
 date: 2026-12-15
-lastmod: 2026-12-17
+lastmod: 2026-12-18
 type: post
 description: an emotional journal
 ---
@@ -46,3 +46,5 @@ If everyone knew these truths.. they would just know how much more doubt & emoti
 **12/11:** when taking Rami to the park, met a dog & started chatting with the owner very naturally. I'm generally fine in social interactions like that, but this felt even lighter & easier than usual. Less thought about what I was going to say or how it was going to be perceived, more just saying stuff. Pretty interesting side effect, likely directly from this emotional work.
 
 **12/15:** took Rami to the park this morning and over time 4 other parents showed up with their kids. They all knew each other and were speaking foreign languages (Russian, Portuguese). Even though we said hello & shared our kids' toys with each other, I had a feeling of being 'outside'/socially isolated come over me. I could tell that I was being more aloof as a result. I decided to try feeling the feeling rather than pushing it aside as I would normally have done. I pointed myself towards a VIEW mindset by saying "I can't wait to feel the pain of social isolation" to myself, which quickly led me to feel into the pain. It was over in a minute or two. I felt light tears behind my eyes & the world appeared way more vivid & immersive compared to just a few minutes ago. I felt more raw and open. So cool!!
+
+**12/18:** a fun one today. An implication that my writing on this site is scattershot (which is true) and that spending longer on pieces + clarifying my writing/thinking would be better. Felt some strong emotions around – not being good enough, feeling judged on my performance, grief on how I may have wasted a bunch of my time writing a ton of random things without going deep on any one thing, even fear of death at one point. Exacerbated by the fact that I'm concurrently doing my annual review & reflecting on stuff like this. I was definitely triggered. I tried to let the emotions in and feel like I 60-70% succeeded? I had to go to a project mentorship session in the middle and I could feel it underneath the whole time. I am more emotionally sensitive now for sure. The whole process of moving these emotions, to the extent I was able to, was quite tiring.

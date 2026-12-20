@@ -75,19 +75,71 @@ test('Annual Review follows adjacent headings and keeps the current link visible
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/posts/2025-annual-review/');
   await fontsReady(page);
-  const headings = page.locator('.prose > :is(h2, h3)[id]');
+  const headings = page.locator('.prose > :is(h2, h3, h4)[id]');
   const hashes = await headings.evaluateAll(nodes => nodes.map(h => '#' + encodeURIComponent(h.id)));
   const items = page.locator(links);
   await expect(items).toHaveCount(hashes.length);
   expect(await items.evaluateAll(nodes => nodes.map(a => a.hash))).toEqual(hashes);
 
-  for (const i of [0, 1, hashes.length - 1]) {
+  for (const i of [0, 1]) {
     await items.nth(i).click();
     await aligned(page, hashes[i]);
   }
+  await page.locator(outline + ' button').last().click();
+  await items.last().click();
+  await aligned(page, hashes.at(-1));
   await page.setViewportSize({ width: 1280, height: 420 });
   await aligned(page, hashes.at(-1));
   expect(await page.locator(outline).evaluate(nav => nav.scrollTop)).toBeGreaterThan(0);
+});
+
+test('third-level links fold independently and follow the active section', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/posts/2025-annual-review/');
+  await fontsReady(page);
+  const nav = page.locator(outline);
+  // Derive fragments from the article so editing a heading doesn't break the test.
+  const [parentHash, childHash, siblingHash] = await page.locator('.prose > :is(h2, h3, h4)[id]').evaluateAll(headings => {
+    const child = headings.findIndex(h => h.tagName === 'H4');
+    const sibling = headings.slice(child + 1).find(h => h.tagName === 'H3');
+    return [headings[child - 1], headings[child], sibling].map(h => '#' + encodeURIComponent(h.id));
+  });
+  const parent = nav.locator(`a[href="${parentHash}"]`);
+  const sibling = nav.locator(`a[href="${siblingHash}"]`);
+  const child = nav.locator(`a[href="${childHash}"]`);
+  const toggle = nav.getByRole('button').first();
+  await expect(parent).toBeVisible();
+  await expect(sibling).toBeVisible();
+  await expect(child).toBeHidden();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await toggle.press('Enter');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(child).toBeVisible();
+  await expect(nav.locator('button').last()).toHaveAttribute('aria-expanded', 'false');
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await child.click();
+  await aligned(page, childHash);
+  await toggle.press('Space');
+  await expect(child).toBeHidden();
+  await expect(parent).toHaveAttribute('aria-current', 'location');
+  expect(new URL(page.url()).hash).toBe(childHash);
+
+  await page.reload();
+  await fontsReady(page);
+  await aligned(page, childHash);
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await child.focus();
+  await sibling.evaluate(link => document.getElementById(decodeURIComponent(link.hash.slice(1))).scrollIntoView());
+  await expect(child).toBeHidden();
+  await expect(toggle).toBeFocused();
+  await expect(sibling).toHaveAttribute('aria-current', 'location');
+  await sibling.click();
+  await highlighted(page, siblingHash);
+  await expect(child).toBeHidden();
+  await parent.click();
+  await aligned(page, parentHash);
+  await expect(child).toBeVisible();
 });
 
 test('Kuhn highlights both end fragments at the same scroll position', async ({ page }) => {

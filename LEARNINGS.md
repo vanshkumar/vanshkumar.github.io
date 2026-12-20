@@ -2,6 +2,16 @@
 
 ## What Has Worked
 
+**[2026-12-20] — Keyboard focus when the outline folds**
+- Observation: In both annual reviews, Chrome dropped focus to the page body when scrolling into the next section hid a focused link in the left margin.
+- Action: Move focus to the group’s toggle with `preventScroll: true` before hiding its links. Test by focusing a child in an automatically opened group and scrolling the next section heading into view without clicking its link.
+- Confidence: high
+
+**[2026-12-20] — Third-level article contents**
+- Observation: The 2026 Annual Review starts with Markdown H1s, so the seven `###` headings under Pathless Path render as H4s. The user wants Pathless Path and its siblings visible by default, with the next level folded. The 2025 review has intervening content between parent and child headings.
+- Action: Group direct H4s by the preceding H3 in heading order, keep H2 and H3 links visible, and reveal the active group for fragment navigation. Test against the sequence of headings rather than an adjacent-sibling selector.
+- Confidence: high
+
 **[2026-12-17] — Publishing new posts with cached Markdown**
 - Observation: Adding a post that resolved a missing alias made Astro render 312 Markdown files with the global wiki index in its config. With per-file link hashes, just the post and one referring article rendered. Adding an unlinked post rendered one file. Both incremental builds matched forced builds byte for byte.
 - Action: This supersedes the global lookup hash below. Keep the changing index inside the remark plugin closure and fingerprint resolved links in generated YAML comments after asset sync. Include the first suffix match and the literal embed target because Flowershow bypasses the URL resolver for embeds.

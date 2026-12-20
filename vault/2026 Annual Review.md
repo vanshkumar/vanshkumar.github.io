@@ -59,7 +59,7 @@ Ahead of doing this, I did a re-read along with Kathy of The Pathless Path. It h
 
 #### Who do you not want to be in 10 years?
 
-> Vansh is 41 years old, and hops around projects & people without committing to one effort. He keeps questioning his decisions rather than acting to get real information. Although he has a very loving family, he holds back part of himself with them. He does not feel known or seen, like he is contributing meaningfully to the world, & knows it is his own fault. He is isolated from those closest to him. He does work he doesn't love to pay the bills. He daydreams rather than lives in the world.
+> Vansh is 41 years old, and hops around projects & people without committing. He keeps questioning his decisions rather than acting to get real information. Although he has a very loving family, he holds back part of himself with them. He does not feel known or seen, like he is contributing meaningfully to the world, & knows it is his own fault. He is isolated from those closest to him. He does work he doesn't love to pay the bills. He daydreams rather than lives in the world.
 
 Ugh that was a painful exercise.
 

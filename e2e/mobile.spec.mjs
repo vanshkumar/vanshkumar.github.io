@@ -110,20 +110,19 @@ test('adjacent footnotes have separate tap areas and return to the chosen refere
 });
 
 test('reading log dates stay beside titles except on narrow screens', async ({ page }) => {
-  await page.goto('/shelf/#reading-log');
+  await page.goto('/shelf/');
   await fontsReady(page);
-  const entry = page.locator('.reading-log-entry').first();
+  const entries = page.locator('.reading-log-entry');
+  await expect(entries.first()).toBeVisible();
   for (const width of [320, 375, 376, 390, 1024]) {
     await page.setViewportSize({ width, height: 800 });
-    const date = await entry.locator('.reading-log-date').boundingBox();
-    const book = await entry.locator('.reading-log-book').boundingBox();
-    if (width < 376) {
-      expect(book.y).toBeGreaterThanOrEqual(date.y + date.height);
-      expect(book.width).toBeCloseTo((await entry.boundingBox()).width, 0);
-    } else {
-      expect(book.x).toBeGreaterThan(date.x + date.width);
-      expect(book.y).toBeLessThan(date.y + date.height);
-    }
+    const misplaced = await entries.evaluateAll((rows, stacked) => rows.filter(row => {
+      const date = row.querySelector('.reading-log-date').getBoundingClientRect();
+      const book = row.querySelector('.reading-log-book').getBoundingClientRect();
+      if (stacked) return book.top < date.bottom || book.width !== row.getBoundingClientRect().width;
+      return book.left <= date.right || book.top >= date.bottom || book.bottom <= date.top;
+    }).map(row => row.textContent.trim()), width < 376);
+    expect(misplaced, `Reading log at ${width}px`).toEqual([]);
   }
 });
 

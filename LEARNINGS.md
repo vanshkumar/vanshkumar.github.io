@@ -2,6 +2,11 @@
 
 ## What Has Worked
 
+**[2026-12-20] — Measuring the Shelf grid in Chrome**
+- Observation: On GitHub Actions, separate Playwright measurements during the smooth scroll to `/shelf/#reading-log` put the first title about 183px above the bottom of its own date. The local run missed this timing issue.
+- Action: For layout checks, open `/shelf/` without the fragment and read each date and title together in one `evaluateAll` call. This also lets the test check every log entry at each width.
+- Confidence: high
+
 **[2026-12-20] — Keeping larger footnote links with the text**
 - Observation: An inline-block superscript let Chrome strand the reference on a new line after “sick” in the 2026 Annual Review at 375px. Adding padding and transparent borders to inline links kept the markers with their words and gave Blindsight’s first three links separate 25px tap areas. The 1440px layout still placed 46 notes in the margin.
 - Action: Keep the numbered references inline. Test the repeated first note in Blindsight by following its second return arrow, and check that the highlight lands on the corresponding reference.

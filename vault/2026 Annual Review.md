@@ -131,7 +131,7 @@ What bubbles to the top after going through my detailed notes below?
 - [[Media fast 2027]] => writing more, reading less, no social media
 - Successful knee rehab => new injury => rehab again
 
-## Very detailed notes from calendar/writing/notes
+### Very detailed notes from calendar/writing/notes
 
 - Year started off with Ekansh visiting, which was fun
 - I was spending ~4h/day on my [[How Do We Learn Dec 2025 Aliveline]] in Jan

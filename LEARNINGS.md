@@ -2,6 +2,21 @@
 
 ## What Has Worked
 
+**[2026-12-20] — Keeping larger footnote links with the text**
+- Observation: An inline-block superscript let Chrome strand the reference on a new line after “sick” in the 2026 Annual Review at 375px. Adding padding and transparent borders to inline links kept the markers with their words and gave Blindsight’s first three links separate 25px tap areas. The 1440px layout still placed 46 notes in the margin.
+- Action: Keep the numbered references inline. Test the repeated first note in Blindsight by following its second return arrow, and check that the highlight lands on the corresponding reference.
+- Confidence: high
+
+**[2026-12-20] — Larger calendar and chart labels**
+- Observation: At 320px, adjacent month names could touch when Word Garden aligned the final month to the right. Centering labels over the starting week and right-aligning only the last column left about 7px between the closest simulated labels. In Stats, selecting an even month can put its name between two visible labels.
+- Action: Check the final month in both Word Garden rows and focus an active day near each edge. For the narrow Stats chart, keep the selected month visible and hide its immediate neighbors.
+- Confidence: high
+
+**[2026-12-20] — Measuring the tradeoff in mobile Shelf dates**
+- Observation: With the shared 1rem gutters, stacking the full date above each book at 320px reduced titles spanning at least four lines from 38 to 1 across 129 entries with almost no change in log height. At 360px this saved 16 long wraps and added 10% to the log height. At 390px it saved nine and added 18%.
+- Action: When trying stacked dates, compare both title line counts and total log height around 360px. Keep the full year visible in either arrangement.
+- Confidence: high
+
 **[2026-12-20] — Previewing article type and both margins together**
 - Observation: The larger reading text starts at 48em, while the margin layout starts at 80em. At 1440px, the 2026 Annual Review showed 19.36px prose alongside a 14.08px outline and 14.43px sidenotes.
 - Action: Use the 2026 Annual Review at 1440px to compare all three sizes together. Check the intermediate width separately for larger prose with inline Contents and endnotes.
@@ -934,6 +949,11 @@
 - Confidence: high
 
 ## Patterns and Preferences
+
+**[2026-12-20] — Shelf date placement**
+- Observation: Vansh prefers completion dates beside book titles whenever space allows and above them only on narrow screens.
+- Action: Keep the reading log in two columns by default. Check that dates stack at 375px and return to the same row as the title at 376px with default browser font settings.
+- Confidence: high
 
 **[2026-12-20] — Fourth homepage selection**
 - Observation: Vansh added How Do We Learn Dec 2025 Aliveline after Inscrutable exhortations. The homepage rendered all four posts in order with no template change.

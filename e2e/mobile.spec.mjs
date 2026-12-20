@@ -87,6 +87,70 @@ test('a long Note title keeps words whole and leaves room for prose at 320px', a
   await expect(page.locator('.prose > p').first()).toBeInViewport();
 });
 
+test('adjacent footnotes have separate tap areas and return to the chosen reference', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/shelf/blindsight/');
+  await fontsReady(page);
+  const refs = page.locator('[data-footnote-ref]');
+  const boxes = await refs.evaluateAll(links => links.slice(0, 3).map(el => el.getBoundingClientRect().toJSON()));
+  for (const [i, box] of boxes.entries()) {
+    expect(box.width).toBeGreaterThanOrEqual(24);
+    expect(box.height).toBeGreaterThanOrEqual(24);
+    if (i && box.top === boxes[i - 1].top) expect(box.left).toBeGreaterThanOrEqual(boxes[i - 1].right);
+  }
+  // Two passages point to note 1. The second arrow should return to the second passage.
+  const repeated = page.locator('[data-footnote-ref][href="#user-content-fn-1"]');
+  await repeated.nth(1).tap();
+  const note = page.locator('[data-footnotes] li:target');
+  await expect(note).toBeInViewport();
+  await expect(note).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await note.locator('[data-footnote-backref]').nth(1).tap();
+  await expect(repeated.nth(1)).toBeInViewport();
+  await expect(page.locator(':target')).toHaveId(await repeated.nth(1).getAttribute('id'));
+});
+
+test('reading log dates stay beside titles except on narrow screens', async ({ page }) => {
+  await page.goto('/shelf/#reading-log');
+  await fontsReady(page);
+  const entry = page.locator('.reading-log-entry').first();
+  for (const width of [320, 375, 376, 390, 1024]) {
+    await page.setViewportSize({ width, height: 800 });
+    const date = await entry.locator('.reading-log-date').boundingBox();
+    const book = await entry.locator('.reading-log-book').boundingBox();
+    if (width < 376) {
+      expect(book.y).toBeGreaterThanOrEqual(date.y + date.height);
+      expect(book.width).toBeCloseTo((await entry.boundingBox()).width, 0);
+    } else {
+      expect(book.x).toBeGreaterThan(date.x + date.width);
+      expect(book.y).toBeLessThan(date.y + date.height);
+    }
+  }
+});
+
+test('a quotation between paragraphs has even spacing', async ({ page }) => {
+  await page.goto('/posts/impact/');
+  await fontsReady(page);
+  const quote = page.locator('.prose > p + blockquote:not(.callout):has(+ p)').first();
+  const [above, below] = await quote.evaluate(el => {
+    const box = el.getBoundingClientRect();
+    return [box.top - el.previousElementSibling.getBoundingClientRect().bottom,
+      el.nextElementSibling.getBoundingClientRect().top - box.bottom];
+  });
+  expect(above).toBeGreaterThan(0);
+  expect(below).toBeCloseTo(above, 0);
+});
+
+test('Word Garden labels and focused tooltips fit on small screens', async ({ page }) => {
+  await page.goto('/');
+  await fontsReady(page);
+  const days = page.locator('.word-garden-plot[tabindex]');
+  for (const day of [days.first(), days.last()]) {
+    await day.focus();
+    await expect(day.locator('.word-garden-tooltip')).toHaveCSS('opacity', '1');
+  }
+  await fits(page, '.word-garden-tooltip, .word-garden-month:not(:empty), .word-garden-weekdays span:not(:empty)');
+});
+
 test('ranker fits at 320px through entry, comparison and results', async ({ page }) => {
   const button = name => page.getByRole('button', { name, exact: true });
   const name = 'W'.repeat(50);

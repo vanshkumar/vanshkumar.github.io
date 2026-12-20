@@ -36,7 +36,7 @@ function trendChart(timelines,field,labels,c,limits=[]) {
   const title=field==='pages'?c.pages:c.completions;
   const value=(j,i)=>series[j][i]?.value===null?'—':number(series[j][i]?.value??0);
   const points=run=>run.map(p=>`${p.x*10},${100-p.y}`).join(' ');
-  return `<figure class="stats-trend stats-trend-${field}${periods.length>8?' stats-trend-dense':''}" data-trend-chart>
+  return `<figure class="stats-trend stats-trend-${field}${periods.length>6?' stats-trend-dense':''}" data-trend-chart>
     <figcaption><span class="stats-trend-title">${e(title)}</span><span class="stats-trend-readout"><span data-trend-period>${e(periods[selected].label)}</span>${series.map((_,j)=>`<span class="stats-trend-value stats-series-${j}">${labels[j]?`<span class="stats-trend-year">${e(labels[j])}</span>`:''}<strong data-trend-value>${value(j,selected)}</strong></span>`).join('')}</span></figcaption>
     <div class="stats-trend-plot" role="group" aria-label="${e(title)}">
       ${ticks.map(tick=>`<span class="stats-trend-grid" style="bottom:${tick.position}%" aria-hidden="true"><span>${number(tick.value)}</span></span>`).join('')}

@@ -548,6 +548,17 @@ h3 {
   background: #edf3ec;
 }
 
+/* Grid-item margins don't collapse. Let the quote supply the whole gap. */
+.prose > blockquote:not(.callout) + :is(p, blockquote:not(.callout)) {
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .prose blockquote:not(.callout) {
+    padding-inline: 0.85rem;
+  }
+}
+
 .prose blockquote > *,
 .prose details.callout > * {
   margin: 0;
@@ -824,8 +835,6 @@ h3 {
 .word-garden-weekdays span {
   align-self: center;
   padding-right: 0.15rem;
-  color: #9d9588;
-  font-size: 0.48rem;
   line-height: 1;
   text-align: right;
 }
@@ -838,16 +847,16 @@ h3 {
 .word-garden-month {
   position: absolute;
   top: -1.05rem;
-  left: 0;
-  color: #8d866f;
-  font-size: 0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
   line-height: 1;
   white-space: nowrap;
 }
 
-.word-garden-week:nth-last-child(-n + 2) .word-garden-month {
+.word-garden-week:last-child .word-garden-month {
   left: auto;
   right: 0;
+  transform: none;
 }
 
 .word-garden-plot {
@@ -917,18 +926,19 @@ h3 {
   display: grid;
   gap: 0.08rem;
   width: max-content;
+  max-width: min(11rem, 55cqi);
   padding: 0.38rem 0.5rem 0.42rem;
   border: 1px solid rgba(73, 65, 52, 0.16);
   border-radius: 0.38rem;
   background: #fffdf7;
   box-shadow: 0 0.32rem 0.9rem rgba(38, 31, 20, 0.16);
   color: #4f463a;
-  font-size: 0.59rem;
+  font-size: 0.75rem;
   line-height: 1.25;
   letter-spacing: 0;
   text-align: left;
   text-transform: none;
-  white-space: nowrap;
+  text-wrap: balance;
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, 0.15rem);
@@ -937,8 +947,7 @@ h3 {
 
 .word-garden-tooltip strong {
   color: var(--accent-dark);
-  font-size: 0.64rem;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .word-garden-tooltip span {
@@ -979,10 +988,6 @@ h3 {
   flex-wrap: wrap;
   gap: 0.32rem;
   margin: 0.15rem 0 0;
-  color: #91897b;
-  font-size: 0.56rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .word-garden-legend-cells {
@@ -1745,7 +1750,7 @@ h3,
     padding: 0.3rem 0.35rem 0.3rem var(--indent);
     border-left: 1px solid var(--border);
     text-decoration: none;
-    color: var(--muted);
+    color: var(--small-ink);
     outline-offset: -2px;
   }
 
@@ -1774,7 +1779,7 @@ h3,
     border: 0;
     border-radius: 50%;
     background: transparent;
-    color: var(--muted);
+    color: var(--small-ink);
     cursor: pointer;
     outline-offset: -5px;
   }
@@ -1822,6 +1827,56 @@ h3,
 
   .article-contents + .prose > .review-toc {
     display: none;
+  }
+
+  /* Keep the marker inline so it wraps with the word it annotates. */
+  .prose a[data-footnote-ref] {
+    padding: 0.08rem 0.2rem;
+    font: 600 0.75rem/1 var(--sans);
+    font-variant-numeric: tabular-nums;
+    outline-offset: 0;
+    transition: none;
+  }
+
+  .prose a[data-footnote-backref] {
+    display: inline-block;
+    min-width: 1.25rem;
+    text-align: center;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .prose a[data-footnote-ref],
+  .prose [data-footnotes] > ol > li {
+    scroll-margin-top: min(20vh, 6rem);
+  }
+
+  .prose a[data-footnote-ref]:target {
+    background: var(--accent) padding-box;
+    color: var(--bg);
+    border-radius: 0.25rem;
+    text-decoration: none;
+  }
+
+  .prose [data-footnotes] > ol > li:target {
+    background-color: #e1eddc;
+    box-shadow: 0 0 0 0.2rem #e1eddc;
+    border-radius: 0.12rem;
+  }
+}
+
+@media screen and (any-pointer: coarse), screen and (max-width: 48em) {
+  /* Enlarge the tap area without increasing the distance between lines. */
+  .prose a[data-footnote-ref] {
+    border: solid transparent;
+    border-width: 0.2rem 0.3rem;
+    margin-inline: -0.1rem;
+  }
+
+  .prose a[data-footnote-backref] {
+    min-width: 1.4rem;
+    line-height: 1.4rem;
+    margin-block: -0.3rem;
   }
 }
 
@@ -1912,7 +1967,7 @@ h3,
     inset-inline-start: calc(100% + 2.25rem);
     inline-size: min(15rem, calc((100vw - 100%) / 2 - 4rem));
     margin: 0;
-    color: var(--muted);
+    color: var(--small-ink);
     font-size: 0.82rem;
     line-height: 1.55;
     overflow-wrap: anywhere;
@@ -2063,6 +2118,13 @@ h3,
   }
 }
 
+@media (width < 23.5em) {
+  .reading-log-entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+}
+
 .shelf-cover {
   border-color: var(--border);
   border-radius: 0.15rem;
@@ -2160,9 +2222,9 @@ h3,
 
 .word-garden-weekdays span,
 .word-garden-month,
-.word-garden-tooltip,
 .word-garden-legend {
-  color: var(--muted);
+  color: var(--small-ink);
+  font-size: 0.6875rem;
   font-family: var(--sans);
 }
 
@@ -2193,22 +2255,17 @@ h3,
   background: var(--bg);
   box-shadow: 0 0.25rem 0.75rem rgba(40, 35, 30, 0.12);
   color: var(--text);
-}
-
-.word-garden-tooltip strong {
-  color: var(--accent-dark);
+  font-family: var(--sans);
 }
 
 .word-garden-tooltip span {
-  color: var(--muted);
+  color: var(--small-ink);
 }
 
 .word-garden-legend {
   justify-content: flex-start;
   margin-top: 0.3rem;
-  font-size: 0.55rem;
   letter-spacing: 0.01em;
-  text-transform: none;
 }
 
 .word-garden-cell-level-1 { background: #dce6d9; }

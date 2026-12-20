@@ -75,7 +75,7 @@ test('Annual Review follows adjacent headings and keeps the current link visible
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/posts/2025-annual-review/');
   await fontsReady(page);
-  const headings = page.locator('.prose > :is(h2, h3, h4)[id]');
+  const headings = page.locator('.prose > :is(h2, h3, h4, h5)[id]');
   const hashes = await headings.evaluateAll(nodes => nodes.map(h => '#' + encodeURIComponent(h.id)));
   const items = page.locator(links);
   await expect(items).toHaveCount(hashes.length);
@@ -100,7 +100,7 @@ test('third-level links fold independently and follow the active section', async
   await fontsReady(page);
   const nav = page.locator(outline);
   // Derive fragments from the article so editing a heading doesn't break the test.
-  const [parentHash, childHash, siblingHash] = await page.locator('.prose > :is(h2, h3, h4)[id]').evaluateAll(headings => {
+  const [parentHash, childHash, siblingHash] = await page.locator('.prose > :is(h2, h3, h4, h5)[id]').evaluateAll(headings => {
     const child = headings.findIndex(h => h.tagName === 'H4');
     const sibling = headings.slice(child + 1).find(h => h.tagName === 'H3');
     return [headings[child - 1], headings[child], sibling].map(h => '#' + encodeURIComponent(h.id));
@@ -144,6 +144,38 @@ test('third-level links fold independently and follow the active section', async
   await parent.click();
   await aligned(page, parentHash);
   await expect(child).toBeVisible();
+});
+
+test('H5 links fold under H4 and stay visible when their group reopens', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 420 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  // Exercise a long nested group without depending on the in-progress review's headings.
+  await page.route('**/posts/2025-annual-review/', async route => {
+    const response = await route.fetch();
+    const questions = Array.from({ length: 12 }, (_, i) => `<h5 id="question-${i}">Question ${i}</h5>`).join('');
+    await route.fulfill({ response, body: (await response.text()).replace('</h4>', '</h4>' + questions) });
+  });
+  await page.goto('/posts/2025-annual-review/');
+  await fontsReady(page);
+  const nav = page.locator(outline);
+  const outer = nav.locator('button').first();
+  const inner = nav.locator('.contents-children button').first();
+  const hash = '#question-11';
+  const last = nav.locator(`a[href="${hash}"]`);
+  await expect(inner).toBeHidden();
+  await outer.click();
+  await expect(last).toBeHidden();
+  await inner.click();
+  await last.click();
+  await aligned(page, hash);
+  await page.reload();
+  await fontsReady(page);
+  await aligned(page, hash);
+  await inner.click();
+  await expect(last).toBeHidden();
+  await expect(nav.locator('.contents-children .contents-row a').first()).toHaveAttribute('aria-current', 'location');
+  await inner.click();
+  await aligned(page, hash);
 });
 
 test('Contents switches between a collapsed inline list and the sticky margin', async ({ page }) => {

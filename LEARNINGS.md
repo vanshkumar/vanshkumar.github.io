@@ -2,6 +2,16 @@
 
 ## What Has Worked
 
+**[2026-12-20] — Nested sections in the Annual Review**
+- Observation: The five H5 questions under “My answers” sit inside two folds. At 1280×420, manually reopening the inner group left the last highlighted question below the sidebar until the next scroll event.
+- Action: Resolve the inner fold before its parent. When reopening the active group, check the highlighted link’s position within the sidebar. Use a long H5 group in the browser test so edits to the 2026 review keep the case covered.
+- Confidence: high
+
+**[2026-12-20] — Article heading and list spacing**
+- Observation: The original “Very detailed notes” H4 was only 0.88px larger than regular body text. Nested bullets had no top margin, while siblings had 0.45rem.
+- Action: Keep the bold serif H4 and semibold sans-serif H5 visually distinct. Check the March entry in the 2026 review when changing list spacing, including the gap between the parent bullet and its first nested list.
+- Confidence: high
+
 **[2026-12-20] — Refreshing Shelf Wrapped downloads**
 - Observation: The December 13 standalone HTML and poster still showed 41 books after the live recap picked up the December 16 reread. The offline page embeds the built reading log, fonts and poster script.
 - Action: Rebuild the standalone file from `dist/shelf/2026/index.html` after log changes. Check its rows against the log with networking disabled, then use its Save poster button to regenerate the matching PNG.

@@ -543,7 +543,8 @@ h3 {
   margin-top: 0.5rem;
 }
 
-.prose li + li {
+.prose li + li,
+.prose li > :is(ul, ol) {
   margin-top: 0.45rem;
 }
 
@@ -745,7 +746,7 @@ h3 {
   margin-top: 0.65rem;
 }
 
-.prose:has(.review-toc) :is(h2, h3, h4) {
+.prose:has(.review-toc) :is(h2, h3, h4, h5) {
   scroll-margin-top: 1.5rem;
 }
 
@@ -1715,14 +1716,20 @@ h3,
 
 .prose h4 {
   margin-top: 2rem;
-  font-family: var(--serif);
-  font-size: 1.05rem;
-  font-weight: 400;
-  line-height: 1.35;
+  font: 700 1.1rem/1.35 var(--serif);
+}
+
+.prose h5 {
+  margin-top: 1.65rem;
+  font: 600 1rem/1.4 var(--sans);
 }
 
 .prose h4 + * {
   margin-top: 0.9rem;
+}
+
+.prose h5 + * {
+  margin-top: 0.65rem;
 }
 
 .article > .prose {
@@ -1824,6 +1831,14 @@ h3,
     padding-left: calc(3 * var(--indent));
   }
 
+  .article-contents .contents-children button {
+    margin-left: calc(1px + var(--indent));
+  }
+
+  .article-contents .contents-children .contents-children a {
+    padding-left: calc(4 * var(--indent));
+  }
+
   .article-contents a[aria-current] {
     color: var(--link-hover);
     border-color: currentColor;
@@ -1835,7 +1850,7 @@ h3,
     text-decoration: underline;
   }
 
-  .article-contents + .prose > :is(h2, h3, h4) {
+  .article-contents + .prose > :is(h2, h3, h4, h5) {
     scroll-margin-top: 2.25rem;
   }
 

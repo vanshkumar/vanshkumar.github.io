@@ -25,7 +25,7 @@ function addBranch(list: HTMLElement, parent: HTMLAnchorElement, index: number, 
 
 export function addArticleContents(prose: HTMLElement) {
   // Direct children exclude headings in footnotes, quotes and folded callouts.
-  const headings = Array.from(prose.querySelectorAll<HTMLElement>(':scope > :is(h2, h3, h4)[id]'))
+  const headings = Array.from(prose.querySelectorAll<HTMLElement>(':scope > :is(h2, h3, h4, h5)[id]'))
     .filter((heading) => heading.id && heading.textContent?.trim());
   if (headings.length < 3) return;
 
@@ -50,28 +50,33 @@ export function addArticleContents(prose: HTMLElement) {
   nav.append(list);
 
   const branches: Branch[] = [];
-  let container: HTMLElement = list;
+  // Keep H2 and H3 visible. Each deeper level belongs to the preceding parent.
+  const containers: HTMLElement[] = [];
   const links = headings.map((heading, index) => {
     const link = document.createElement('a');
     link.href = '#' + encodeURIComponent(heading.id);
     link.textContent = heading.textContent!.trim();
-    if (heading.tagName === 'H3') link.className = 'subsection';
-    if (heading.tagName !== 'H4') container = list;
+    const level = Number(heading.tagName[1]);
+    if (level === 3) link.className = 'subsection';
+    containers.length = level + 1;
+    const container = containers[level] ?? list;
 
-    // The page title takes H1, so the third level of an article renders as H4.
-    if (heading.tagName === 'H3' && headings[index + 1]?.tagName === 'H4') {
-      const branch = addBranch(list, link, index, label);
+    if (level >= 3 && headings[index + 1]?.tagName === 'H' + (level + 1)) {
+      const branch = addBranch(container, link, index, label);
       branches.push(branch);
       branch.toggle.addEventListener('click', () => {
         branch.manual = branch.children.hidden;
-        showCurrent();
+        const active = showCurrent();
+        if (active && branch.children.contains(active)) keepVisible(active);
       });
-      container = branch.children;
+      containers[level + 1] = branch.children;
     } else {
       container.append(link);
     }
     return link;
   });
+  // Resolve a folded inner group to its parent before checking the outer group.
+  branches.reverse();
   prose.before(nav);
 
   function currentSection(top: number) {
@@ -126,10 +131,16 @@ export function addArticleContents(prose: HTMLElement) {
     current = index;
     const link = showCurrent();
 
-    // Scroll only the outline when a long list would hide the current link.
     if (!link || index === 0) {
       nav.scrollTop = 0;
-    } else if (link.offsetTop < nav.scrollTop) {
+    } else {
+      keepVisible(link);
+    }
+  }
+
+  // Scroll only the outline when a long list would hide the current link.
+  function keepVisible(link: HTMLAnchorElement) {
+    if (link.offsetTop < nav.scrollTop) {
       nav.scrollTop = link.offsetTop;
     } else if (link.offsetTop + link.offsetHeight > nav.scrollTop + nav.clientHeight) {
       nav.scrollTop = link.offsetTop + link.offsetHeight - nav.clientHeight;

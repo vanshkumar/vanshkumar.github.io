@@ -64,7 +64,7 @@ Ugh that was a painful exercise.
 
 How am I complicit in creating the conditions that lead to what I say I don't want? I mean.. I do these things some of the time today. I certainly hop around without committing, don't show all of myself, and be not in-the-world at times. Clear pointers at what to change.
 
-### Given who you are, what life is sufficient?
+#### Given who you are, what life is sufficient?
 
 Evidence:
 - Early 2025 my [[Terminal|terminal values ranking]] was: curiosity, spirit of mischief, telos, a psychologically rich life, isothymia
@@ -74,7 +74,7 @@ So there have been some shifts in the last year and a half. Given who I am now, 
 
 > Enough is getting to give love & open myself up to receive love. It is knowing that no achievement, money, or recognition will quell my deepest fears. Enough is having the space & time to stay passionate and healthy. It's getting to ask the question at all. Enough means my family's future is considered. It is getting to share my abundance with others. It's getting to spend time with those closest to me & have meaningful conversations with them. Enough is knowing I have *so* many friends who would gladly open their door to help my family if we needed it.
 
-### What am I really afraid of?
+#### What am I really afraid of?
 
 > **Success:** What if I'm not a good husband or father? What if I'm not smart, resourceful, courageous enough?
 > **Money:** What if I can't make money to support my family?
@@ -82,11 +82,11 @@ So there have been some shifts in the last year and a half. Given who I am now, 
 > **Belonging:** Will I still be loved if I am myself? Will others hurt me if I let them love me?
 > **Happiness:** What if I am not actually happy living the life I say I want?
 
-### Fill in the sentence
+#### Fill in the sentence
 
 > The work I get paid for may shift over time, and it may or may not involve the things that I want to keep doing. But what I want to keep doing, such as helping others grow, letting my mind play, teaching, and having meaningful conversations, is worth fighting for.
 
-### Who do I want to serve?
+#### Who do I want to serve?
 
 I wrote a [Substack note](https://substack.com/@lunchwithav/note/c-259773892) in May which answers this I think:
 > My favorite kinds of people care about their work a lot, are curious, and work hard. But tend not to be ambitious in the “trying to start a billion dollar company” sense. People who love idly pondering things and pursuing engaging ideas, but not trying to maximize efficiency. Self driven and chill at the same time.

@@ -2,6 +2,11 @@
 
 ## What Has Worked
 
+**[2026-12-20] — Refreshing Shelf Wrapped downloads**
+- Observation: The December 13 standalone HTML and poster still showed 41 books after the live recap picked up the December 16 reread. The offline page embeds the built reading log, fonts and poster script.
+- Action: Rebuild the standalone file from `dist/shelf/2026/index.html` after log changes. Check its rows against the log with networking disabled, then use its Save poster button to regenerate the matching PNG.
+- Confidence: high
+
 **[2026-12-20] — Inline article contents on narrow screens**
 - Observation: The 2025 Annual Review has a hand-written contents list, and three articles start with an H2 whose top margin stacks with the space under the inline outline. The desktop scroll tracker also needs a width check now that the narrow outline has a visible summary.
 - Action: Keep the generated nav next to the prose and hide the old list only when the generated one is present on screen. Below 80em, reset the first visible block’s top margin and let the native disclosure stay open on jumps so Back returns to the selected link.
@@ -10,6 +15,11 @@
 **[2026-12-20] — Left-hand outline arrows**
 - Observation: The 1.6rem subsection indent fits a 28px toggle. Using that space for the smaller arrow keeps expandable labels aligned with their siblings and lets the 2025 Annual Review’s longer labels fit on one line.
 - Action: Keep the button before its link in the same grid cell, aligned to the first line. Keep the row unpositioned so link offsets for scrolling stay relative to the sticky outline.
+- Confidence: high
+
+**[2026-12-20] — Verifying a Shelf Wrapped release**
+- Observation: Vault backup `79d934f` included the entire Shelf Wrapped implementation, including the Astro route and font dependencies. The live recap subsequently showed 42 completions and the 41 originally authored awards.
+- Action: For a delayed publish request, compare the live `data-read-id` sequence with the year's chronological log and check the link from Shelf before pushing. Award count is independent of completion count.
 - Confidence: high
 
 **[2026-12-20] — Keyboard focus when the outline folds**

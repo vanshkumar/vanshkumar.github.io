@@ -2,6 +2,11 @@
 
 ## What Has Worked
 
+**[2026-12-20] — Paragraph endings in long reads**
+- Observation: At 390px in Chrome, `text-wrap: pretty` reduced one-word final lines from 181 to 56 across 955 ordinary paragraphs in Posts, Notes, logs and Shelf notes. The total stayed at 6,534 lines. The phone test used the site's Caslon fixture and excluded paragraphs with forced breaks, footnote markers, images or math.
+- Action: For future wrapping comparisons, count the last two words across inline markup and check the same paragraphs after the fonts load. Use the opening of “Is intrinsic motivation real?” in Virtue should stay its own reward to see the effect on a paragraph with a link and bold text.
+- Confidence: high
+
 **[2026-12-20] — Measuring the Shelf grid in Chrome**
 - Observation: On GitHub Actions, separate Playwright measurements during the smooth scroll to `/shelf/#reading-log` put the first title about 183px above the bottom of its own date. The local run missed this timing issue.
 - Action: For layout checks, open `/shelf/` without the fragment and read each date and title together in one `evaluateAll` call. This also lets the test check every log entry at each width.

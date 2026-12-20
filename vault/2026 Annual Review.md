@@ -37,6 +37,7 @@ Questions to think about:
 Ahead of doing this, I did a re-read along with Kathy of The Pathless Path. It hit *so* differently compared to my first read in early 2024. Way better than I remember. I don't think I viscerally felt most of the ideas in the book until now.
 
 ### Questions from the book I want to think through
+
 1. How are you complicit in creating the conditions you say you don’t want?
 	- Write a description of the person you don't want to be, and brainstorm actions that might create that outcome
 2. Given who you are, what life is sufficient?
@@ -99,18 +100,19 @@ Part of the reason I feel drawn to working with kids is that they often fit this
 
 ### Other quotes I like
 
-> I became more optimistic not because I started to write better or was right, but because I stopped hiding. I led with my curiosity, vulnerability, and passion and it immediately attracted the kind of people I wanted to meet.
+> I became more optimistic not because I started to write better or was right, but because **I stopped hiding**. I led with my curiosity, vulnerability, and passion and it immediately attracted the kind of people I wanted to meet.
 
 > I embraced three guiding principles:
+> 
 > Find ways to give without expectation of anything in return.
+> 
 > Be willing to receive gifts in any form and on any timeline.
+> 
 > Be open to being wrong about all of this and adjust my approach as necessary.
 
-> Being a recipient of this encouragement has inspired me to create a rule for myself: Anytime I consume something from an individual that inspires me, I have to send them a note to let them know. Creating and sharing in public takes an incredible amount of courage, and I remember how awkward and scared I was at the beginning of my journey. It’s easy to tell people what they got wrong but much harder to say “I love what you are doing. I hope you keep going and let me know if I can help.”
+> Being a recipient of this encouragement has inspired me to create a rule for myself: **Anytime I consume something from an individual that inspires me, I have to send them a note to let them know**. Creating and sharing in public takes an incredible amount of courage, and I remember how awkward and scared I was at the beginning of my journey. It’s easy to tell people what they got wrong but much harder to say “I love what you are doing. I hope you keep going and let me know if I can help.”
 
-> I have bold aspirations. They may not be legible, measurable, or understandable to you, but they give my life a direction and a purpose. In sum, the goal of being on this path is: Being able to get to a state of being where I can spend almost all my time helping, supporting, and inspiring others to do great things with their lives.
-
-> Early on in my journey, I realized that my entire goal was to stay on the pathless path indefinitely. This is what author James Carse calls the “infinite game”: “A finite game is played for the purpose of winning, an infinite game for the purpose of continuing the play.”⁠2 By working backward, I realized that the biggest risks for me are spending my time doing things that undermine my ability to stay optimistic and energized, and obviously, running out of money. This is why I’ve spent so much time focusing on creating the conditions for success and lowering my risk of failure, rather than aiming at success itself. Almost everyone who stays on the pathless path eventually adopts a similar approach. The reason? The longer you stay on the path, the higher your odds you’ll be able to sustain it over the long term. People come to realize that the challenge is not to find work to pay the bills but instead to **have time to keep taking chances and exploring opportunities to find the things worth committing to over the long term.**
+> Early on in my journey, I realized that my entire goal was to stay on the pathless path indefinitely. This is what author James Carse calls the “infinite game”: “A finite game is played for the purpose of winning, an infinite game for the purpose of continuing the play.”⁠2 By working backward, I realized that **the biggest risks for me are spending my time doing things that undermine my ability to stay optimistic and energized, and obviously, running out of money.** This is why I’ve spent so much time focusing on creating the conditions for success and lowering my risk of failure, rather than aiming at success itself. Almost everyone who stays on the pathless path eventually adopts a similar approach. The reason? The longer you stay on the path, the higher your odds you’ll be able to sustain it over the long term. People come to realize that the challenge is not to find work to pay the bills but instead to **have time to keep taking chances and exploring opportunities to find the things worth committing to over the long term.**
 
 ## 12/15 thoughts
 

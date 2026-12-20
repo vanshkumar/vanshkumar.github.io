@@ -870,6 +870,11 @@
 
 ## Patterns and Preferences
 
+**[2026-12-20] — Feeling my feelings journal entries**
+- Observation: Grouping the entries under `## 2026` let all 13 month/day dates render as H3s with distinct section links. Astro removes the slash from each fragment, so `11/17` links to `#1117`.
+- Action: In this post, start each year with an H2, then use `### M/D` for each entry and a blank line before its capitalized opening paragraph.
+- Confidence: high
+
 **[2026-12-14] — Annual review mentorship references**
 - Observation: Vansh revised both the August and November mentorship entries in the 2026 Annual Review to describe participation using group counts.
 - Action: Keep those references at the group level when condensing the timeline into the review.

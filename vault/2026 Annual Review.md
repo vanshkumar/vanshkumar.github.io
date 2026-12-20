@@ -2,7 +2,7 @@
 slug: 2026-annual-review
 title: 2026 Annual Review
 date: 2026-12-09
-lastmod: 2026-12-18
+lastmod: 2026-12-20
 type: post
 description: it's december??
 ---
@@ -34,7 +34,9 @@ Questions to think about:
 
 ## Pathless Path
 
-Ahead of doing this, I did a re-read along with Kathy of The Pathless Path. Some questions from the book that I want to think through:
+Ahead of doing this, I did a re-read along with Kathy of The Pathless Path. It hit *so* differently compared to my first read in early 2024. Way better than I remember. I don't think I viscerally felt most of the ideas in the book until now.
+
+### Questions from the book I want to think through
 1. How are you complicit in creating the conditions you say you don’t want?
 	- Write a description of the person you don't want to be, and brainstorm actions that might create that outcome
 2. Given who you are, what life is sufficient?
@@ -52,7 +54,43 @@ Ahead of doing this, I did a re-read along with Kathy of The Pathless Path. Some
 	- "The work I get paid for may shift over time, and it may or may not involve the things that I want to keep doing. But what I want to keep doing, such as mentoring young people, writing, teaching, sharing ideas, connecting people, and having meaningful conversations, is worth fighting for."
 5. Who do I want to serve? Describe them in detail
 
-Other quotes I like:
+### My answers
+
+#### Who do you not want to be in 10 years?
+
+> Vansh is 41 years old, and hops around projects & people without committing to one effort. He keeps questioning his decisions rather than acting to get real information. Although he has a very loving family, he holds back part of himself with them. He does not feel known or seen, like he is contributing meaningfully to the world, & knows it is his own fault. He is isolated from those closest to him. He does work he doesn't love to pay the bills. He daydreams rather than lives in the world.
+
+Ugh that was a painful exercise.
+
+How am I complicit in creating the conditions that lead to what I say I don't want? I mean.. I do these things some of the time today. I certainly hop around without committing, don't show all of myself, and be not in-the-world at times. Clear pointers at what to change.
+
+### Given who you are, what life is sufficient?
+
+Evidence:
+- Early 2025 my [[Terminal|terminal values ranking]] was: curiosity, spirit of mischief, telos, a psychologically rich life, isothymia
+- Late 2026 my core values ranking (from Schalfman annual review): passion, loving, health, curiosity, humor
+
+So there have been some shifts in the last year and a half. Given who I am now, this is how I would define "enough":
+
+> Enough is getting to give love & open myself up to receive love. It is knowing that no achievement, money, or recognition will quell my deepest fears. Enough is having the space & time to stay passionate and healthy. It's getting to ask the question at all. Enough means my family's future is considered. It is getting to share my abundance with others. It's getting to spend time with those closest to me & have meaningful conversations with them. Enough is knowing I have so many friends who would gladly open their door to help my family.
+
+### What am I really afraid of?
+
+> **Success:** What if I'm not a good husband or father? What if I'm not smart, resourceful, courageous enough?
+> **Money:** What if I can't make money to support my family?
+> **Health:** What happens if I get sick[^~remote]?
+> **Belonging:** Will I still be loved if I am myself?
+> **Happiness:** What if I am not actually happy living the life I say I want?
+
+### Fill in the sentence
+
+> The work I get paid for may shift over time, and it may or may not involve the things that I want to keep doing. But what I want to keep doing, such as helping others grow, letting my mind play, and having meaningful conversations, is worth fighting for.
+
+### Who do I want to serve?
+
+
+
+### Other quotes I like
 
 > I became more optimistic not because I started to write better or was right, but because I stopped hiding. I led with my curiosity, vulnerability, and passion and it immediately attracted the kind of people I wanted to meet.
 
@@ -214,3 +252,6 @@ What bubbles to the top after going through my detailed notes below?
 	- SD timeshare trip with tons of rain (sad!)
 	- Another coaching call with Drew => should I do 1:1 coaching w him or Great Decisions?
 	- Friends (Ev bday, friendsmas)
+
+
+[^~remote]: I struggle most with even imagining this one as I have thankfully never had a truly debilitating sickness

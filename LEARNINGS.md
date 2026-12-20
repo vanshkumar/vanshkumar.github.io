@@ -2,6 +2,31 @@
 
 ## What Has Worked
 
+**[2026-12-20] — Previewing article type and both margins together**
+- Observation: The larger reading text starts at 48em, while the margin layout starts at 80em. At 1440px, the 2026 Annual Review showed 19.36px prose alongside a 14.08px outline and 14.43px sidenotes.
+- Action: Use the 2026 Annual Review at 1440px to compare all three sizes together. Check the intermediate width separately for larger prose with inline Contents and endnotes.
+- Confidence: high
+
+**[2026-12-20] — Checking reading size at the full article width**
+- Observation: At 1440px, using 1.1rem Libre Caslon Text in the 710px column reduced the median full line in Posts and Notes from 83 to 76 characters. All 46 margin notes stayed in the margin. The Shelf overview, Stats and poems kept their own sizing through the layout’s `proseClass` prop.
+- Action: Use the default `reading-prose` class for long-form pages. When changing its size, compare full paragraph lines after the fonts load and check the margin notes alongside them.
+- Confidence: high
+
+**[2026-12-20] — Linking to local Astro previews**
+- Observation: With this repository’s `trailingSlash: 'never'`, Astro preview returned 404 for `/posts/impact/` and served the built article at `/posts/impact`. The browser test server accepts both.
+- Action: Share extensionless preview links without a final slash and verify them against the running Astro server.
+- Confidence: high
+
+**[2026-12-20] — Tracing extra space on Posts and Notes**
+- Observation: The built canonical Posts and Notes also contain the `body` rule from `RedirectLayout.astro`. Its `3rem 1.25rem` padding adds 53px above the masthead and 22px on either side. At 320px, Impact had 246px of prose width while Now had 290px. Both passed the horizontal overflow check.
+- Action: Compare computed body padding and prose bounds on a Post, a Note and Now at 320px and 680px. Scope redirect padding to a redirect-only class when addressing this, and keep one shared gutter through tablet widths.
+- Confidence: high
+
+**[2026-12-20] — Detecting split totals in Shelf Stats**
+- Observation: At 320px the 2026 estimated page total put the final zero of 12,250 on a second line despite matching scroll and client widths. One label and value per row held both the 2026 and All time totals on single lines in a browser preview.
+- Action: Check the rendered line count of each `.stats-summary dd` with a five-digit total, including its thousands separator, when testing narrow Stats layouts.
+- Confidence: high
+
 **[2026-12-20] — Nested sections in the Annual Review**
 - Observation: The five H5 questions under “My answers” sit inside two folds. At 1280×420, manually reopening the inner group left the last highlighted question below the sidebar until the next scroll event.
 - Action: Resolve the inner fold before its parent. When reopening the active group, check the highlighted link’s position within the sidebar. Use a long H5 group in the browser test so edits to the 2026 review keep the case covered.

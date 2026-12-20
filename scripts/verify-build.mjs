@@ -253,10 +253,19 @@ expectedWritingLinks.forEach((link) => {
   });
 });
 
+const headerDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
 fs.readdirSync(writingRoot).filter((name) => name.endsWith('.md')).forEach((name) => {
   const { data } = matter(fs.readFileSync(path.join(writingRoot, name), 'utf8'));
   const slug = name.replace(/\.md$/, '');
   const target = canonicalWritingPath({ slug, data });
+  const header = htmlFor(target).match(/<header class="article-header[^"]*">([\s\S]*?)<\/header>/)?.[1] ?? '';
+  const dates = [data.date, data.lastmod].filter(Boolean).map((date) => headerDate.format(new Date(date)));
+  assert.match(header, /<a class="article-kind" href="[^"]+">[^<]+<\/a>\s*<h1>/, `${slug}: link the writing kind above the title`);
+  assert.equal(
+    header.match(/<p class="meta">([^<]*)<\/p>/)?.[1] ?? '',
+    [...new Set(dates)].join(' – '),
+    `${slug}: header metadata should show only distinct dates`
+  );
   for (const tag of writingRedirectTags(data)) {
     const normalizedTag = normalizeWikiTarget(tag).replace(/\//g, '-');
     if (normalizedTag) redirect(`/terrain/${normalizedTag}/${slug}`, target);

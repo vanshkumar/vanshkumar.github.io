@@ -14,21 +14,19 @@ const {
   showDateRange = false,
   showHeaderDivider = true,
   showReply = false,
-  proseClass
+  proseClass = 'reading-prose'
 } = Astro.props;
 const formatHeaderDate = (value) =>
   new Intl.DateTimeFormat('en-US', {
     dateStyle: 'medium',
     timeZone: 'UTC'
   }).format(value);
-const startDate = date ?? (showDateRange ? lastUpdated : null);
-const endDate = showDateRange ? lastUpdated ?? startDate : null;
-const formattedDate = startDate
-  ? showDateRange && endDate
-    ? `${formatHeaderDate(startDate)} – ${formatHeaderDate(endDate)}`
-    : formatHeaderDate(startDate)
-  : null;
-const meta = [formattedDate, kind].filter(Boolean).join(' | ');
+const published = date ? formatHeaderDate(date) : null;
+const updated = showDateRange && lastUpdated ? formatHeaderDate(lastUpdated) : null;
+const formattedDate = published && updated && published !== updated
+  ? `${published} – ${updated}`
+  : published ?? updated;
+const meta = [formattedDate, kindHref ? null : kind].filter(Boolean).join(' | ');
 const formattedLastUpdated = lastUpdated
   ? new Intl.DateTimeFormat('en-CA', {
       year: 'numeric',

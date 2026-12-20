@@ -23,12 +23,12 @@ const canonicalUrl = new URL(target, Astro.site ?? Astro.url.origin);
     <meta property="og:url" content={canonicalUrl} />
     <title>{resolvedTitle}</title>
     <style>
-      body { margin: 0; padding: 3rem 1.25rem; background: #fffdfa; color: #28231e; font-family: Georgia, serif; }
+      .redirect-page { margin: 0; padding: 3rem 1.25rem; background: #fffdfa; color: #28231e; font-family: Georgia, serif; }
       p { max-width: 42rem; margin: 0 auto; }
       a { color: #315c39; text-underline-offset: .17em; }
     </style>
   </head>
-  <body>
+  <body class="redirect-page">
     <p>
       {message} {siteCopy.redirects.destinationConnector} <a href={target}>{target}</a>.
     </p>

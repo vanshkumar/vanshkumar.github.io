@@ -45,8 +45,8 @@ async function fits(page, selector) {
   expect(outside, `${selector} at ${width}px`).toEqual([]);
 }
 
-for (const width of [320, 390]) {
-  test(`article prose fits at ${width}px`, async ({ page }) => {
+for (const width of [320, 390, 680]) {
+  test(`article prose fits and shares the page margins at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     for (const [path, sample] of [
       ['/shelf/the-invention-of-nature/', 'figcaption'],
@@ -59,10 +59,33 @@ for (const width of [320, 390]) {
         await fontsReady(page);
         await expect(page.locator('.article > .prose ' + sample).first()).toBeVisible();
         await fits(page, '.article > .prose');
+        const gutter = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+        for (const selector of ['.site-header-inner', '.article-header h1', '.article > .prose', '.site-footer-inner']) {
+          const box = await page.locator(selector).boundingBox();
+          expect(box.x, selector).toBeCloseTo(gutter, 0);
+          expect(width - box.x - box.width, selector).toBeCloseTo(gutter, 0);
+        }
       });
     }
   });
 }
+
+test('a long Note title keeps words whole and leaves room for prose at 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/notes/metacognition-may-be-the-most-important-skill/');
+  await fontsReady(page);
+  const splitWords = await page.locator('.article-header h1').evaluate(heading => {
+    const text = heading.firstChild;
+    const range = document.createRange();
+    return [...text.textContent.matchAll(/\S+/g)].filter(match => {
+      range.setStart(text, match.index);
+      range.setEnd(text, match.index + match[0].length);
+      return range.getClientRects().length > 1;
+    }).map(match => match[0]);
+  });
+  expect(splitWords).toEqual([]);
+  await expect(page.locator('.prose > p').first()).toBeInViewport();
+});
 
 test('ranker fits at 320px through entry, comparison and results', async ({ page }) => {
   const button = name => page.getByRole('button', { name, exact: true });

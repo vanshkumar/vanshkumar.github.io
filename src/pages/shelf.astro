@@ -57,6 +57,7 @@ const updatedDateLabel = readingLogUpdated ? new Intl.DateTimeFormat('en-US', {
   title={title}
   description={pageEntry.data.description}
   showHeaderDivider={false}
+  proseClass="shelf-page"
 >
   {beforeCurrent.trim() ? <div class="shelf-page-copy" set:html={beforeCurrent} /> : null}
   <section class="shelf-section shelf-current-section">

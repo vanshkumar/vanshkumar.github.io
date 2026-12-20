@@ -23,7 +23,7 @@ My son was born a few months later and I became busy with taking care of him and
 
 Coincidentally my grandfather's 85th birthday was on June 4 2026, so my mom suggested I finish the comic as his birthday present. I spent a few weeks making the comic, my uncle in India got it printed, and we gave it to him on his birthday!
 
-Update: in October he and all his siblings met up, read it together, and loved it 🥹
+**Update:** in October he and all his siblings met up, read it together, and loved it 🥹
 
 ### Reflections on the process
 

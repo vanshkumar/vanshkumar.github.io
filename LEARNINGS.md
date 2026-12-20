@@ -870,6 +870,11 @@
 
 ## Patterns and Preferences
 
+**[2026-12-20] — Fourth homepage selection**
+- Observation: Vansh added How Do We Learn Dec 2025 Aliveline after Inscrutable exhortations. The homepage rendered all four posts in order with no template change.
+- Action: Keep the Aliveline retrospective as the fourth selection using `how-do-we-learn-dec-2025-aliveline`. The daily logs belong under that post.
+- Confidence: high
+
 **[2026-12-20] — Feeling my feelings journal entries**
 - Observation: Grouping the entries under `## 2026` let all 13 month/day dates render as H3s with distinct section links. Astro removes the slash from each fragment, so `11/17` links to `#1117`.
 - Action: In this post, start each year with an H2, then use `### M/D` for each entry and a blank line before its capitalized opening paragraph.

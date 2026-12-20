@@ -13,6 +13,7 @@ home:
       - what-would-rami-do
       - arabian-nights
       - inscrutable-exhortations
+      - how-do-we-learn-dec-2025-aliveline
 wordGarden:
   sectionLabel: Writing activity
   rangeDescriptionTemplate: The visual calendar covers {startDate} through {endDate}. Active days can be focused to hear their word totals.

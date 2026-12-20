@@ -72,7 +72,7 @@ Evidence:
 
 So there have been some shifts in the last year and a half. Given who I am now, this is how I would define "enough":
 
-> Enough is getting to give love & open myself up to receive love. It is knowing that no achievement, money, or recognition will quell my deepest fears. Enough is having the space & time to stay passionate and healthy. It's getting to ask the question at all. Enough means my family's future is considered. It is getting to share my abundance with others. It's getting to spend time with those closest to me & have meaningful conversations with them. Enough is knowing I have so many friends who would gladly open their door to help my family.
+> Enough is getting to give love & open myself up to receive love. It is knowing that no achievement, money, or recognition will quell my deepest fears. Enough is having the space & time to stay passionate and healthy. It's getting to ask the question at all. Enough means my family's future is considered. It is getting to share my abundance with others. It's getting to spend time with those closest to me & have meaningful conversations with them. Enough is knowing I have *so* many friends who would gladly open their door to help my family if we needed it.
 
 ### What am I really afraid of?
 
@@ -84,11 +84,14 @@ So there have been some shifts in the last year and a half. Given who I am now, 
 
 ### Fill in the sentence
 
-> The work I get paid for may shift over time, and it may or may not involve the things that I want to keep doing. But what I want to keep doing, such as helping others grow, letting my mind play, and having meaningful conversations, is worth fighting for.
+> The work I get paid for may shift over time, and it may or may not involve the things that I want to keep doing. But what I want to keep doing, such as helping others grow, letting my mind play, teaching, and having meaningful conversations, is worth fighting for.
 
 ### Who do I want to serve?
 
+I wrote a [Substack note](https://substack.com/@lunchwithav/note/c-259773892) in May which answers this I think:
+> My favorite kinds of people care about their work a lot, are curious, and work hard. But tend not to be ambitious in the “trying to start a billion dollar company” sense. People who love idly pondering things and pursuing engaging ideas, but not trying to maximize efficiency. Self driven and chill at the same time.
 
+Part of the reason I feel drawn to working with kids is that they often fit this description.
 
 ### Other quotes I like
 

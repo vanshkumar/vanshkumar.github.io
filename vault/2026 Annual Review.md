@@ -79,7 +79,7 @@ So there have been some shifts in the last year and a half. Given who I am now, 
 > **Success:** What if I'm not a good husband or father? What if I'm not smart, resourceful, courageous enough?
 > **Money:** What if I can't make money to support my family?
 > **Health:** What happens if I get sick[^~remote]?
-> **Belonging:** Will I still be loved if I am myself?
+> **Belonging:** Will I still be loved if I am myself? Will others hurt me if I let them love me?
 > **Happiness:** What if I am not actually happy living the life I say I want?
 
 ### Fill in the sentence

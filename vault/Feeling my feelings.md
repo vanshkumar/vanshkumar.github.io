@@ -80,3 +80,5 @@ A fun one today. An implication that my writing on this site is scattershot (whi
 ### 12/20
 
 A realization while doing nothing that the emotional experiences I've had recently that have felt intense rather than manufactured have come unbidden. They have not come as a consequence of the new thing I seem to have installed in my brain that constantly is checking for unfelt emotions. Joe Hudson speaks on a podcast about how you don't actually get to control what emotions you have to feel. Perhaps the emotion-checker I've installed since this course is yet another way of trying to control my experience. Classic haha.
+
+Separately... I am horrifically bad at receiving love!! Wow.

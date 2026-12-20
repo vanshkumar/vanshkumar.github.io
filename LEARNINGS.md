@@ -2,6 +2,16 @@
 
 ## What Has Worked
 
+**[2026-12-20] — Inline article contents on narrow screens**
+- Observation: The 2025 Annual Review has a hand-written contents list, and three articles start with an H2 whose top margin stacks with the space under the inline outline. The desktop scroll tracker also needs a width check now that the narrow outline has a visible summary.
+- Action: Keep the generated nav next to the prose and hide the old list only when the generated one is present on screen. Below 80em, reset the first visible block’s top margin and let the native disclosure stay open on jumps so Back returns to the selected link.
+- Confidence: high
+
+**[2026-12-20] — Left-hand outline arrows**
+- Observation: The 1.6rem subsection indent fits a 28px toggle. Using that space for the smaller arrow keeps expandable labels aligned with their siblings and lets the 2025 Annual Review’s longer labels fit on one line.
+- Action: Keep the button before its link in the same grid cell, aligned to the first line. Keep the row unpositioned so link offsets for scrolling stay relative to the sticky outline.
+- Confidence: high
+
 **[2026-12-20] — Keyboard focus when the outline folds**
 - Observation: In both annual reviews, Chrome dropped focus to the page body when scrolling into the next section hid a focused link in the left margin.
 - Action: Move focus to the group’s toggle with `preventScroll: true` before hiding its links. Test by focusing a child in an automatically opened group and scrolling the next section heading into view without clicking its link.

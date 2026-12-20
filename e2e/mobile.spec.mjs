@@ -3,6 +3,34 @@ import { fontsReady, test } from './site.mjs';
 
 test.use({ isMobile: true, hasTouch: true, viewport: { width: 320, height: 800 } });
 
+test('mobile Contents opens inline and preserves the list on Back', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/posts/2025-annual-review/');
+  await fontsReady(page);
+  const nav = page.locator('.article-contents');
+  const summary = nav.locator('summary');
+  const first = nav.locator('a').first();
+  const child = nav.locator('.contents-children a').first();
+  await expect(summary).toBeVisible();
+  await expect(first).toBeHidden();
+  await expect(page.locator('.prose > .review-toc')).toBeHidden();
+  await summary.tap();
+  await expect(first).toBeVisible();
+  await expect(child).toBeHidden();
+  await nav.locator('button').first().tap();
+  await expect(child).toBeVisible();
+  await fits(page, '.article-contents');
+
+  const hash = await child.getAttribute('href');
+  await child.tap();
+  await expect(page.locator('.prose > :target')).toHaveAttribute('id', decodeURIComponent(hash.slice(1)));
+  await expect(page.locator('.prose > :target')).toBeInViewport();
+  await page.goBack();
+  await expect(child).toBeInViewport();
+  await summary.tap();
+  await expect(first).toBeHidden();
+});
+
 async function fits(page, selector) {
   await expect(page.locator(selector).first()).toBeVisible();
   const widths = await page.locator(selector).evaluateAll(nodes =>

@@ -118,6 +118,10 @@ test('third-level links fold independently and follow the active section', async
   await expect(child).toBeVisible();
   await expect(nav.locator('button').last()).toHaveAttribute('aria-expanded', 'false');
   expect(await page.evaluate(() => scrollY)).toBe(0);
+  await page.keyboard.press('Tab');
+  await expect(parent).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(child).toBeFocused();
   await child.click();
   await aligned(page, childHash);
   await toggle.press('Space');
@@ -140,6 +144,25 @@ test('third-level links fold independently and follow the active section', async
   await parent.click();
   await aligned(page, parentHash);
   await expect(child).toBeVisible();
+});
+
+test('Contents switches between a collapsed inline list and the sticky margin', async ({ page }) => {
+  await page.setViewportSize({ width: 1279, height: 800 });
+  await page.goto('/posts/apartment-planning/');
+  const nav = page.locator(outline);
+  const summary = nav.locator('summary');
+  const first = nav.locator('a').first();
+  await expect(summary).toBeVisible();
+  await expect(first).toBeHidden();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(summary).toBeHidden();
+  await expect(first).toBeVisible();
+  await expect(nav).toHaveCSS('position', 'sticky');
+  await page.setViewportSize({ width: 1279, height: 800 });
+  await expect(summary).toBeVisible();
+  await expect(first).toBeHidden();
+  await summary.press('Enter');
+  await expect(first).toBeVisible();
 });
 
 test('Kuhn highlights both end fragments at the same scroll position', async ({ page }) => {

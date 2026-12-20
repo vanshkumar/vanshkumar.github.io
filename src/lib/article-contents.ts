@@ -5,7 +5,7 @@ interface Branch {
   manual?: boolean;
 }
 
-function addBranch(nav: HTMLElement, parent: HTMLAnchorElement, index: number): Branch {
+function addBranch(list: HTMLElement, parent: HTMLAnchorElement, index: number, label: string): Branch {
   const row = document.createElement('div');
   row.className = 'contents-row';
   const children = document.createElement('div');
@@ -15,11 +15,11 @@ function addBranch(nav: HTMLElement, parent: HTMLAnchorElement, index: number): 
 
   const toggle = document.createElement('button');
   toggle.type = 'button';
-  toggle.setAttribute('aria-label', `${nav.getAttribute('aria-label')} (${parent.textContent})`);
+  toggle.setAttribute('aria-label', `${label} (${parent.textContent})`);
   toggle.setAttribute('aria-controls', children.id);
   toggle.setAttribute('aria-expanded', 'false');
-  row.append(parent, toggle);
-  nav.append(row, children);
+  row.append(toggle, parent);
+  list.append(row, children);
   return { parent, toggle, children };
 }
 
@@ -37,21 +37,30 @@ export function addArticleContents(prose: HTMLElement) {
     window.addEventListener('pageshow', () => root.style.removeProperty('scroll-behavior'), { once: true });
   }
 
+  const wideScreen = window.matchMedia('screen and (min-width: 80em)');
+  const label = prose.dataset.contentsLabel!;
   const nav = document.createElement('nav');
   nav.className = 'article-contents';
-  nav.setAttribute('aria-label', prose.dataset.contentsLabel!);
+  nav.setAttribute('aria-label', label);
+  const list = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = label;
+  list.open = wideScreen.matches;
+  list.append(summary);
+  nav.append(list);
+
   const branches: Branch[] = [];
-  let container: HTMLElement = nav;
+  let container: HTMLElement = list;
   const links = headings.map((heading, index) => {
     const link = document.createElement('a');
     link.href = '#' + encodeURIComponent(heading.id);
     link.textContent = heading.textContent!.trim();
     if (heading.tagName === 'H3') link.className = 'subsection';
-    if (heading.tagName !== 'H4') container = nav;
+    if (heading.tagName !== 'H4') container = list;
 
     // The page title takes H1, so the third level of an article renders as H4.
     if (heading.tagName === 'H3' && headings[index + 1]?.tagName === 'H4') {
-      const branch = addBranch(nav, link, index);
+      const branch = addBranch(list, link, index, label);
       branches.push(branch);
       branch.toggle.addEventListener('click', () => {
         branch.manual = branch.children.hidden;
@@ -107,6 +116,8 @@ export function addArticleContents(prose: HTMLElement) {
   }
 
   function updateCurrent(resized = false) {
+    // The inline list moves with the page. Only the sticky margin follows the reader.
+    if (!wideScreen.matches) return;
     const { top, height } = nav.getBoundingClientRect();
     if (!height) return;
 
@@ -126,6 +137,12 @@ export function addArticleContents(prose: HTMLElement) {
   }
 
   const refresh = () => updateCurrent(true);
+  wideScreen.addEventListener('change', () => {
+    list.open = wideScreen.matches;
+    current = -1;
+    showCurrent();
+    refresh();
+  });
   window.addEventListener('scroll', () => updateCurrent(), { passive: true });
   window.addEventListener('hashchange', () => {
     const target = links.find(link => link.hash === location.hash);

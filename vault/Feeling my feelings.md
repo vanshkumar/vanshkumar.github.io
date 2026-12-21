@@ -82,3 +82,7 @@ A fun one today. An implication that my writing on this site is scattershot (whi
 A realization while doing nothing that the emotional experiences I've had recently that have felt intense rather than manufactured have come unbidden. They have not come as a consequence of the new thing I seem to have installed in my brain that constantly is checking for unfelt emotions. Joe Hudson speaks on a podcast about how you don't actually get to control what emotions you have to feel. Perhaps the emotion-checker I've installed since this course is yet another way of trying to control my experience. Classic haha.
 
 Separately... I am horrifically bad at receiving love!! Wow.
+
+### 12/21
+
+Installing something that is constantly checking for unfelt emotions doesn't feel like a good way to approach this. I don't think I had installed that until a couple weeks after the course ended and I felt a need to keep practicing. What is the unfelt emotion under needing to add such a checker? Some kind of perfectionism & grasping – what if I miss an opportunity to feel an emotion I've been avoiding & don't progress my emotional development? Sigh. Trust. [[Return it to Nature]]. It will happen at its own pace.

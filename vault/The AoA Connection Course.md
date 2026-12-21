@@ -29,4 +29,4 @@ More tactical techniques from the course:
 - When triggered, settle your nervous system & ask how/what questions from a place of deep self-acceptance
 - What's your vulnerable scary truth right now? Say it
 
-[[Feeling my feelings|My notes as I work on integrating VIEW into my life]]
+# [[Feeling my feelings|My notes as I work on integrating VIEW into my life]]
